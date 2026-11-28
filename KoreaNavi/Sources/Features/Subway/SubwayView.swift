@@ -18,6 +18,8 @@ struct SubwayView: View {
             KoreaNaviOnboardingView(lang: .inAppChoice) {
                 hasCompletedOnboarding = true
                 showOnboarding = false
+                // 허브 품질 탭의 온보딩 줄 — 새 설치 중 안내를 지나 들어온 몫.
+                LeeoAnalyticsCenter.track(.custom(name: "onboarding_completed", parameters: [:]))
             }
             .foldConfined()
         }
