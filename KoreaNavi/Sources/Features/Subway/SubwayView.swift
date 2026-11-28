@@ -47,7 +47,8 @@ struct SubwayView: View {
 /// Fixed screen states for App Store screenshots, chosen with the launch
 /// argument `-KoreaNaviShotScene <name>`. Only honoured in Debug builds.
 enum ScreenshotScene: String {
-    case route, board, ride, search, language, paywall, exits
+    /// home: 출발역만 고른 첫 화면 (도착 카드는 비어 있다)
+    case home, route, board, ride, search, language, paywall, exits
 
     static var current: ScreenshotScene? {
         #if DEBUG

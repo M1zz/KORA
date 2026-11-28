@@ -165,6 +165,7 @@ struct SubwayNavigatorView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
     @Environment(\.accessibilityDifferentiateWithoutColor) private var differentiateWithoutColor
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.colorSchemeContrast) private var colorSchemeContrast
     /// 설정 ▸ 손쉬운 사용 ▸ 대비 증가. 흐린 글자·얇은 테두리를 진하게 한다.
     private var highContrast: Bool { colorSchemeContrast == .increased }
@@ -2029,41 +2030,30 @@ struct SubwayNavigatorView: View {
             showFromPicker = true
         } label: {
             HStack(alignment: .center, spacing: 12) {
-                VStack(spacing: 4) {
-                    ForEach(lines, id: \.self) { num in
-                        let compact = lines.count >= 3
-                        Text(MetroLineData.lineBadgeText(num))
-                            .font(compact ? .subheadline : .body).fontWeight(.black)
-                            .foregroundStyle(.white)
-                            .padding(.horizontal, 4)
-                            .frame(minWidth: compact ? 30 : 36, minHeight: compact ? 30 : 36)
-                            .background(MetroLineData.lineColor(num))
-                            .clipShape(Capsule())
-                            .accessibilityLabel(MetroLineData.lineSpokenName(num, displayLanguage))
-                    }
-                }
+                stationCardLayout {
+                    lineBadges(lines)
 
-                VStack(alignment: .leading, spacing: 2) {
-                    // Prefer one line (scale down slightly if needed).
-                    // Only wrap to two lines when the name is genuinely too
-                    // long to fit on one — avoids a single-character orphan.
-                    ViewThatFits {
-                        Text(display)
-                            .font(.title).fontWeight(.black)
-                            .foregroundStyle(KoreaNaviTheme.labelPrimary)
-                            .lineLimit(1)
-                            .minimumScaleFactor(0.72)
-                        Text(display)
-                            .font(.title).fontWeight(.black)
-                            .foregroundStyle(KoreaNaviTheme.labelPrimary)
-                            .lineLimit(2)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-                    if displayLanguage != .korean {
-                        Text(ko)
-                            .font(.body).fontWeight(.medium)
-                            .foregroundStyle(KoreaNaviTheme.labelSecondary)
-                            .autoFitLine()
+                    VStack(alignment: .leading, spacing: 2) {
+                        // Prefer one line (scale down slightly if needed).
+                        // Only wrap (as many lines as needed) when the name is genuinely too
+                        // long to fit on one — avoids a single-character orphan.
+                        ViewThatFits {
+                            Text(display)
+                                .font(.title).fontWeight(.black)
+                                .foregroundStyle(KoreaNaviTheme.labelPrimary)
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.72)
+                            Text(display)
+                                .font(.title).fontWeight(.black)
+                                .foregroundStyle(KoreaNaviTheme.labelPrimary)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                        if displayLanguage != .korean {
+                            Text(ko)
+                                .font(.body).fontWeight(.medium)
+                                .foregroundStyle(KoreaNaviTheme.labelSecondary)
+                                .autoFitLine()
+                        }
                     }
                 }
 
@@ -2104,42 +2094,53 @@ struct SubwayNavigatorView: View {
             }
         )
         .accessibilityAction(named: Text(NavLoc.changeLanguageAction.resolved(displayLanguage))) { showLanguagePicker = true }
-        .popoverTip(LanguageLongPressTip(lang: displayLanguage), arrowEdge: .top)
+        .popoverTip(languageTipPopover, arrowEdge: .top)
     }
 
     // MARK: Destination-focused body (no journey yet)
 
     /// From + To capsules centered vertically with a directional arrow connector.
     private var destinationFocusBody: some View {
-        VStack(spacing: 0) {
-            Spacer(minLength: 0)
+        // 평소에는 가운데에 서고, 큰 글자로 화면보다 길어지면 넘겨 본다(위아래가 잘리지 않게).
+        GeometryReader { geo in
+            ScrollView {
+                VStack(spacing: 0) {
+                    Spacer(minLength: 0)
 
-            VStack(spacing: 0) {
-                fromInputCard
+                    VStack(spacing: 0) {
+                        fromInputCard
 
-                // Vertical arrow connector between departure and destination
-                VStack(spacing: 2) {
-                    Rectangle()
-                        .fill(KoreaNaviTheme.accent.opacity(0.6))
-                        .frame(width: 3, height: 16)
-                    Image(systemName: "arrow.down.circle.fill")
-                        .font(.title)
-                        .foregroundStyle(KoreaNaviTheme.accent)
-                    Rectangle()
-                        .fill(KoreaNaviTheme.accent.opacity(0.6))
-                        .frame(width: 3, height: 16)
+                        if dynamicTypeSize.isAccessibilitySize {
+                            TipView(LanguageLongPressTip(lang: displayLanguage))
+                                .padding(.horizontal, 16)
+                        }
+
+                        // Vertical arrow connector between departure and destination
+                        VStack(spacing: 2) {
+                            Rectangle()
+                                .fill(KoreaNaviTheme.accent.opacity(0.6))
+                                .frame(width: 3, height: 16)
+                            Image(systemName: "arrow.down.circle.fill")
+                                .font(.title)
+                                .foregroundStyle(KoreaNaviTheme.accent)
+                            Rectangle()
+                                .fill(KoreaNaviTheme.accent.opacity(0.6))
+                                .frame(width: 3, height: 16)
+                        }
+                        .frame(maxWidth: .infinity, alignment: .center)
+                        .padding(.vertical, 4)
+
+                        destinationCTA
+
+                        recentDestinationsRow
+                    }
+
+                    Spacer(minLength: 0)
                 }
-                .frame(maxWidth: .infinity, alignment: .center)
-                .padding(.vertical, 4)
-
-                destinationCTA
-
-                recentDestinationsRow
+                .frame(maxWidth: .infinity, minHeight: geo.size.height)
             }
-
-            Spacer(minLength: 0)
+            .scrollBounceBehavior(.basedOnSize)
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
     // MARK: Recent destinations
@@ -2203,6 +2204,41 @@ struct SubwayNavigatorView: View {
         .accessibilityIdentifier("chip.recent")
     }
 
+    /// 역 카드 왼쪽의 노선 배지들. 배지 글자(GTX-A 등)는 줄이거나 자르지 않는다 —
+    /// 큰 글자에서는 카드가 배지와 역 이름을 위아래로 세워 자리를 내준다(stationCardLayout).
+    private func lineBadges(_ lines: [Int]) -> some View {
+        let layout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(BadgeFlowLayout(spacing: 4))
+            : AnyLayout(VStackLayout(spacing: 4))
+        return layout {
+            ForEach(lines, id: \.self) { num in
+                let compact = lines.count >= 3
+                Text(MetroLineData.lineBadgeText(num))
+                    .font(compact ? .subheadline : .body).fontWeight(.black)
+                    .foregroundStyle(.white)
+                    .fixedSize()
+                    .padding(.horizontal, 4)
+                    .frame(minWidth: compact ? 30 : 36, minHeight: compact ? 30 : 36)
+                    .background(MetroLineData.lineColor(num))
+                    .clipShape(Capsule())
+                    .accessibilityLabel(MetroLineData.lineSpokenName(num, displayLanguage))
+            }
+        }
+    }
+
+    /// 역 카드 안 배지 · 역 이름 묶음. 평소에는 나란히, 큰 글자에서는 위아래로.
+    private var stationCardLayout: AnyLayout {
+        dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
+            : AnyLayout(HStackLayout(alignment: .center, spacing: 12))
+    }
+
+    /// 언어 바꾸기 말풍선. 큰 글자에서는 말풍선이 아래 카드를 통째로 덮으므로
+    /// 띄우지 않고 카드 사이에 글로 끼워 둔다(destinationFocusBody).
+    private var languageTipPopover: LanguageLongPressTip? {
+        dynamicTypeSize.isAccessibilitySize ? nil : LanguageLongPressTip(lang: displayLanguage)
+    }
+
     /// Departure input card — shows selected station or a placeholder when nil.
     @ViewBuilder
     private var fromInputCard: some View {
@@ -2215,36 +2251,26 @@ struct SubwayNavigatorView: View {
         } label: {
             HStack(alignment: .center, spacing: 12) {
                 if let ko = ko {
-                    VStack(spacing: 4) {
-                        ForEach(lines, id: \.self) { num in
-                            let compact = lines.count >= 3
-                            Text(MetroLineData.lineBadgeText(num))
-                                .font(compact ? .subheadline : .body).fontWeight(.black)
-                                .foregroundStyle(.white)
-                                .padding(.horizontal, 4)
-                                .frame(minWidth: compact ? 30 : 36, minHeight: compact ? 30 : 36)
-                                .background(MetroLineData.lineColor(num))
-                                .clipShape(Capsule())
-                                .accessibilityLabel(MetroLineData.lineSpokenName(num, displayLanguage))
-                        }
-                    }
-                    VStack(alignment: .leading, spacing: 2) {
-                        let display = MetroLineData.displayBilingual(for: ko, language: displayLanguage)
-                        ViewThatFits {
-                            Text(display)
-                                .font(.title).fontWeight(.black)
-                                .foregroundStyle(KoreaNaviTheme.labelPrimary)
-                                .lineLimit(1).minimumScaleFactor(0.72)
-                            Text(display)
-                                .font(.title).fontWeight(.black)
-                                .foregroundStyle(KoreaNaviTheme.labelPrimary)
-                                .lineLimit(2).fixedSize(horizontal: false, vertical: true)
-                        }
-                        if displayLanguage != .korean {
-                            Text(ko)
-                                .font(.body).fontWeight(.medium)
-                                .foregroundStyle(KoreaNaviTheme.labelSecondary)
-                                .autoFitLine()
+                    stationCardLayout {
+                        lineBadges(lines)
+                        VStack(alignment: .leading, spacing: 2) {
+                            let display = MetroLineData.displayBilingual(for: ko, language: displayLanguage)
+                            ViewThatFits {
+                                Text(display)
+                                    .font(.title).fontWeight(.black)
+                                    .foregroundStyle(KoreaNaviTheme.labelPrimary)
+                                    .lineLimit(1).minimumScaleFactor(0.72)
+                                Text(display)
+                                    .font(.title).fontWeight(.black)
+                                    .foregroundStyle(KoreaNaviTheme.labelPrimary)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
+                            if displayLanguage != .korean {
+                                Text(ko)
+                                    .font(.body).fontWeight(.medium)
+                                    .foregroundStyle(KoreaNaviTheme.labelSecondary)
+                                    .autoFitLine()
+                            }
                         }
                     }
                 } else {
@@ -2313,7 +2339,7 @@ struct SubwayNavigatorView: View {
             }
         )
         .accessibilityAction(named: Text(NavLoc.changeLanguageAction.resolved(displayLanguage))) { showLanguagePicker = true }
-        .popoverTip(LanguageLongPressTip(lang: displayLanguage), arrowEdge: .top)
+        .popoverTip(languageTipPopover, arrowEdge: .top)
     }
 
     private var departurePlaceholderLabel: String {
@@ -2397,36 +2423,26 @@ struct SubwayNavigatorView: View {
         } label: {
             HStack(alignment: .center, spacing: 12) {
                 if let ko = ko {
-                    VStack(spacing: 4) {
-                        ForEach(lines, id: \.self) { num in
-                            let compact = lines.count >= 3
-                            Text(MetroLineData.lineBadgeText(num))
-                                .font(compact ? .subheadline : .body).fontWeight(.black)
-                                .foregroundStyle(.white)
-                                .padding(.horizontal, 4)
-                                .frame(minWidth: compact ? 30 : 36, minHeight: compact ? 30 : 36)
-                                .background(MetroLineData.lineColor(num))
-                                .clipShape(Capsule())
-                                .accessibilityLabel(MetroLineData.lineSpokenName(num, displayLanguage))
-                        }
-                    }
-                    VStack(alignment: .leading, spacing: 2) {
-                        let display = MetroLineData.displayBilingual(for: ko, language: displayLanguage)
-                        ViewThatFits {
-                            Text(display)
-                                .font(.title).fontWeight(.black)
-                                .foregroundStyle(KoreaNaviTheme.labelPrimary)
-                                .lineLimit(1).minimumScaleFactor(0.72)
-                            Text(display)
-                                .font(.title).fontWeight(.black)
-                                .foregroundStyle(KoreaNaviTheme.labelPrimary)
-                                .lineLimit(2).fixedSize(horizontal: false, vertical: true)
-                        }
-                        if displayLanguage != .korean {
-                            Text(ko)
-                                .font(.body).fontWeight(.medium)
-                                .foregroundStyle(KoreaNaviTheme.labelSecondary)
-                                .autoFitLine()
+                    stationCardLayout {
+                        lineBadges(lines)
+                        VStack(alignment: .leading, spacing: 2) {
+                            let display = MetroLineData.displayBilingual(for: ko, language: displayLanguage)
+                            ViewThatFits {
+                                Text(display)
+                                    .font(.title).fontWeight(.black)
+                                    .foregroundStyle(KoreaNaviTheme.labelPrimary)
+                                    .lineLimit(1).minimumScaleFactor(0.72)
+                                Text(display)
+                                    .font(.title).fontWeight(.black)
+                                    .foregroundStyle(KoreaNaviTheme.labelPrimary)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
+                            if displayLanguage != .korean {
+                                Text(ko)
+                                    .font(.body).fontWeight(.medium)
+                                    .foregroundStyle(KoreaNaviTheme.labelSecondary)
+                                    .autoFitLine()
+                            }
                         }
                     }
                 } else {
@@ -2495,6 +2511,8 @@ struct SubwayNavigatorView: View {
         directionCameraHidden = true
         fromStation = UserDefaults.standard.string(forKey: "KoreaNaviShotFrom") ?? "홍대입구"
         switch scene {
+        case .home:
+            return
         case .search:
             showToPicker = true
             return
@@ -3733,5 +3751,49 @@ private struct ShakeEffect: GeometryEffect {
 
     func effectValue(size: CGSize) -> ProjectionTransform {
         .init(.init(translationX: amount * sin(animatableData * .pi * shakesPerUnit), y: 0))
+    }
+}
+
+
+/// 노선 배지를 한 줄에 놓다가 넘치면 다음 줄로 넘긴다 (큰 글자에서 배지가 카드 밖으로 밀려 잘리지 않게).
+private struct BadgeFlowLayout: Layout {
+    var spacing: CGFloat
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let rows = arrange(subviews, width: proposal.width ?? .infinity)
+        let width = rows.map(\.width).max() ?? 0
+        let height = rows.map(\.height).reduce(0, +) + spacing * CGFloat(max(rows.count - 1, 0))
+        return CGSize(width: width, height: height)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        var y = bounds.minY
+        for row in arrange(subviews, width: bounds.width) {
+            var x = bounds.minX
+            for index in row.indices {
+                let size = subviews[index].sizeThatFits(.unspecified)
+                subviews[index].place(at: CGPoint(x: x, y: y + (row.height - size.height) / 2), proposal: .unspecified)
+                x += size.width + spacing
+            }
+            y += row.height + spacing
+        }
+    }
+
+    private struct Row { var indices: [Int] = []; var width: CGFloat = 0; var height: CGFloat = 0 }
+
+    private func arrange(_ subviews: Subviews, width: CGFloat) -> [Row] {
+        var rows: [Row] = [Row()]
+        for index in subviews.indices {
+            let size = subviews[index].sizeThatFits(.unspecified)
+            let added = rows[rows.count - 1].indices.isEmpty ? size.width : rows[rows.count - 1].width + spacing + size.width
+            if added > width, !rows[rows.count - 1].indices.isEmpty {
+                rows.append(Row(indices: [index], width: size.width, height: size.height))
+            } else {
+                rows[rows.count - 1].indices.append(index)
+                rows[rows.count - 1].width = added
+                rows[rows.count - 1].height = max(rows[rows.count - 1].height, size.height)
+            }
+        }
+        return rows
     }
 }
