@@ -178,24 +178,18 @@ struct KoreaNaviPaywallView: View {
     }
 
     private var footer: some View {
-        VStack(spacing: 14) {
-            Button(NavLoc.proNotNow.resolved(lang)) { dismiss() }
-                .font(.body).fontWeight(.semibold)
-                .tint(KoreaNaviTheme.labelSecondary)
-
-            Button {
-                Task { await store.restore() }
-            } label: {
-                if store.isRestoring {
-                    ProgressView()
-                } else {
-                    Text(NavLoc.proRestore.resolved(lang))
-                }
+        Button {
+            Task { await store.restore() }
+        } label: {
+            if store.isRestoring {
+                ProgressView()
+            } else {
+                Text(NavLoc.proRestore.resolved(lang))
             }
-            .disabled(store.isRestoring)
-            .font(.footnote)
-            .tint(KoreaNaviTheme.labelSecondary)
         }
+        .disabled(store.isRestoring)
+        .font(.footnote)
+        .tint(KoreaNaviTheme.labelSecondary)
     }
 }
 
@@ -220,8 +214,6 @@ struct KoreaNaviProSection: View {
                 }
                 .foregroundStyle(KoreaNaviTheme.accent)
             }
-        } header: {
-            Text(NavLoc.proTitle.resolved(lang))
         } footer: {
             if let left = pro.freeRidesLeft, left == 0 {
                 Text(NavLoc.proUsedUp.resolved(lang))
