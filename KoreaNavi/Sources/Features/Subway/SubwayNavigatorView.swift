@@ -467,8 +467,6 @@ struct SubwayNavigatorView: View {
             Button(revisitConfirmLabel, role: .cancel) {
                 revisitFromIdx = nil
             }
-        } message: {
-            Text(revisitAlertMessage)
         }
     }
 
@@ -2376,10 +2374,6 @@ struct SubwayNavigatorView: View {
         NavLoc.revisitAlertTitle.resolved(displayLanguage)
     }
 
-    private var revisitAlertMessage: String {
-        NavLoc.revisitAlertMessage.resolved(displayLanguage)
-    }
-
     private var revisitConfirmLabel: String {
         NavLoc.revisitContinue.resolved(displayLanguage)
     }
@@ -2737,7 +2731,7 @@ struct SubwayNavigatorView: View {
 
         return VStack(spacing: 0) {
             // Departure
-            routeStationRow(ko: fromKo, display: fromDisplay, lines: fromRelevantLines)
+            routeStationRow(display: fromDisplay, lines: fromRelevantLines)
 
             // Per-segment: connector rail then transfer station (except last)
             ForEach(j.segments.indices, id: \.self) { idx in
@@ -2746,12 +2740,12 @@ struct SubwayNavigatorView: View {
                 if idx < j.segments.count - 1, let xfrKo = seg.stations.last {
                     let xfrDisplay = MetroLineData.displayBilingual(for: xfrKo, language: displayLanguage)
                     let xfrLines   = [seg.line.number, j.segments[idx + 1].line.number]
-                    routeStationRow(ko: xfrKo, display: xfrDisplay, lines: xfrLines)
+                    routeStationRow(display: xfrDisplay, lines: xfrLines)
                 }
             }
 
             // Destination
-            routeStationRow(ko: toKo, display: toDisplay, lines: toRelevantLines)
+            routeStationRow(display: toDisplay, lines: toRelevantLines)
         }
         .background(Color(.systemBackground))
         .clipShape(RoundedRectangle(cornerRadius: 18))
@@ -2793,7 +2787,7 @@ struct SubwayNavigatorView: View {
         return MetroLineData.seoulLines.first { $0.number == line }?.category ?? .seoulGyeonggi
     }
 
-    private func routeStationRow(ko: String, display: String, lines: [Int]) -> some View {
+    private func routeStationRow(display: String, lines: [Int]) -> some View {
         HStack(alignment: .center, spacing: 14) {
             // Line badges — fixed-size circles
             HStack(spacing: 5) {
@@ -2810,17 +2804,11 @@ struct SubwayNavigatorView: View {
                 }
             }
             .frame(minWidth: 40)
-            VStack(alignment: .leading, spacing: 3) {
-                Text(display)
-                    .font(.title2).fontWeight(.black)
-                    .foregroundStyle(KoreaNaviTheme.labelPrimary)
-                    .lineLimit(2)
-                if displayLanguage != .korean {
-                    Text(ko)
-                        .font(.body)
-                        .foregroundStyle(KoreaNaviTheme.labelSecondary)
-                }
-            }
+            // display 가 이미 "한글 (번역)" 이라 한글 이름을 아래에 또 적지 않는다.
+            Text(display)
+                .font(.title2).fontWeight(.black)
+                .foregroundStyle(KoreaNaviTheme.labelPrimary)
+                .lineLimit(2)
             Spacer()
         }
         .padding(.horizontal, 18).padding(.vertical, 16)
@@ -3683,16 +3671,8 @@ struct DeveloperContactSection: View {
         Section {
             // 의견 보내기 · 보낸 의견의 답장 · 리뷰 남기기 · 개인정보처리방침 · 앱 버전.
             LeeoSupportSection<KoreaNaviSpec>()
-            Link(destination: URL(fixed: "mailto:leeo@kakao.com")) {
-                Label(NavLoc.contactEmail.resolved(lang), systemImage: "envelope")
-            }
-            Link(destination: URL(fixed: "https://instagram.com/lee25_ios")) {
-                Label(NavLoc.contactInstagram.resolved(lang), systemImage: "paperplane")
-            }
         } header: {
             Text(NavLoc.contactSectionTitle.resolved(lang))
-        } footer: {
-            Text(NavLoc.contactFooter.resolved(lang))
         }
     }
 }
