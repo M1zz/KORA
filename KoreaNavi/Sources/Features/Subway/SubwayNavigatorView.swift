@@ -1659,10 +1659,6 @@ struct SubwayNavigatorView: View {
                 .font(.title2).fontWeight(.bold)
                 .multilineTextAlignment(.center)
                 .textSelection(.enabled)
-            Text(destKo)
-                .font(.body)
-                .foregroundStyle(highContrast ? KoreaNaviTheme.labelPrimary : KoreaNaviTheme.labelSecondary)
-                .textSelection(.enabled)
 
             exitGuideButton(destKo, tint: color)
                 .padding(.top, 4)
@@ -1787,40 +1783,31 @@ struct SubwayNavigatorView: View {
             ? Array(seg.stations[curIdx...destIdx])
             : []
 
-        let alightDisplay = MetroLineData.displayName(for: alightKo, language: displayLanguage)
-        let towardLabel = NavLoc.toStation.fill(displayLanguage, alightDisplay)
-
-        return VStack(alignment: .leading, spacing: 8) {
-            Text(towardLabel)
-                .font(.callout).fontWeight(.semibold)
-                .foregroundStyle(KoreaNaviTheme.labelSecondary)
-
-            // Equal-width nodes, each drawing its own rail halves, so the line runs
-            // unbroken through every dot centre.
-            HStack(alignment: .top, spacing: 0) {
-                if expanded {
-                    ForEach(Array(expandedStations.enumerated()), id: \.offset) { idx, st in
-                        visualStationDot(
-                            station: st,
-                            isBoarding: st == alightKo,
-                            isTrainHere: st == currentKo,
-                            lineColor: seg.line.color,
-                            railLeft: idx > 0,
-                            railRight: idx < expandedStations.count - 1
-                        )
-                    }
-                } else {
-                    // Collapsed: current (tram) ⋯ destination.
+        // Equal-width nodes, each drawing its own rail halves, so the line runs
+        // unbroken through every dot centre.
+        return HStack(alignment: .top, spacing: 0) {
+            if expanded {
+                ForEach(Array(expandedStations.enumerated()), id: \.offset) { idx, st in
                     visualStationDot(
-                        station: currentKo, isBoarding: false, isTrainHere: true,
-                        lineColor: seg.line.color, railLeft: false, railRight: true
-                    )
-                    progressEllipsisNode(lineColor: seg.line.color)
-                    visualStationDot(
-                        station: alightKo, isBoarding: true, isTrainHere: false,
-                        lineColor: seg.line.color, railLeft: true, railRight: false
+                        station: st,
+                        isBoarding: st == alightKo,
+                        isTrainHere: st == currentKo,
+                        lineColor: seg.line.color,
+                        railLeft: idx > 0,
+                        railRight: idx < expandedStations.count - 1
                     )
                 }
+            } else {
+                // Collapsed: current (tram) ⋯ destination.
+                visualStationDot(
+                    station: currentKo, isBoarding: false, isTrainHere: true,
+                    lineColor: seg.line.color, railLeft: false, railRight: true
+                )
+                progressEllipsisNode(lineColor: seg.line.color)
+                visualStationDot(
+                    station: alightKo, isBoarding: true, isTrainHere: false,
+                    lineColor: seg.line.color, railLeft: true, railRight: false
+                )
             }
         }
         .animation(.spring(response: 0.45, dampingFraction: 0.85), value: expanded)
@@ -2048,12 +2035,6 @@ struct SubwayNavigatorView: View {
                                 .foregroundStyle(KoreaNaviTheme.labelPrimary)
                                 .fixedSize(horizontal: false, vertical: true)
                         }
-                        if displayLanguage != .korean {
-                            Text(ko)
-                                .font(.body).fontWeight(.medium)
-                                .foregroundStyle(KoreaNaviTheme.labelSecondary)
-                                .autoFitLine()
-                        }
                     }
                 }
 
@@ -2265,12 +2246,6 @@ struct SubwayNavigatorView: View {
                                     .foregroundStyle(KoreaNaviTheme.labelPrimary)
                                     .fixedSize(horizontal: false, vertical: true)
                             }
-                            if displayLanguage != .korean {
-                                Text(ko)
-                                    .font(.body).fontWeight(.medium)
-                                    .foregroundStyle(KoreaNaviTheme.labelSecondary)
-                                    .autoFitLine()
-                            }
                         }
                     }
                 } else {
@@ -2436,12 +2411,6 @@ struct SubwayNavigatorView: View {
                                     .font(.title).fontWeight(.black)
                                     .foregroundStyle(KoreaNaviTheme.labelPrimary)
                                     .fixedSize(horizontal: false, vertical: true)
-                            }
-                            if displayLanguage != .korean {
-                                Text(ko)
-                                    .font(.body).fontWeight(.medium)
-                                    .foregroundStyle(KoreaNaviTheme.labelSecondary)
-                                    .autoFitLine()
                             }
                         }
                     }
