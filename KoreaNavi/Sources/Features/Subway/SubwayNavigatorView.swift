@@ -3574,6 +3574,9 @@ struct LanguagePickerSheet: View {
     var body: some View {
         NavigationStack {
             List {
+                KoreaNaviProSection(lang: sheetLang)
+                KoreaNaviGiftSection()
+
                 Section {
                     Button {
                         languagePref = ""
@@ -3613,8 +3616,6 @@ struct LanguagePickerSheet: View {
                     }
                 }
 
-                KoreaNaviProSection(lang: sheetLang)
-                KoreaNaviGiftSection()
                 KoreaNaviTipSection()
 
                 Section {
