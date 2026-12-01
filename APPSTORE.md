@@ -14,7 +14,7 @@ Seoul metro, never miss a stop
 
 ### 키워드
 
-arex,train,gwangju,daejeon,korean,route,busan,daegu,incheon,exit,gtx,tourist,ktx,station,airport
+arex,train,gwangju,daejeon,korean,busan,daegu,incheon,exit,gtx,tourist,ktx,station,airport,transfer
 
 ### 프로모션 텍스트
 
@@ -389,7 +389,7 @@ https://m1zz.github.io/KORA/zh-Hans/
 
 ### 키워드
 
-旅遊,自由行,路線圖,路線,到站,即時,車站,仁川,大邱,光州,大田,京畿,機場鐵路,GTX,中文,韓文,交通,離線,大眾運輸,旅行,乘車,列車,遊客,攻略,站名,轉車,捷運,觀光
+旅遊,自由行,路線圖,路線,到站,即時,車站,仁川,大邱,光州,大田,京畿,機場鐵路,GTX,中文,韓文,交通,離線,大眾運輸,旅行,乘車,列車,遊客,攻略,站名,轉車,捷運,觀光,出口,換線
 
 ### 프로모션 텍스트
 
@@ -464,7 +464,7 @@ Seoul Metro für Reisende
 
 ### 키워드
 
-busan,incheon,daegu,daejeon,gwangju,gtx,arex,flughafen,zug,umsteigen,route,station,urlaub,verkehr
+busan,incheon,daegu,daejeon,gwangju,gtx,arex,flughafen,zug,umsteigen,linie,station,urlaub,verkehr
 
 ### 프로모션 텍스트
 
@@ -539,7 +539,7 @@ Guía de Seúl para viajeros
 
 ### 키워드
 
-busan,incheon,daegu,daejeon,gwangju,gtx,arex,aeropuerto,tren,transbordo,ruta,estación,vacaciones
+busan,incheon,daegu,daejeon,gwangju,gtx,arex,aeropuerto,tren,transbordo,línea,estación,vacaciones
 
 ### 프로모션 텍스트
 
@@ -614,7 +614,7 @@ Séoul et Busan sans se perdre
 
 ### 키워드
 
-incheon,daegu,daejeon,gwangju,gtx,arex,aéroport,train,correspondance,itinéraire,station,voyage
+incheon,daegu,daejeon,gwangju,gtx,arex,aéroport,train,correspondance,itinéraire,station,voyage,ligne
 
 ### 프로모션 텍스트
 
@@ -764,7 +764,7 @@ Guia de Seul para viajantes
 
 ### 키워드
 
-busan,incheon,daegu,daejeon,gwangju,gtx,arex,aeroporto,trem,baldeação,rota,estação,turismo
+busan,incheon,daegu,daejeon,gwangju,gtx,arex,aeroporto,trem,baldeação,linha,estação,turismo,viagem
 
 ### 프로모션 텍스트
 
@@ -839,7 +839,7 @@ Korea Navi: маршруты метро
 
 ### 키워드
 
-инчхон,тэгу,тэджон,кванджу,gtx,arex,аэропорт,поезд,пересадка,маршрут,станция,туризм,путешествие
+инчхон,тэгу,тэджон,кванджу,gtx,arex,аэропорт,поезд,пересадка,линия,станция,туризм,путешествие,ktx
 
 ### 프로모션 텍스트
 
@@ -989,7 +989,7 @@ Find vej i Seoul og Busan
 
 ### 키워드
 
-incheon,daegu,daejeon,gwangju,gtx,arex,lufthavn,tog,skift,rute,station,rejse,turist,undergrundsbane
+incheon,daegu,daejeon,gwangju,gtx,arex,lufthavn,tog,skift,linje,station,rejse,turist,undergrundsbane
 
 ### 프로모션 텍스트
 
@@ -1289,7 +1289,7 @@ Seoul og Busan uten stress
 
 ### 키워드
 
-incheon,daegu,daejeon,gwangju,gtx,arex,flyplass,tog,bytte,rute,stasjon,reise,turist,ferie,metro
+incheon,daegu,daejeon,gwangju,gtx,arex,flyplass,tog,bytte,linje,stasjon,reise,turist,ferie,metro
 
 ### 프로모션 텍스트
 
@@ -1364,7 +1364,7 @@ Seoul en Busan zonder gedoe
 
 ### 키워드
 
-incheon,daegu,daejeon,gwangju,gtx,arex,luchthaven,trein,overstappen,route,station,reis,toerist
+incheon,daegu,daejeon,gwangju,gtx,arex,luchthaven,trein,overstappen,route,station,reis,toerist,lijn
 
 ### 프로모션 텍스트
 
@@ -1514,7 +1514,7 @@ Seoul och Busan utan stress
 
 ### 키워드
 
-incheon,daegu,daejeon,gwangju,gtx,arex,flygplats,tåg,byte,rutt,station,resa,turist,semester,metro
+incheon,daegu,daejeon,gwangju,gtx,arex,flygplats,tåg,byte,linje,station,resa,turist,semester,metro
 
 ### 프로모션 텍스트
 
@@ -1589,7 +1589,7 @@ Korea Navi: นำทางรถไฟใต้ดิน
 
 ### 키워드
 
-อินชอน,แทกู,แทจอน,กวางจู,gtx,arex,สนามบิน,รถไฟ,ต่อรถ,เส้นทาง,สถานี,เที่ยวเกาหลี,ท่องเที่ยว,ซับเวย์
+อินชอน,แทกู,แทจอน,กวางจู,gtx,arex,สนามบิน,ต่อรถ,เส้นทาง,สถานี,เที่ยวเกาหลี,ท่องเที่ยว,ซับเวย์,ทางออก
 
 ### 프로모션 텍스트
 
