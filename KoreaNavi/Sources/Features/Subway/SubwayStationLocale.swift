@@ -502,6 +502,7 @@ extension MetroLineData {
         "문정":        .init(ja: "ムンジョン",            en: "Munjeong"),
         "장지":        .init(ja: "チャンジ",              en: "Jangji"),
         "복정":        .init(ja: "ポクチョン",            en: "Bokjeong"),
+        "남위례":      .init(ja: "ナムウィレ",            en: "Namwirye"),
         "산성":        .init(ja: "サンソン",              en: "Sanseong"),
         "남한산성입구": .init(ja: "ナムハンサンソンイック",  en: "Namhansanseong"),
         "단대오거리":  .init(ja: "タンデオゴリ",           en: "Dandae O-geori"),
@@ -660,6 +661,11 @@ extension MetroLineData {
         case .chineseTraditional: return stationChineseTraditionalNames[ko] ?? ko
         default:        return stationLocale[ko]?.en ?? ko
         }
+    }
+
+    /// 역 고르기 검색에 걸리는가 — 규칙은 `StationSearch`.
+    static func stationMatches(_ ko: String, query: String) -> Bool {
+        StationSearch.score(ko, query: query) != nil
     }
 
     // Helper: subtitle (Korean name) when non-Korean language is selected

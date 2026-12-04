@@ -318,3 +318,61 @@ final class AttractionSearchTests: XCTestCase {
         XCTAssertNil(AttractionCard.detail(Attraction.Access(station: "삼성", exits: nil, walk: nil), .korean))
     }
 }
+
+final class StationSearchTests: XCTestCase {
+    /// "성수역"처럼 끝에 "역"을 붙여 쳐도 찾는다 (제보: "역"까지 치면 결과가 없었다).
+    func testTrailingStationWordIsIgnored() {
+        XCTAssertTrue(MetroLineData.stationMatches("성수", query: "성수역"))
+        XCTAssertTrue(MetroLineData.stationMatches("성수", query: "성수"))
+        XCTAssertTrue(MetroLineData.stationMatches("성수", query: "Seongsu Station"))
+        XCTAssertTrue(MetroLineData.stationMatches("성수", query: " seongsu "))
+        XCTAssertFalse(MetroLineData.stationMatches("성수", query: "강남역"))
+    }
+
+    /// 이름에 "역"이 든 역 · "역"으로 시작하는 역은 그대로 찾는다.
+    func testStationWordInsideName() {
+        XCTAssertTrue(MetroLineData.stationMatches("서울역", query: "서울역"))
+        XCTAssertTrue(MetroLineData.stationMatches("역삼", query: "역"))
+        XCTAssertTrue(MetroLineData.stationMatches("역삼", query: "역삼역"))
+        XCTAssertFalse(MetroLineData.stationMatches("성수", query: "역"))
+    }
+
+    /// 조금이라도 걸리면 찾는다: 치는 중인 한글 · 초성 · 오타 · 옛 로마자 · 이름보다 긴 검색어.
+    func testLooseMatches() {
+        let all = MetroLineData.allStationNames
+        func top(_ q: String, _ n: Int = 5) -> [String] { Array(StationSearch.rank(all, query: q).prefix(n)) }
+        XCTAssertEqual(top("성수").first, "성수")
+        XCTAssertTrue(top("성ㅅ").contains("성수"), "\(top("성ㅅ"))")
+        XCTAssertTrue(top("성수여").contains("성수"))
+        XCTAssertTrue(top("읻").contains("이대"))
+        XCTAssertTrue(top("ㅎㄷㅇㄱ").contains("홍대입구"))
+        XCTAssertTrue(top("선수").contains("성수"), "\(top("선수"))")
+        XCTAssertTrue(top("간남").contains("강남"))
+        XCTAssertTrue(top("성수동").contains("성수"))
+        XCTAssertTrue(top("Kangnam").contains("강남"))   // 맨 위는 공식 표기가 Kangnam Univ. 인 강남대
+        XCTAssertEqual(top("Chamsil").first, "잠실")
+        XCTAssertTrue(top("gangnm").contains("강남"))
+        XCTAssertTrue(top("Hongik University").contains("홍대입구"))
+        XCTAssertTrue(top("ほんでいっく").contains("홍대입구"))
+        XCTAssertTrue(top("江南").contains("강남"))
+        XCTAssertTrue(StationSearch.rank(all, query: "zzzzqqq").isEmpty)
+    }
+
+    /// 검색 버튼: 이름이 똑같은 역이 하나면 비슷한 역이 더 있어도 바로 고른다.
+    func testConfidentPick() {
+        let all = MetroLineData.allStationNames
+        XCTAssertEqual(StationSearch.confidentPick(StationSearch.rank(all, query: "성수역"), query: "성수역"), "성수")
+        XCTAssertNil(StationSearch.confidentPick(StationSearch.rank(all, query: "서울"), query: "서울"))
+    }
+
+    /// 8호선 남위례(복정 ↔ 산성)가 노선 · 좌표 · 이름 표에 다 있다 (제보: 역이 없었다).
+    func testNamwiryeIsOnLine8() throws {
+        let stations = try XCTUnwrap(MetroLineData.line8.routes.first?.stations)
+        let idx = try XCTUnwrap(stations.firstIndex(of: "남위례"))
+        XCTAssertEqual(stations[idx - 1], "복정")
+        XCTAssertEqual(stations[idx + 1], "산성")
+        XCTAssertNotNil(MetroLineData.stationCoordinates["남위례"])
+        XCTAssertEqual(MetroLineData.displayName(for: "남위례", language: .english), "Namwirye")
+        XCTAssertFalse(MetroLineData.findAnyJourneys(from: "남위례", to: "잠실").isEmpty)
+    }
+}

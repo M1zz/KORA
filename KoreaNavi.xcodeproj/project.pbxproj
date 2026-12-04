@@ -43,6 +43,7 @@
 		AA053 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = AA155 /* InfoPlist.xcstrings */; };
 		AA060 /* SeoulTransitConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA160 /* SeoulTransitConfig.swift */; };
 		AA061 /* StationAnnouncementListener.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA161 /* StationAnnouncementListener.swift */; };
+		AA0S1 /* StationSearch.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1S1 /* StationSearch.swift */; };
 		AA062 /* PlatformDirectionScanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA162 /* PlatformDirectionScanner.swift */; };
 		AA070 /* SubwayLineDataExpansion.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA170 /* SubwayLineDataExpansion.swift */; };
 		AA071 /* SubwayLineDataRegional.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA171 /* SubwayLineDataRegional.swift */; };
@@ -178,6 +179,7 @@
 		AA155 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
 		AA160 /* SeoulTransitConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeoulTransitConfig.swift; sourceTree = "<group>"; };
 		AA161 /* StationAnnouncementListener.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StationAnnouncementListener.swift; sourceTree = "<group>"; };
+		AA1S1 /* StationSearch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StationSearch.swift; sourceTree = "<group>"; };
 		AA162 /* PlatformDirectionScanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlatformDirectionScanner.swift; sourceTree = "<group>"; };
 		AA170 /* SubwayLineDataExpansion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubwayLineDataExpansion.swift; sourceTree = "<group>"; };
 		AA171 /* SubwayLineDataRegional.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubwayLineDataRegional.swift; sourceTree = "<group>"; };
@@ -459,6 +461,7 @@
 				AA135 /* RealtimeArrivalService.swift */,
 				AA145 /* TransitPositionTracker.swift */,
 				AA161 /* StationAnnouncementListener.swift */,
+				AA1S1 /* StationSearch.swift */,
 				AA162 /* PlatformDirectionScanner.swift */,
 				AA191 /* KoreaNaviPaywallView.swift */,
 				AA192 /* KoreaNaviExitGuideView.swift */,
@@ -812,6 +815,7 @@
 				AA035 /* RealtimeArrivalService.swift in Sources */,
 				AA045 /* TransitPositionTracker.swift in Sources */,
 				AA061 /* StationAnnouncementListener.swift in Sources */,
+				AA0S1 /* StationSearch.swift in Sources */,
 				AA062 /* PlatformDirectionScanner.swift in Sources */,
 				AA090 /* KoreaNaviPro.swift in Sources */,
 				AA091 /* KoreaNaviPaywallView.swift in Sources */,

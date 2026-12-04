@@ -82,7 +82,7 @@ struct WatchRideView: View {
 }
 
 /// 타는 중 — 남은 정거장을 크게, 그 아래 내릴 역과 다음 역.
-/// 한 정거장 남으면 화면 전체가 '다음 정거장에서 내리세요' 로 바뀐다.
+/// 한 정거장 남으면 화면 전체가 '한 정거장 더 가세요' 로 바뀐다.
 struct RideBody: View {
     let ride: RideSnapshot
     let now: Date

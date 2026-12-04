@@ -33,7 +33,7 @@ struct RideSnapshot: Codable, Equatable {
     struct Labels: Codable, Equatable {
         var getOffAt: String        // "내릴 역"
         var nextStation: String     // "다음역"
-        var nextStopGetOff: String  // "다음 정거장에서 내리세요"
+        var nextStopGetOff: String  // "한 정거장 더 가세요" — 한 정거장 남았을 때. "내리세요"로 시작하면 지금 역에서 내린다
         var getOffNow: String       // "지금 내리세요!"
         var transfer: String        // "환승"
     }

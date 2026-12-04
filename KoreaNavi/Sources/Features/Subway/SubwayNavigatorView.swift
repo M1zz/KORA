@@ -2979,13 +2979,8 @@ struct StationSearchSheet: View {
                     : stationsOnSelectedLine)
             .filter { $0 != excluding }
         guard !q.isEmpty else { return base }
-        return base.filter { s in
-            s.contains(q)
-                || MetroLineData.displayName(for: s, language: .japanese).contains(q)
-                || MetroLineData.displayName(for: s, language: .english).lowercased().contains(q.lowercased())
-                || MetroLineData.displayName(for: s, language: .chinese).contains(q)
-                || MetroLineData.displayName(for: s, language: .chineseTraditional).contains(q)
-        }
+        // 잘 맞는 역이 위로 온다 (같은 점수끼리는 위 정렬 그대로).
+        return StationSearch.rank(base, query: q)
     }
 
     /// 검색어에 맞는 명소 (코엑스 → 삼성 · 봉은사). 검색할 때만.
@@ -3027,10 +3022,10 @@ struct StationSearchSheet: View {
                 }
             }
             .searchable(text: $query, prompt: NavLoc.searchPrompt.resolved(displayLanguage))
-            // 검색 키보드의 버튼은 '검색'. 결과가 하나뿐이면 바로 그 역을 고른다.
+            // 검색 키보드의 버튼은 '검색'. 결과가 하나뿐이거나 이름이 똑같은 역이 하나면 바로 그 역을 고른다.
             .submitLabel(.search)
             .onSubmit(of: .search) {
-                if filtered.count == 1, let only = filtered.first {
+                if let only = StationSearch.confidentPick(filtered, query: query.trimmingCharacters(in: .whitespaces)) {
                     onSelect(only)
                     dismiss()
                 } else if filtered.isEmpty, matchingAttractions.count == 1,
