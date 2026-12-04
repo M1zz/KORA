@@ -376,3 +376,41 @@ final class StationSearchTests: XCTestCase {
         XCTAssertFalse(MetroLineData.findAnyJourneys(from: "남위례", to: "잠실").isEmpty)
     }
 }
+
+final class DirectionScanDecisionTests: XCTestCase {
+    /// 볼 순서: 지금 구간 → 뒤 구간들 → 지나온 구간들.
+    func testOrderStartsAtPreferred() {
+        XCTAssertEqual(DirectionScanDecision.order(count: 3, preferred: 1), [1, 2, 0])
+        XCTAssertEqual(DirectionScanDecision.order(count: 3, preferred: 0), [0, 1, 2])
+        XCTAssertEqual(DirectionScanDecision.order(count: 2, preferred: 9), [1, 0])
+        XCTAssertTrue(DirectionScanDecision.order(count: 0, preferred: 0).isEmpty)
+    }
+
+    /// 환승역: 지금 구간에는 반대 방향으로, 다음 구간에는 맞는 방향으로 걸리면 맞는 구간을 고른다.
+    func testBoardOnAnySegmentWins() {
+        let d = DirectionScanDecision.decide([
+            (0, .wrongDirection(matched: "서울역")),
+            (1, .board(matched: "오이도")),
+        ])
+        XCTAssertEqual(d?.target, 1)
+        XCTAssertEqual(d?.verdict, .board(matched: "오이도"))
+    }
+
+    /// 두 구간 다 맞으면 먼저 보는 구간(지금 구간).
+    func testPreferredSegmentWinsATie() {
+        let d = DirectionScanDecision.decide([
+            (1, .board(matched: "사당")),
+            (0, .board(matched: "사당")),
+        ])
+        XCTAssertEqual(d?.target, 1)
+    }
+
+    func testFallsBackToSkipsThenWrongThenAmbiguous() {
+        XCTAssertEqual(DirectionScanDecision.decide([
+            (0, .wrongDirection(matched: "개화")), (1, .skipsStop(serviceWord: "급행", station: "사평")),
+        ])?.target, 1)
+        XCTAssertEqual(DirectionScanDecision.decide([(0, nil), (1, .wrongDirection(matched: "개화"))])?.target, 1)
+        XCTAssertEqual(DirectionScanDecision.decide([(0, .ambiguous), (1, nil)])?.verdict, .ambiguous)
+        XCTAssertNil(DirectionScanDecision.decide([(0, nil), (1, nil)]))
+    }
+}

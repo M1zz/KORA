@@ -13,138 +13,59 @@ import Vision
 // The text is split into board rows and judged by `TrainBoardJudge`, which also
 // catches a train type (급행) that passes the rider's station.
 
-// MARK: - Inline scanner (embedded live "window")
-//
-// A live camera pane embedded directly in the ride block — the rider just holds
-// the phone up to the train's destination display and the pane borders GREEN
-// (board) or RED (wrong train). No sheet to open.
-struct InlineDirectionScanner: View {
-    let forwardMarkers: Set<String>
-    let backwardMarkers: Set<String>
-    var nextStopMarkers: Set<String> = []
-    var boarding: String = ""
-    var destination: String = ""
-    var services: [TrainService] = []
-    let displayLanguage: StationLanguage
+// MARK: - 판정 재료
 
-    @StateObject private var cam = DirectionCameraModel()
+/// 열차 한 번(구간 하나)을 판정할 재료. 경로가 정해질 때 구간마다 하나씩 만들어 둔다.
+struct DirectionScanTarget: Identifiable {
+    let id: Int                  // 구간 번호
+    let title: String            // "신분당선 신사행"
+    let color: Color
+    let judge: TrainBoardJudge
+}
 
-    private var borderColor: Color {
-        switch cam.verdict {
-        case .correct: return .green
-        case .wrong, .skips: return .red
-        default:       return .white.opacity(0.3)
-        }
-    }
-
-    /// Reading of the recognized destination in the rider's language (e.g.
-    /// カンナム / Gangnam / 江南). The Korean original stays the anchor — it's what's
-    /// on the sign — and this reading is shown smaller beneath it. nil when the
-    /// reading equals the Korean (or for Korean mode).
-    private var localizedReading: String? {
-        guard let s = cam.matchedText, !s.isEmpty, displayLanguage != .korean else { return nil }
-        let reading = MetroLineData.displayName(for: s, language: displayLanguage)
-        return reading == s ? nil : reading
-    }
-
-    var body: some View {
-        ZStack {
-            CameraPreview(session: cam.session)
-            Color.black.opacity(0.001)   // keep the layer alive even before frames
-
-            // Full-pane verdict: the recognized destination (the *reason*) fills
-            // the view huge, with the short verdict beneath it.
-            switch cam.verdict {
-            case .denied:
-                fullVerdict(station: nil, verdict: NavLoc.scanNoCamera.resolved(displayLanguage), color: .orange, icon: "video.slash.fill")
-            case .correct:
-                fullVerdict(station: cam.matchedText, reading: localizedReading, verdict: NavLoc.scanCorrect.resolved(displayLanguage), color: .green, icon: "checkmark.circle.fill")
-            case .wrong:
-                fullVerdict(station: cam.matchedText, reading: localizedReading, verdict: NavLoc.scanWrong.resolved(displayLanguage), color: .red, icon: "xmark.octagon.fill")
-            case .skips:
-                // The train type (급행) is the reason — show it as read on the sign.
-                fullVerdict(station: cam.matchedText, reading: skipsReading, verdict: skipsVerdict, color: .red, icon: "forward.fill")
-            default:
-                VStack {
-                    Spacer()
-                    Text(NavLoc.scanAimPrompt.resolved(displayLanguage))
-                        .font(.subheadline).fontWeight(.bold)
-                        .foregroundStyle(.white)
-                        .padding(.horizontal, 12).padding(.vertical, 8)
-                        .background(.black.opacity(0.4), in: Capsule())
-                        .padding(12)
-                }
+/// 여러 구간의 판정을 하나로 모은다 — 카메라는 어느 구간에 서 있는지 모른 채 열린다.
+///
+/// `verdicts` 는 먼저 볼 순서대로 온다(지금 보고 있는 구간, 그다음 구간들, 지나온 구간들).
+/// 환승역처럼 한 번 찍은 것이 여러 구간에 걸리면:
+///   1) 어느 구간이든 "타세요"가 있으면 그 구간 (여럿이면 앞 순서)
+///   2) 없으면 "이 열차는 서지 않는다"
+///   3) 없으면 "반대 방향"
+///   4) 그것도 없으면 "둘 다 적혀 있다"
+enum DirectionScanDecision {
+    static func decide(_ verdicts: [(target: Int, verdict: TrainBoardJudge.Verdict?)])
+        -> (target: Int, verdict: TrainBoardJudge.Verdict)? {
+        func first(_ match: (TrainBoardJudge.Verdict) -> Bool) -> (target: Int, verdict: TrainBoardJudge.Verdict)? {
+            for item in verdicts {
+                if let v = item.verdict, match(v) { return (item.target, v) }
             }
+            return nil
         }
-        .frame(height: 230)
-        .clipShape(RoundedRectangle(cornerRadius: 16))
-        .overlay(
-            RoundedRectangle(cornerRadius: 16)
-                .strokeBorder(borderColor, lineWidth: 6)
-                .animation(.easeOut(duration: 0.2), value: cam.verdict)
-        )
-        .task {
-            cam.configure(forward: forwardMarkers, backward: backwardMarkers, nextStop: nextStopMarkers,
-                          boarding: boarding, destination: destination, services: services)
-            await cam.start()
-        }
-        .onDisappear { cam.stop() }
+        return first { if case .board = $0 { return true } else { return false } }
+            ?? first { if case .skipsStop = $0 { return true } else { return false } }
+            ?? first { if case .wrongDirection = $0 { return true } else { return false } }
+            ?? first { $0 == .ambiguous }
     }
 
-    /// "急行" / "Express" under the Korean "급행"; nil in Korean mode.
-    private var skipsReading: String? {
-        displayLanguage == .korean ? nil : NavLoc.trainTypeExpress.resolved(displayLanguage)
-    }
-
-    /// "Doesn't stop at 신방화 — take a local train".
-    private var skipsVerdict: String {
-        let station = MetroLineData.displayName(for: cam.skippedStation ?? "", language: displayLanguage)
-        return NavLoc.scanSkipsStop.fill(displayLanguage, station)
-    }
-
-    private func fullVerdict(station: String?, reading: String? = nil, verdict: String, color: Color, icon: String) -> some View {
-        ZStack {
-            color.opacity(0.4)
-            VStack(spacing: 4) {
-                if let station, !station.isEmpty {
-                    Image(systemName: icon)
-                        .font(.system(size: 30, weight: .black))
-                    // Korean original is the anchor (matches the platform sign)…
-                    Text(station)
-                        .font(.system(size: 72, weight: .black))
-                        .minimumScaleFactor(0.3)
-                        .lineLimit(1)
-                    // …with the reading (カンナム / Gangnam / 江南) smaller beneath.
-                    if let reading {
-                        Text(reading)
-                            .font(.title3).fontWeight(.heavy)
-                            .minimumScaleFactor(0.5).lineLimit(1)
-                            .opacity(0.95)
-                    }
-                    Text(verdict)
-                        .font(.subheadline).fontWeight(.bold)
-                } else {
-                    Image(systemName: icon).font(.system(size: 34, weight: .black))
-                    Text(verdict).font(.title3).fontWeight(.heavy)
-                        .multilineTextAlignment(.center)
-                }
-            }
-            .foregroundStyle(.white)
-            .shadow(color: .black.opacity(0.5), radius: 4, y: 1)
-            .padding(.horizontal, 16)
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-        }
+    /// 볼 순서: 지금 구간 → 뒤 구간들 → 지나온 구간들(가까운 것부터).
+    static func order(count: Int, preferred: Int) -> [Int] {
+        guard count > 0 else { return [] }
+        let p = min(max(preferred, 0), count - 1)
+        return Array(p..<count) + Array((0..<p).reversed())
     }
 }
 
-struct PlatformDirectionScanner: View {
-    let forwardMarkers: Set<String>     // station/terminus names in the rider's direction
-    let backwardMarkers: Set<String>    // names in the opposite direction
-    let towardLabel: String             // human label, e.g. "당고개 방면"
-    let lineColor: Color
+// MARK: - 촬영 화면 (독립된 전체 화면)
+//
+// 경로 화면 · 노선 화면 어디서든 열린다. 좌상단 X 로 닫으면 열었던 화면으로 돌아간다.
+// 행선지를 비추면 경로의 모든 구간에서 찾아 초록(타세요) / 빨강(반대 방향 · 서지 않는 열차)으로 답한다.
+struct DirectionCameraScreen: View {
+    let targets: [DirectionScanTarget]
+    /// 먼저 볼 구간 (연 화면이 보여 주던 구간).
+    let preferred: Int
     let displayLanguage: StationLanguage
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
     @StateObject private var cam = DirectionCameraModel()
 
     var body: some View {
@@ -152,13 +73,13 @@ struct PlatformDirectionScanner: View {
             CameraPreview(session: cam.session)
                 .ignoresSafeArea()
 
-            // Dim for legibility of the overlay text.
-            LinearGradient(colors: [.black.opacity(0.55), .clear, .black.opacity(0.7)],
+            // 위아래 글자가 읽히게 어둡게.
+            LinearGradient(colors: [.black.opacity(0.6), .clear, .black.opacity(0.7)],
                            startPoint: .top, endPoint: .bottom)
                 .ignoresSafeArea()
                 .allowsHitTesting(false)
 
-            // Full-screen verdict border — GREEN = right direction, RED = wrong.
+            // 화면 테두리 — 초록 = 맞는 방향, 빨강 = 아니다.
             if let c = borderColor {
                 Rectangle()
                     .strokeBorder(c, lineWidth: 16)
@@ -176,15 +97,15 @@ struct PlatformDirectionScanner: View {
                     .padding(.bottom, 40)
             }
         }
+        .background(Color.black.ignoresSafeArea())
         .animation(.easeOut(duration: 0.2), value: cam.verdict)
         .task {
-            cam.configure(forward: forwardMarkers, backward: backwardMarkers)
+            cam.configure(targets: targets, preferred: preferred)
             await cam.start()
         }
         .onDisappear { cam.stop() }
     }
 
-    /// Border tint for the current verdict (nil = no border while searching).
     private var borderColor: Color? {
         switch cam.verdict {
         case .correct: return .green
@@ -194,27 +115,40 @@ struct PlatformDirectionScanner: View {
     }
 
     private var header: some View {
-        HStack {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(NavLoc.scanAimPrompt.resolved(displayLanguage))
-                    .font(.callout).fontWeight(.semibold)
-                    .foregroundStyle(.white.opacity(0.9))
-                Text(towardLabel)
-                    .font(.title3).fontWeight(.black)
-                    .foregroundStyle(.white)
-            }
-            Spacer()
+        VStack(alignment: .leading, spacing: 14) {
             Button { dismiss() } label: {
-                Image(systemName: "xmark.circle.fill")
-                    .font(.title)
-                    .foregroundStyle(.white.opacity(0.85))
-                    .symbolRenderingMode(.hierarchical)
+                Image(systemName: "xmark")
+                    .font(.title3).fontWeight(.bold)
+                    .foregroundStyle(.white)
+                    .frame(width: 44, height: 44)
+                    .background(.black.opacity(reduceTransparency ? 0.85 : 0.45), in: Circle())
             }
+            .buttonStyle(.plain)
             .accessibilityLabel(NavLoc.close.resolved(displayLanguage))
             .accessibilityInputLabels([Text(NavLoc.close.resolved(displayLanguage))])
+            .accessibilityIdentifier("camera.close")
+
+            Text(NavLoc.scanAnytime.resolved(displayLanguage))
+                .font(.title3).fontWeight(.black)
+                .foregroundStyle(.white)
+                .fixedSize(horizontal: false, vertical: true)
+                .shadow(color: .black.opacity(0.5), radius: 4, y: 1)
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, 20)
-        .padding(.top, 16)
+        .padding(.top, 12)
+    }
+
+    /// 걸린 구간 ("신분당선 신사행") — 여러 구간 가운데 어느 열차 얘기인지 알려 준다.
+    private var matchedTarget: DirectionScanTarget? {
+        cam.matchedTarget.flatMap { id in targets.first { $0.id == id } }
+    }
+
+    /// 읽은 역 이름의 사용자 언어 표기 (カンナム / Gangnam / 江南). 한국어와 같으면 nil.
+    private var localizedReading: String? {
+        guard let s = cam.matchedText, !s.isEmpty, displayLanguage != .korean else { return nil }
+        let reading = MetroLineData.displayName(for: s, language: displayLanguage)
+        return reading == s ? nil : reading
     }
 
     @ViewBuilder private var verdictCard: some View {
@@ -222,56 +156,79 @@ struct PlatformDirectionScanner: View {
         case .correct:
             verdictBox(icon: "checkmark.circle.fill",
                        title: NavLoc.scanCorrect.resolved(displayLanguage),
-                       detail: cam.matchedText,
+                       station: cam.matchedText, reading: localizedReading,
                        color: .green)
         case .wrong:
             verdictBox(icon: "xmark.octagon.fill",
                        title: NavLoc.scanWrong.resolved(displayLanguage),
-                       detail: cam.matchedText,
+                       station: cam.matchedText, reading: localizedReading,
                        color: .red)
         case .skips:
+            // 열차 종류(급행)가 이유다 — 전광판에 적힌 그대로 보여 준다.
             verdictBox(icon: "forward.fill",
                        title: NavLoc.scanSkipsStop.fill(displayLanguage,
                            MetroLineData.displayName(for: cam.skippedStation ?? "", language: displayLanguage)),
-                       detail: cam.matchedText,
+                       station: cam.matchedText,
+                       reading: displayLanguage == .korean ? nil : NavLoc.trainTypeExpress.resolved(displayLanguage),
                        color: .red)
         case .searching, .ambiguous:
             verdictBox(icon: "viewfinder",
-                       title: NavLoc.scanSearching.resolved(displayLanguage),
-                       detail: nil,
+                       title: NavLoc.scanAimPrompt.resolved(displayLanguage),
+                       station: nil, reading: nil,
                        color: .white.opacity(0.85))
         case .denied:
             verdictBox(icon: "video.slash.fill",
                        title: NavLoc.scanNoCamera.resolved(displayLanguage),
-                       detail: nil,
+                       station: nil, reading: nil,
                        color: .orange)
         }
     }
 
-    private func verdictBox(icon: String, title: String, detail: String?, color: Color) -> some View {
-        HStack(spacing: 14) {
-            Image(systemName: icon)
-                .font(.system(size: 38, weight: .black))
-                .foregroundStyle(color)
-            VStack(alignment: .leading, spacing: 3) {
-                Text(title)
-                    .font(.title2).fontWeight(.black)
+    private func verdictBox(icon: String, title: String, station: String?, reading: String?, color: Color) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            if let target = matchedTarget, station != nil {
+                Text(target.title)
+                    .font(.body).fontWeight(.bold)
                     .foregroundStyle(.white)
-                if let detail, !detail.isEmpty {
-                    Text(detail)
-                        .font(.callout).fontWeight(.semibold)
-                        .foregroundStyle(.white.opacity(0.8))
-                }
+                    .lineLimit(2)
+                    .padding(.horizontal, 12).padding(.vertical, 6)
+                    .background(target.color, in: Capsule())
             }
-            Spacer(minLength: 0)
+            HStack(spacing: 14) {
+                Image(systemName: icon)
+                    .font(.system(size: 38, weight: .black))
+                    .foregroundStyle(color)
+                VStack(alignment: .leading, spacing: 3) {
+                    if let station, !station.isEmpty {
+                        // 한글이 기준이다 — 승강장 표지에 적힌 글자와 맞춰 본다.
+                        Text(station)
+                            .font(.system(size: 44, weight: .black))
+                            .foregroundStyle(.white)
+                            .minimumScaleFactor(0.4)
+                            .lineLimit(1)
+                        if let reading {
+                            Text(reading)
+                                .font(.title3).fontWeight(.heavy)
+                                .foregroundStyle(.white.opacity(0.9))
+                                .minimumScaleFactor(0.5).lineLimit(1)
+                        }
+                    }
+                    Text(title)
+                        .font(.title3).fontWeight(.black)
+                        .foregroundStyle(.white)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                Spacer(minLength: 0)
+            }
         }
         .padding(18)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.ultraThinMaterial)
+        .background(reduceTransparency ? AnyShapeStyle(Color.black.opacity(0.9)) : AnyShapeStyle(.ultraThinMaterial))
         .background(color.opacity(0.18))
         .clipShape(RoundedRectangle(cornerRadius: 22))
         .overlay(RoundedRectangle(cornerRadius: 22).strokeBorder(color.opacity(0.6), lineWidth: 2))
         .animation(.spring(response: 0.35, dampingFraction: 0.75), value: cam.verdict)
+        .accessibilityElement(children: .combine)
     }
 }
 
@@ -288,19 +245,22 @@ final class DirectionCameraModel: ObservableObject, @unchecked Sendable {
     @Published private(set) var matchedText: String?
     /// For `.skips`: the station the train passes without stopping.
     @Published private(set) var skippedStation: String?
+    /// 판정이 걸린 구간 (`DirectionScanTarget.id`).
+    @Published private(set) var matchedTarget: Int?
 
     let session = AVCaptureSession()
     private let videoQueue = DispatchQueue(label: "kora.direction.scanner")
     private let output = AVCaptureVideoDataOutput()
     private let delegate = SampleHandler()
 
-    private var judge = TrainBoardJudge(forward: [], backward: [])
+    /// 볼 순서대로 놓인 구간별 판정기.
+    private var judges: [(target: Int, judge: TrainBoardJudge)] = []
     private var missStreak = 0   // consecutive frames with no matching destination
 
-    func configure(forward: Set<String>, backward: Set<String>, nextStop: Set<String> = [],
-                   boarding: String = "", destination: String = "", services: [TrainService] = []) {
-        judge = TrainBoardJudge(forward: forward, backward: backward, nextStop: nextStop,
-                                boarding: boarding, destination: destination, services: services)
+    func configure(targets: [DirectionScanTarget], preferred: Int) {
+        let position = targets.firstIndex { $0.id == preferred } ?? 0
+        judges = DirectionScanDecision.order(count: targets.count, preferred: position)
+            .map { (targets[$0].id, targets[$0].judge) }
         delegate.onText = { [weak self] boxes in
             self?.evaluate(TrainBoardJudge.rows(from: boxes))
         }
@@ -340,11 +300,12 @@ final class DirectionCameraModel: ObservableObject, @unchecked Sendable {
 
     /// Called on `videoQueue` from the OCR delegate; publishes on the main thread.
     private func evaluate(_ rows: [String]) {
-        let result = judge.judge(rows: rows)
+        let decision = DirectionScanDecision.decide(judges.map { ($0.target, $0.judge.judge(rows: rows)) })
 
         DispatchQueue.main.async { [weak self] in
             guard let self else { return }
-            switch result {
+            self.matchedTarget = decision?.target ?? (self.missStreak >= 2 ? nil : self.matchedTarget)
+            switch decision?.verdict {
             case .board(let station):
                 self.missStreak = 0
                 self.verdict = .correct; self.matchedText = station; self.skippedStation = nil

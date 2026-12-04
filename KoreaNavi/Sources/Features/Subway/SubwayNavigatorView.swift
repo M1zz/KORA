@@ -78,7 +78,13 @@ struct SubwayNavigatorView: View {
     @State private var showFromPicker = false
     @State private var showToPicker = false
     @State private var showLanguagePicker = false
-    @State private var directionCameraHidden = false
+    /// 촬영 화면(독립된 전체 화면). 경로 화면 · 노선 화면의 카메라 버튼과 화면 끝 스와이프가 연다.
+    @State private var showDirectionCamera = false
+    /// 구간마다 하나씩, 경로가 정해질 때 미리 만들어 둔 행선지 판정기.
+    @State private var scanJudges: [TrainBoardJudge] = []
+    /// 박스 안 스와이프로 미리 보고 있는 뒤 구간. nil = 지금 구간을 보고 있다.
+    /// 미리 보기는 화면만 덮는다 — 탑승 상태 · 역 세기는 그대로 간다.
+    @State private var previewIdx: Int? = nil
     @State private var selectedJourneyIdx = 0
     /// "" = auto-detect from system locale; otherwise StationLanguage.rawValue
     @AppStorage("kora.display_language") private var languagePref: String = ""
@@ -163,6 +169,7 @@ struct SubwayNavigatorView: View {
     @State private var arrivalRecorded = false
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.layoutDirection) private var layoutDirection
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
     @Environment(\.accessibilityDifferentiateWithoutColor) private var differentiateWithoutColor
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -231,6 +238,20 @@ struct SubwayNavigatorView: View {
         .sheet(isPresented: $showPaywall) {
             KoreaNaviPaywallView(lang: displayLanguage, reason: paywallReason)
         }
+        .fullScreenCover(isPresented: $showDirectionCamera) {
+            if let j = journey {
+                DirectionCameraScreen(
+                    targets: scanTargets(for: j),
+                    // 경로 화면에서 열면 첫 구간, 노선 화면에서 열면 보고 있던 구간부터 본다.
+                    preferred: journeyConfirmed ? min(previewIdx ?? currentBlockIdx, j.segments.count - 1) : 0,
+                    displayLanguage: displayLanguage
+                )
+            }
+        }
+        .onChange(of: journey?.id, initial: true) { _, _ in
+            // 경로가 정해지는 순간 모든 구간의 판정 재료를 만들어 둔다 (촬영 화면이 바로 쓴다).
+            scanJudges = journey.map(makeScanJudges) ?? []
+        }
         .sheet(isPresented: $screenshotExitGuide) {
             ExitGuideSheet(stationKo: "명동", lang: displayLanguage)
         }
@@ -279,6 +300,7 @@ struct SubwayNavigatorView: View {
         }
         .onChange(of: journey?.id) { _, _ in
             currentBlockIdx = 0
+            previewIdx = nil
             boardedAt = nil
             boardedSegmentIdx = -1
             journeyGuided = nil
@@ -363,6 +385,7 @@ struct SubwayNavigatorView: View {
                 ScrollView {
                     VStack(spacing: 16) {
                         finishedBlock(j: j)
+                            .simultaneousGesture(pageSwipeGesture(in: j))
                         arrivalProNote
                         // 이미 Pro 인 사람이 또 한 번 무사히 내린 순간에만 응원을 부탁한다.
                         // 아직 안 산 사람에게는 위의 Pro 안내가 맞는 길이다.
@@ -395,29 +418,51 @@ struct SubwayNavigatorView: View {
                     showPaywall = true
                 }
             }
+
+            // 뒤 구간 미리 보기 — 지금 구간 위에 덮는다. 아래 장이 살아 있어야
+            // 역 세기 · 잠금 화면 · 워치 갱신(그 장의 task)이 끊기지 않는다.
+            if let p = previewIdx, j.segments.indices.contains(p) {
+                ScrollView {
+                    rideBlock(seg: j.segments[p], segIdx: p,
+                              isLast: p == j.segments.count - 1, j: j)
+                        .padding(.horizontal, 16)
+                        .padding(.top, 14)
+                        .padding(.bottom, 16)
+                        .frame(maxWidth: .infinity, alignment: .top)
+                }
+                .scrollIndicators(.hidden)
+                .background(KoreaNaviTheme.background)
+                .id("preview-\(p)")
+                .transition(pageTransition)
+                .zIndex(2)
+            }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .animation(.spring(response: 0.42, dampingFraction: 0.9), value: currentBlockIdx)
+        .animation(reduceMotion ? .easeInOut(duration: 0.2) : .spring(response: 0.42, dampingFraction: 0.9), value: previewIdx)
         .clipped()
-        .simultaneousGesture(
-            DragGesture(minimumDistance: 40)
-                .onEnded { v in
-                    guard abs(v.translation.width) > abs(v.translation.height),
-                          v.translation.width > 80 else { return }
-                    let prev = currentBlockIdx - 1
-                    // 타는 중에는 지난 구간으로 돌아가지 않는다. 돌아가면 탑승 상태와 화면이 어긋나 빠져나올 수 없다.
-                    guard boardedAt == nil, prev >= 0, prev <= maxCompletedIdx else { return }
-                    revisitFromIdx = prev
-                    showRevisitAlert = true
-                }
-        )
+        .safeAreaInset(edge: .top, spacing: 0) {
+            if currentBlockIdx < j.segments.count {
+                rideHeader(for: j)
+            }
+        }
+        .overlay(alignment: .trailing) {
+            if currentBlockIdx < j.segments.count { cameraEdgeSwipe }
+        }
         .safeAreaInset(edge: .bottom, spacing: 0) {
             VStack(spacing: 0) {
                 let segIdx = currentBlockIdx
                 let isValidSeg = j.segments.indices.contains(segIdx)
                 let isLastSeg = segIdx == j.segments.count - 1
                 let segBoarded = boardedSegmentIdx == segIdx
-                if isValidSeg {
+                if isValidSeg, previewIdx != nil {
+                    // 미리 보는 중에는 밀어서 타기/환승이 아니라 돌아가는 길을 둔다.
+                    backToCurrentRideButton(color: j.segments[segIdx].line.color)
+                        .padding(.horizontal, 16)
+                        .padding(.top, 10)
+                        .padding(.bottom, 12)
+                        .transition(.opacity)
+                } else if isValidSeg {
                     if !segBoarded {
                         boardSlider(seg: j.segments[segIdx], j: j)
                             .padding(.horizontal, 16)
@@ -444,14 +489,20 @@ struct SubwayNavigatorView: View {
                                 removal: .opacity))
                     }
                 }
-                pageDotsIndicator(count: pageCount, current: currentBlockIdx, journey: j)
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 12)
+                if isValidSeg {
+                    // 페이지 표시는 노선 박스 안에 있다 (rideBlock).
+                    Color.clear.frame(height: 8)
+                } else {
+                    pageDotsIndicator(count: pageCount, current: currentBlockIdx, journey: j)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 12)
+                }
             }
             // 투명도 줄이기: 비치는 유리 대신 불투명한 바탕(밀어서 타기 글자가 뒤 내용과 섞이지 않게).
             .background(reduceTransparency ? AnyShapeStyle(KoreaNaviTheme.background) : AnyShapeStyle(.ultraThinMaterial))
             .animation(.spring(response: 0.35, dampingFraction: 0.8), value: boardedAt != nil)
             .animation(.spring(response: 0.35, dampingFraction: 0.8), value: currentBlockIdx)
+            .animation(.spring(response: 0.35, dampingFraction: 0.8), value: previewIdx)
         }
         .alert(revisitAlertTitle, isPresented: $showRevisitAlert) {
             Button(revisitStayLabel) {
@@ -468,6 +519,159 @@ struct SubwayNavigatorView: View {
                 revisitFromIdx = nil
             }
         }
+    }
+
+    // MARK: 노선 화면 헤더 · 카메라 진입
+
+    /// 노선 화면 헤더: 가운데 경로명("성수 → 강남"), 오른쪽 카메라 버튼. 역 이름이 길면 말줄임.
+    private func rideHeader(for j: TransferJourney) -> some View {
+        let name = { (ko: String) in MetroLineData.displayName(for: ko, language: displayLanguage) }
+        let from = name(j.segments.first?.stations.first ?? fromStation ?? "")
+        let to = name(j.segments.last?.stations.last ?? toStation ?? "")
+        return HStack(spacing: 8) {
+            // 카메라 버튼만큼 비워 경로명이 화면 가운데에 선다.
+            Color.clear.frame(width: 44, height: 44)
+            HStack(spacing: 6) {
+                Text(from).lineLimit(1).truncationMode(.tail)
+                Image(systemName: "arrow.forward")
+                    .font(.body.weight(.bold))
+                    .foregroundStyle(KoreaNaviTheme.labelSecondary)
+                Text(to).lineLimit(1).truncationMode(.tail)
+            }
+            .font(.headline)
+            .foregroundStyle(KoreaNaviTheme.labelPrimary)
+            .frame(maxWidth: .infinity)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("\(from) → \(to)")
+            .accessibilityAddTraits(.isHeader)
+            cameraButton
+        }
+        .padding(.horizontal, 16)
+        .padding(.top, 6)
+        .padding(.bottom, 2)
+        .background(KoreaNaviTheme.background)
+    }
+
+    /// 경로 화면 · 노선 화면 우측 상단의 카메라 버튼 (무료).
+    private var cameraButton: some View {
+        Button { openDirectionCamera() } label: {
+            Image(systemName: "camera.viewfinder")
+                .font(.title3).fontWeight(.semibold)
+                .foregroundStyle(KoreaNaviTheme.accent)
+                .frame(width: 44, height: 44)
+                .background(KoreaNaviTheme.accent.opacity(0.12), in: Circle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(NavLoc.scanDirectionButton.resolved(displayLanguage))
+        .accessibilityInputLabels([Text(NavLoc.scanDirectionButton.resolved(displayLanguage))])
+        .accessibilityIdentifier("camera.open")
+    }
+
+    private func openDirectionCamera() {
+        guard journey != nil else { return }
+        UIImpactFeedbackGenerator(style: .light).impactOccurred()
+        showDirectionCamera = true
+    }
+
+    /// 화면 끝(오른쪽, 아랍어처럼 오른쪽에서 왼쪽으로 읽는 화면은 왼쪽)에서 안으로 밀면 카메라.
+    /// 폭은 화면 여백(16)만큼이라 그 안쪽에 있는 노선 박스의 스와이프와 겹치지 않는다.
+    private var cameraEdgeSwipe: some View {
+        Color.clear
+            .frame(width: 16)
+            .frame(maxHeight: .infinity)
+            .contentShape(Rectangle())
+            .gesture(
+                DragGesture(minimumDistance: 12)
+                    .onEnded { v in
+                        let inward = layoutDirection == .rightToLeft ? v.translation.width : -v.translation.width
+                        guard inward > 40, inward > abs(v.translation.height) else { return }
+                        openDirectionCamera()
+                    }
+            )
+            .accessibilityHidden(true)
+    }
+
+    /// 구간마다 행선지 판정기 하나. 경로가 정해질 때 한 번 만든다.
+    private func makeScanJudges(for j: TransferJourney) -> [TrainBoardJudge] {
+        j.segments.map { seg in
+            let markers = directionMarkers(for: seg)
+            return TrainBoardJudge(forward: markers.forward, backward: markers.backward, nextStop: markers.nextStop,
+                                   boarding: seg.stations.first ?? "", destination: seg.stations.last ?? "",
+                                   services: trainServices(for: seg))
+        }
+    }
+
+    /// 촬영 화면에 넘길 재료 — 미리 만든 판정기에 지금 언어의 이름("신분당선 신사행")을 붙인다.
+    private func scanTargets(for j: TransferJourney) -> [DirectionScanTarget] {
+        let judges = scanJudges.count == j.segments.count ? scanJudges : makeScanJudges(for: j)
+        return j.segments.indices.map { i in
+            let seg = j.segments[i]
+            return DirectionScanTarget(
+                id: i,
+                title: lineDirectionLabel(seg: seg, terminus: terminiOverride[i] ?? seg.terminus),
+                color: seg.line.color,
+                judge: judges[i]
+            )
+        }
+    }
+
+    // MARK: 박스 안 스와이프 (노선 미리 보기)
+
+    /// 노선 박스 안에서만 듣는 좌우 스와이프.
+    /// 앞으로 밀면 뒤 구간을 미리 본다(탑승 상태는 그대로). 미리 보는 중에 뒤로 밀면 돌아온다.
+    /// 지금 구간에서 뒤로 밀면 예전처럼 지나온 구간으로 돌아갈지 묻는다(타는 중에는 묻지 않는다).
+    private func pageSwipeGesture(in j: TransferJourney) -> some Gesture {
+        DragGesture(minimumDistance: 40)
+            .onEnded { v in
+                guard abs(v.translation.width) > abs(v.translation.height) else { return }
+                // 읽는 방향 기준: 앞(다음 장)으로 넘기는 쪽이 +.
+                let forward = layoutDirection == .rightToLeft ? v.translation.width : -v.translation.width
+                if forward > 80 {
+                    guard currentBlockIdx < j.segments.count else { return }
+                    let next = (previewIdx ?? currentBlockIdx) + 1
+                    guard next < j.segments.count else { return }
+                    pageTransitionForward = true
+                    previewIdx = next
+                } else if forward < -80 {
+                    if let p = previewIdx {
+                        pageTransitionForward = false
+                        previewIdx = p - 1 > currentBlockIdx ? p - 1 : nil
+                        return
+                    }
+                    let prev = currentBlockIdx - 1
+                    // 타는 중에는 지난 구간으로 돌아가지 않는다. 돌아가면 탑승 상태와 화면이 어긋나 빠져나올 수 없다.
+                    guard boardedAt == nil, prev >= 0, prev <= maxCompletedIdx else { return }
+                    revisitFromIdx = prev
+                    showRevisitAlert = true
+                }
+            }
+    }
+
+    /// 미리 보기에서 지금 구간으로 돌아가는 버튼 (밀어서 타기 자리).
+    private func backToCurrentRideButton(color: Color) -> some View {
+        Button {
+            UIImpactFeedbackGenerator(style: .light).impactOccurred()
+            pageTransitionForward = false
+            previewIdx = nil
+        } label: {
+            HStack(spacing: 8) {
+                Image(systemName: "arrow.backward")
+                    .font(.body).fontWeight(.bold)
+                Text(NavLoc.backToCurrentRide.resolved(displayLanguage))
+                    .font(.callout).fontWeight(.bold)
+                    .lineLimit(2)
+                    .multilineTextAlignment(.center)
+            }
+            .foregroundStyle(color)
+            .frame(maxWidth: .infinity)
+            .frame(minHeight: 50)
+            .background(color.opacity(0.13), in: Capsule())
+            .overlay(Capsule().strokeBorder(color.opacity(highContrast ? 0.9 : 0.35),
+                                            lineWidth: highContrast ? 2.5 : 1.5))
+        }
+        .buttonStyle(.plain)
+        .accessibilityInputLabels([Text(NavLoc.backToCurrentRide.resolved(displayLanguage))])
+        .accessibilityIdentifier("preview.back")
     }
 
     private func pageDotsIndicator(count: Int, current: Int, journey: TransferJourney) -> some View {
@@ -699,6 +903,7 @@ struct SubwayNavigatorView: View {
     /// 환승역에 내렸다 — 다음 열차 칸으로 넘긴다.
     private func completeTransfer() {
         let nextIdx = currentBlockIdx + 1
+        previewIdx = nil
         maxCompletedIdx = max(maxCompletedIdx, currentBlockIdx)
         transferDragOffset = 0
         boardDragOffset = 0
@@ -711,6 +916,7 @@ struct SubwayNavigatorView: View {
 
     /// 마지막 열차에서 내렸다 — 도착 화면으로.
     private func completeAlight(finishedIdx: Int) {
+        previewIdx = nil
         maxCompletedIdx = max(maxCompletedIdx, currentBlockIdx)
         alightDragOffset = 0
         pageTransitionForward = true
@@ -747,6 +953,7 @@ struct SubwayNavigatorView: View {
 
     private func boardCurrentTrain(seg: JourneySegment, in j: TransferJourney) {
         guard boardedAt == nil else { return }
+        previewIdx = nil
         boardedAt = Date()
         boardedSegmentIdx = currentBlockIdx
         UIImpactFeedbackGenerator(style: .light).impactOccurred()
@@ -785,12 +992,19 @@ struct SubwayNavigatorView: View {
 
         let isBoarded = boardedSegmentIdx == segIdx
 
-        return ZStack(alignment: .top) {
+        return VStack(spacing: 14) {
+          ZStack(alignment: .top) {
             if isBoarded, let bt = boardedAt {
                 VStack(spacing: 18) {
-                    rideStatusHeader(icon: "tram.fill", status: boardedStatusLabel,
-                                     direction: lineDirectionLabel(seg: seg, terminus: displayedTerminus),
-                                     color: seg.line.color)
+                    // 제목: "신분당선 신사행" — 타고 있는 열차. 상태 꼬리표("탑승 중")는 뗐다.
+                    Text(lineDirectionLabel(seg: seg, terminus: displayedTerminus))
+                        .font(.title3).fontWeight(.black)
+                        .foregroundStyle(seg.line.color)
+                        .multilineTextAlignment(.center)
+                        .lineLimit(2)
+                        .minimumScaleFactor(0.8)
+                        .frame(maxWidth: .infinity)
+                        .accessibilityAddTraits(.isHeader)
 
                     inTransitSection(seg: seg, boardedAt: bt)
                 }
@@ -839,13 +1053,21 @@ struct SubwayNavigatorView: View {
                     removal: .move(edge: .trailing).combined(with: .opacity)
                 ))
             }
+          }
+          .clipped()
+
+          // 페이지 표시도 박스 안에 — 좌우 스와이프가 이 박스의 일이라는 표시.
+          pageDotsIndicator(count: j.segments.count + 1, current: segIdx, journey: j)
+              .frame(maxWidth: .infinity)
         }
-        .clipped()
         .padding(16)
         .background(seg.line.color.opacity(0.08))
         .clipShape(RoundedRectangle(cornerRadius: 18))
         .overlay(RoundedRectangle(cornerRadius: 18).stroke(seg.line.color.opacity(0.25), lineWidth: 1.2))
         .animation(.spring(response: 0.38, dampingFraction: 0.88), value: isBoarded)
+        // 노선 간 좌우 스와이프는 이 박스 안에서만 듣는다. 박스 밖은 반응하지 않는다.
+        .contentShape(RoundedRectangle(cornerRadius: 18))
+        .simultaneousGesture(pageSwipeGesture(in: j))
     }
 
     /// Status pill above a ride block: "⏱ 탑승 전 · 4호선 사당행". Short labels
@@ -902,57 +1124,25 @@ struct SubwayNavigatorView: View {
 
     // MARK: Pre-boarding verification (wrong-direction defense)
 
-    /// Inline live camera "window" — hold the phone up to the train's destination
-    /// display and the pane borders GREEN (board) / RED (wrong train). Collapsible.
-    @ViewBuilder
+    /// 탑승 전 페이지의 카메라 진입 — 촬영 화면(독립된 전체 화면)을 연다.
     private func directionCameraPane(seg: JourneySegment) -> some View {
-        if directionCameraHidden {
-            Button {
-                UIImpactFeedbackGenerator(style: .light).impactOccurred()
-                withAnimation(.easeInOut(duration: 0.2)) { directionCameraHidden = false }
-            } label: {
-                HStack(spacing: 8) {
-                    Image(systemName: "camera.viewfinder").font(.body).fontWeight(.bold)
-                    Text(NavLoc.scanDirectionButton.resolved(displayLanguage))
-                        .font(.callout).fontWeight(.bold)
-                    Spacer()
-                }
-                .accessibilityInputLabels([Text(NavLoc.scanDirectionButton.resolved(displayLanguage))])
-                .foregroundStyle(seg.line.color)
-                .padding(.horizontal, 14).padding(.vertical, 11)
-                .frame(maxWidth: .infinity)
-                .background(seg.line.color.opacity(0.12))
-                .clipShape(RoundedRectangle(cornerRadius: 14))
+        Button { openDirectionCamera() } label: {
+            HStack(spacing: 8) {
+                Image(systemName: "camera.viewfinder").font(.body).fontWeight(.bold)
+                Text(NavLoc.scanDirectionButton.resolved(displayLanguage))
+                    .font(.callout).fontWeight(.bold)
+                    .multilineTextAlignment(.leading)
+                Spacer()
+                Image(systemName: "chevron.forward").font(.body).fontWeight(.bold)
             }
-            .buttonStyle(.plain)
-        } else {
-            let markers = directionMarkers(for: seg)
-            InlineDirectionScanner(
-                forwardMarkers: markers.forward,
-                backwardMarkers: markers.backward,
-                nextStopMarkers: markers.nextStop,
-                boarding: seg.stations.first ?? "",
-                destination: seg.stations.last ?? "",
-                services: trainServices(for: seg),
-                displayLanguage: displayLanguage
-            )
-            .overlay(alignment: .topTrailing) {
-                Button {
-                    UIImpactFeedbackGenerator(style: .light).impactOccurred()
-                    withAnimation(.easeInOut(duration: 0.2)) { directionCameraHidden = true }
-                } label: {
-                    Image(systemName: "eye.slash.fill")
-                        .font(.footnote).fontWeight(.bold)
-                        .foregroundStyle(.white)
-                        .padding(8)
-                        .background(.black.opacity(reduceTransparency || highContrast ? 0.85 : 0.45), in: Circle())
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel(NavLoc.hideCamera.resolved(displayLanguage))
-                .accessibilityInputLabels([Text(NavLoc.hideCamera.resolved(displayLanguage))])
-                .padding(8)
-            }
+            .accessibilityInputLabels([Text(NavLoc.scanDirectionButton.resolved(displayLanguage))])
+            .foregroundStyle(seg.line.color)
+            .padding(.horizontal, 14).padding(.vertical, 11)
+            .frame(maxWidth: .infinity)
+            .background(seg.line.color.opacity(0.12))
+            .clipShape(RoundedRectangle(cornerRadius: 14))
         }
+        .buttonStyle(.plain)
     }
 
     /// Show the rider's own reading under a Hangul station name — never for
@@ -1193,6 +1383,11 @@ struct SubwayNavigatorView: View {
             }
             .animation(.spring(response: 0.5, dampingFraction: 0.8), value: currentKo)
             .onChange(of: stopsRemaining) { old, new in
+                // 내릴 역이 코앞이면 미리 보기를 걷고 지금 구간(하차 카드)을 보여 준다.
+                if new <= 1, previewIdx != nil {
+                    pageTransitionForward = false
+                    previewIdx = nil
+                }
                 // 하차 진동은 Pro 안내다. 기본 모드는 화면 안 표시(위 카드)만 바뀐다.
                 if guidedRide && old != 1 && new == 1 {
                     // Only fire the urgent warning haptic + shake when the position is
@@ -1985,6 +2180,7 @@ struct SubwayNavigatorView: View {
         withAnimation(.easeInOut(duration: 0.3)) {
             toStation = nil
             currentBlockIdx = 0
+            previewIdx = nil
             selectedJourneyIdx = 0
             boardedAt = nil
             boardedSegmentIdx = -1
@@ -2331,10 +2527,6 @@ struct SubwayNavigatorView: View {
         NavLoc.preBoardingStatus.resolved(displayLanguage)
     }
 
-    private var boardedStatusLabel: String {
-        NavLoc.boardedStatus.resolved(displayLanguage)
-    }
-
     /// Compact "line + bound-for" sign, e.g. "4호선 사당행", shown on the
     /// pre-boarding status row so the rider can match it to the platform's
     /// destination indicator.
@@ -2367,7 +2559,8 @@ struct SubwayNavigatorView: View {
     }
 
     private var alightSliderLabel: String {
-        NavLoc.slideToAlight.resolved(displayLanguage)
+        // 마지막 노선의 슬라이더: 밀면 안내를 끝내고 도착 화면으로 간다.
+        NavLoc.endGuidance.resolved(displayLanguage)
     }
 
     private var revisitAlertTitle: String {
@@ -2471,7 +2664,6 @@ struct SubwayNavigatorView: View {
     /// language is captured with the same journey. Debug builds only.
     private func applyScreenshotScene() {
         guard let scene = ScreenshotScene.current else { return }
-        directionCameraHidden = true
         fromStation = UserDefaults.standard.string(forKey: "KoreaNaviShotFrom") ?? "홍대입구"
         switch scene {
         case .home:
@@ -2677,47 +2869,64 @@ struct SubwayNavigatorView: View {
                     showPaywall = true
                 }
 
-                // ── Action buttons ────────────────────────────────────
-                VStack(spacing: 10) {
-                    Button {
-                        withAnimation(.spring(response: 0.35, dampingFraction: 0.75)) {
-                            journeyConfirmed = true
-                        }
-                    } label: {
-                        HStack(spacing: 8) {
-                            Image(systemName: "tram.fill")
-                                .font(.body).fontWeight(.semibold)
-                            Text(startJourneyLabel)
-                                .font(.body).fontWeight(.bold)
-                        }
+                // 목적지 다시 선택 — 캐리어 모드 아래, 출발하기(화면 최하단) 위.
+                Button {
+                    toStation = nil
+                    selectedJourneyIdx = 0
+                } label: {
+                    Text(changeDestinationLabel)
+                        .font(.body).fontWeight(.semibold)
                         .frame(maxWidth: .infinity)
-                        .padding(.vertical, 16)
-                        .background(KoreaNaviTheme.accent)
-                        .foregroundStyle(.white)
+                        .padding(.vertical, 14)
+                        .background(KoreaNaviTheme.accent.opacity(0.1))
+                        .foregroundStyle(KoreaNaviTheme.accent)
                         .clipShape(RoundedRectangle(cornerRadius: 14))
-                    }
-                    .buttonStyle(.plain)
-
-                    Button {
-                        toStation = nil
-                        selectedJourneyIdx = 0
-                    } label: {
-                        Text(changeDestinationLabel)
-                            .font(.body).fontWeight(.semibold)
-                            .frame(maxWidth: .infinity)
-                            .padding(.vertical, 14)
-                            .background(KoreaNaviTheme.accent.opacity(0.1))
-                            .foregroundStyle(KoreaNaviTheme.accent)
-                            .clipShape(RoundedRectangle(cornerRadius: 14))
-                    }
-                    .buttonStyle(.plain)
                 }
+                .buttonStyle(.plain)
             }
             .padding(.horizontal, 16)
-            .padding(.top, 24)
-            .padding(.bottom, 40)
+            .padding(.top, 8)
+            .padding(.bottom, 16)
         }
         .scrollIndicators(.hidden)
+        // 우측 상단 카메라 — 출발하기 전에도 방향을 찍어 볼 수 있다.
+        .safeAreaInset(edge: .top, spacing: 0) {
+            HStack {
+                Spacer()
+                cameraButton
+            }
+            .padding(.horizontal, 16)
+            .padding(.top, 6)
+            .padding(.bottom, 2)
+            .background(KoreaNaviTheme.background)
+        }
+        // 출발하기는 화면 최하단에 붙어 있다 (내용이 길어도 늘 그 자리).
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            Button {
+                withAnimation(.spring(response: 0.35, dampingFraction: 0.75)) {
+                    journeyConfirmed = true
+                }
+            } label: {
+                HStack(spacing: 8) {
+                    Image(systemName: "tram.fill")
+                        .font(.body).fontWeight(.semibold)
+                    Text(startJourneyLabel)
+                        .font(.body).fontWeight(.bold)
+                }
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 16)
+                .background(KoreaNaviTheme.accent)
+                .foregroundStyle(.white)
+                .clipShape(RoundedRectangle(cornerRadius: 14))
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("journey.start")
+            .padding(.horizontal, 16)
+            .padding(.top, 10)
+            .padding(.bottom, 12)
+            .background(reduceTransparency ? AnyShapeStyle(KoreaNaviTheme.background) : AnyShapeStyle(.ultraThinMaterial))
+        }
+        .overlay(alignment: .trailing) { cameraEdgeSwipe }
     }
 
     /// 출발 → 갈아타는 역 → 도착을 한 장에. 경로 확인 화면과 펼친 화면의 결과 쪽이 같이 쓴다.
