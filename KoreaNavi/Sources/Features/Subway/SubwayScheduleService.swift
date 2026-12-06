@@ -286,7 +286,7 @@ enum SubwayScheduleService {
     static func timing(for segment: JourneySegment, at now: Date = Date()) -> SegmentTiming? {
         guard let (schedule, isAtoB, routeStations) = findScheduleAndRoute(for: segment) else { return nil }
 
-        let boarding = segment.stations[0]
+        guard let boarding = segment.stations.first else { return nil }
         let stopsFromOrigin = countStops(in: routeStations, to: boarding, isAtoB: isAtoB)
         let offsetMinutes = stopsFromOrigin * schedule.secsPerStop / 60
 
@@ -353,10 +353,11 @@ enum SubwayScheduleService {
         for schedule in schedules where schedule.lineNumber == lineNum {
             if schedule.isCircular {
                 guard let route = line.routes.first(where: { $0.isCircular }),
-                      route.stations.contains(segment.stations[0]) else { continue }
+                      let boarding = segment.stations.first,
+                      route.stations.contains(boarding) else { continue }
                 let stations = route.stations
                 guard stations.count > 1 else { continue }
-                let bi = stations.firstIndex(of: segment.stations[0]) ?? 0
+                let bi = stations.firstIndex(of: boarding) ?? 0
                 let nextStation = segment.stations.count > 1 ? segment.stations[1] : terminus
                 let ni = stations.firstIndex(of: nextStation) ?? (bi + 1) % stations.count
                 let isForward = (ni - bi + stations.count) % stations.count == 1

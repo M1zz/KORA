@@ -109,7 +109,7 @@ enum LastTrainService {
             if route.isCircular {
                 // 순환선은 행선지만으로 방향을 알 수 없으니 방향 태그(1 = 내선, 2 = 외선)를 맞춘다.
                 let n = st.count
-                guard let i2 = st.firstIndex(of: seg.stations[1]) else { continue }
+                guard seg.stations.count > 1, let i2 = st.firstIndex(of: seg.stations[1]) else { continue }
                 let forward = (i2 - ib + n) % n == 1
                 let forwardTag = (route.circularForwardLabel?.contains("내선") ?? true) ? "1" : "2"
                 guard (directionTag == forwardTag) == forward else { continue }

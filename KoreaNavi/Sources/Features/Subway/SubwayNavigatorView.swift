@@ -1756,7 +1756,7 @@ struct SubwayNavigatorView: View {
     /// from `boardedAt` + `secondsPerStop`. Falls back to the boarding station
     /// if not yet boarded.
     private func estimatedCurrentKo(in seg: JourneySegment) -> String {
-        guard let bt = boardedAt else { return seg.stations.first ?? "" }
+        guard let bt = boardedAt, !seg.stations.isEmpty else { return seg.stations.first ?? "" }
         let secsPerStop = secondsPerStop(for: seg)
         let elapsed = max(Int(Date().timeIntervalSince(bt)), 0)
         let totalStops = max(seg.stopCount, 1)
