@@ -5,6 +5,183 @@ DeployBar 가 배포할 때 이 파일의 `## <버전>` 절을 읽어 간다.
 언어마다 `### ...` 제목에 언어 이름이 들어 있고, 코드 블록 안의 글만 올라간다.
 코드 블록 안은 한 줄에 한 문장, 이모지나 마크다운 기호 없이 평문으로 쓴다.
 
+## 2026.49.1
+
+### App Store (English)
+
+Not sure which way? Snap the sign
+Station search now forgives typos
+Added Namwirye Station on Line 8
+Fixed freezes for a steadier ride
+
+### App Store (en-GB)
+
+Not sure which way? Snap the sign
+Station search now forgives typos
+Added Namwirye Station on Line 8
+Fixed freezes for a steadier journey
+
+### 앱스토어 (한국어)
+
+방향이 헷갈리면 언제든 카메라로 찍어 보세요
+역 검색이 오타가 있어도 더 잘 찾아요
+8호선 남위례역을 추가했어요
+멈추던 문제를 고쳐 더 안정적이에요
+
+### App Store (Japanese)
+
+方向に迷ったら、いつでもカメラで確認
+駅検索が打ち間違いでも見つかります
+8号線に南慰礼駅を追加しました
+固まる不具合を直し、より安定しました
+
+### App Store (zh-Hans)
+
+不确定方向时，随时用相机拍一下
+车站搜索更聪明，打错字也能找到
+8号线新增南慰礼站
+修复卡顿问题，运行更稳定
+
+### App Store (zh-Hant)
+
+不確定方向時，隨時用相機拍一下
+車站搜尋更聰明，打錯字也能找到
+8號線新增南慰禮站
+修正卡住的問題，運作更穩定
+
+### App Store (German)
+
+Richtung unklar? Schild fotografieren
+Stationssuche verzeiht Tippfehler
+Station Namwirye auf Linie 8 ergänzt
+Hänger behoben, läuft jetzt stabiler
+
+### App Store (Spanish)
+
+¿Dudas con la dirección? Foto al cartel
+La búsqueda tolera errores al escribir
+Nueva estación Namwirye en la línea 8
+Bloqueos corregidos, ahora más estable
+
+### App Store (French)
+
+Un doute ? Photographiez le panneau
+La recherche tolère les fautes de frappe
+Station Namwirye ajoutée sur la ligne 8
+Blocages corrigés, appli plus stable
+
+### App Store (Italian)
+
+Dubbi sulla direzione? Foto al cartello
+La ricerca tollera gli errori di battuta
+Nuova stazione Namwirye sulla linea 8
+Risolti i blocchi, ora è più stabile
+
+### App Store (pt-BR)
+
+Dúvida na direção? Fotografe a placa
+A busca entende erros de digitação
+Estação Namwirye adicionada na Linha 8
+Travamentos corrigidos, mais estável
+
+### App Store (Russian)
+
+Не уверены в пути? Снимите указатель
+Поиск станций понимает опечатки
+Добавлена станция Намвире на линии 8
+Исправлены зависания, стало стабильнее
+
+### App Store (Czech)
+
+Nevíte kterým směrem? Vyfoťte ceduli
+Hledání stanic si poradí s překlepy
+Přidána stanice Namwirye na lince 8
+Opraveno zamrzání, běží stabilněji
+
+### App Store (Danish)
+
+I tvivl om retningen? Fotografér skiltet
+Stationssøgning tilgiver tastefejl
+Namwirye Station tilføjet på linje 8
+Rettet frysninger, appen er mere stabil
+
+### App Store (Greek)
+
+Ποια κατεύθυνση; Φωτό στην πινακίδα
+Η αναζήτηση συγχωρεί τα λάθη
+Νέος σταθμός Namwirye στη γραμμή 8
+Διορθώθηκαν τα κολλήματα, πιο σταθερή
+
+### App Store (Finnish)
+
+Epävarma suunnasta? Kuvaa kyltti
+Asemahaku sietää kirjoitusvirheet
+Namwiryen asema lisätty linjalle 8
+Jumiutumiset korjattu, vakaampi käyttö
+
+### App Store (Indonesian)
+
+Ragu arahnya? Potret papan penunjuk
+Pencarian stasiun memaklumi salah ketik
+Stasiun Namwirye ditambahkan di Jalur 8
+Masalah macet diperbaiki, lebih stabil
+
+### App Store (Norwegian)
+
+Usikker på retningen? Fotografer skiltet
+Stasjonssøk tåler skrivefeil
+Namwirye stasjon lagt til på linje 8
+Rettet frysing, appen er mer stabil
+
+### App Store (Dutch)
+
+Twijfel over de richting? Foto van bord
+Stationszoeker vergeeft typfouten
+Station Namwirye toegevoegd op lijn 8
+Vastlopers verholpen, stabieler
+
+### App Store (Polish)
+
+Nie wiesz, którędy? Sfotografuj tablicę
+Wyszukiwanie stacji wybacza literówki
+Dodano stację Namwirye na linii 8
+Bez zawieszania, działa stabilniej
+
+### App Store (Swedish)
+
+Osäker på riktningen? Fota skylten
+Stationssökning förlåter stavfel
+Stationen Namwirye tillagd på linje 8
+Åtgärdat frysningar, stabilare app
+
+### App Store (Thai)
+
+ไม่แน่ใจทิศทาง ถ่ายป้ายด้วยกล้องได้เลย
+ค้นหาสถานีเก่งขึ้น พิมพ์ผิดก็หาเจอ
+เพิ่มสถานีนัมวีรเยบนสาย 8
+แก้อาการค้าง ใช้งานเสถียรขึ้น
+
+### App Store (Turkish)
+
+Yön mü karıştı? Tabelayı fotoğraflayın
+İstasyon araması yazım hatalarını anlar
+8. hatta Namwirye istasyonu eklendi
+Donmalar giderildi, artık daha kararlı
+
+### App Store (Vietnamese)
+
+Chưa rõ hướng? Chụp biển chỉ dẫn
+Tìm ga tốt hơn, kể cả khi gõ sai
+Thêm ga Namwirye trên tuyến số 8
+Sửa lỗi treo máy, chạy ổn định hơn
+
+### App Store (Arabic)
+
+غير متأكد من الاتجاه؟ صوّر اللافتة
+بحث المحطات يتسامح مع أخطاء الكتابة
+أضيفت محطة نامويريه على الخط 8
+إصلاح التجمّد لتجربة أكثر ثباتًا
+
 ## 1.1.4
 
 ### App Store (English)
