@@ -55,15 +55,19 @@ struct ExitGuideButton: View {
     let lang: StationLanguage
     let unlocked: Bool
     let tint: Color
+    /// 새 짜임(표지판): 색 바탕 없이 가는 선 아래 한 줄.
+    var flat = false
     let onLocked: () -> Void
 
     @State private var showGuide = false
 
     var body: some View {
         if !StationExitGuide.exits(for: stationKo).isEmpty {
+            if flat { Divider() }
             Button {
                 if unlocked { showGuide = true } else { onLocked() }
             } label: {
+                if flat { flatLabel } else {
                 HStack(spacing: 8) {
                     Image(systemName: "door.right.hand.open")
                         .font(.body).fontWeight(.semibold)
@@ -84,12 +88,37 @@ struct ExitGuideButton: View {
                 .padding(.horizontal, 16).padding(.vertical, 13)
                 .frame(maxWidth: .infinity)
                 .background(tint.opacity(0.1), in: RoundedRectangle(cornerRadius: KoreaNaviTheme.radiusMD))
+                }
             }
             .buttonStyle(.plain)
             .sheet(isPresented: $showGuide) {
                 ExitGuideSheet(stationKo: stationKo, lang: lang)
             }
         }
+    }
+
+    private var flatLabel: some View {
+        HStack(spacing: 12) {
+            Image(systemName: "door.right.hand.open")
+                .font(.body).fontWeight(.semibold)
+                .foregroundStyle(tint)
+                .frame(width: 24)
+            Text(NavLoc.exitGuide.resolved(lang))
+                .font(.body)
+                .foregroundStyle(KoreaNaviTheme.labelPrimary)
+            Spacer(minLength: 4)
+            if unlocked {
+                Image(systemName: "chevron.forward")
+                    .font(.footnote).fontWeight(.bold)
+                    .foregroundStyle(KoreaNaviTheme.labelTertiary)
+            } else {
+                Label("Pro", systemImage: "lock.fill")
+                    .font(.caption).fontWeight(.bold)
+                    .foregroundStyle(KoreaNaviTheme.accentText)
+            }
+        }
+        .frame(maxWidth: .infinity, minHeight: 48)
+        .contentShape(Rectangle())
     }
 }
 

@@ -24,6 +24,10 @@ extension KoreaNaviSpec {
             .init(id: id, status: status, title: title.resolved(lang), detail: detail.resolved(lang))
         }
         return [
+            // 새 디자인 미리 써 보기 (기본 꺼짐) — 표지판 짜임. 문구는 LeeoKit 이 모든 언어로 갖고 있다.
+            // 모두에게 낼 때 `.shipped` 로 옮기고 SubwayNavigatorView 의 옛 짜임(legacy…)을 지운다.
+            .newDesign(),
+
             // MARK: 만들고 있어요
             item("gift", .roadmapGift, .roadmapGiftDetail, .building),
             item("a11y.voiceover", .roadmapVoiceOver, .roadmapVoiceOverDetail, .building),

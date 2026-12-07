@@ -55,6 +55,7 @@
 		AA094 /* KoreaNaviLastTrain.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA194 /* KoreaNaviLastTrain.swift */; };
 		AA095 /* last_trains.json in Resources */ = {isa = PBXBuildFile; fileRef = AA195 /* last_trains.json */; };
 		AA096 /* KoreaNaviLuggageMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA196 /* KoreaNaviLuggageMode.swift */; };
+		AA0D7 /* KoreaNaviSignViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1D7 /* KoreaNaviSignViews.swift */; };
 		AA097 /* quick_exits.json in Resources */ = {isa = PBXBuildFile; fileRef = AA197 /* quick_exits.json */; };
 		AAAT1 /* KoreaNaviAttractions.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAAT2 /* KoreaNaviAttractions.swift */; };
 		AAAT3 /* attractions.json in Resources */ = {isa = PBXBuildFile; fileRef = AAAT4 /* attractions.json */; };
@@ -191,6 +192,7 @@
 		AA194 /* KoreaNaviLastTrain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KoreaNaviLastTrain.swift; sourceTree = "<group>"; };
 		AA195 /* last_trains.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = last_trains.json; sourceTree = "<group>"; };
 		AA196 /* KoreaNaviLuggageMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KoreaNaviLuggageMode.swift; sourceTree = "<group>"; };
+		AA1D7 /* KoreaNaviSignViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KoreaNaviSignViews.swift; sourceTree = "<group>"; };
 		AA197 /* quick_exits.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = quick_exits.json; sourceTree = "<group>"; };
 		AA200 /* KoreaNavi.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = KoreaNavi.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		AA67AC0EDB3F7840F439533A /* KoreaNaviIntents.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = KoreaNaviIntents.swift; sourceTree = "<group>"; };
@@ -469,6 +471,7 @@
 				AAMP2 /* KoreaNaviStationMapView.swift */,
 				AA194 /* KoreaNaviLastTrain.swift */,
 				AA196 /* KoreaNaviLuggageMode.swift */,
+				AA1D7 /* KoreaNaviSignViews.swift */,
 				F3C1F37D764C0981336FB8ED /* SubwayStationChineseTraditionalNames.swift */,
 				B0BF0AF98EA2E04687A92072 /* SubwayNavigatorCatalog.swift */,
 			);
@@ -824,6 +827,7 @@
 				AAMP1 /* KoreaNaviStationMapView.swift in Sources */,
 				AA094 /* KoreaNaviLastTrain.swift in Sources */,
 				AA096 /* KoreaNaviLuggageMode.swift in Sources */,
+				AA0D7 /* KoreaNaviSignViews.swift in Sources */,
 				178554DE9CC7D8AF586969BA /* SubwayStationChineseTraditionalNames.swift in Sources */,
 				A840DAF76879186E63CC68B5 /* SubwayNavigatorCatalog.swift in Sources */,
 				749636181A0BA9BFD20746A2 /* KoreaNaviRoadmap.swift in Sources */,

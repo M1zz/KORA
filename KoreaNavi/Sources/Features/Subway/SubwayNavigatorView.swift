@@ -66,6 +66,11 @@ struct NextStopVerifyTip: Tip {
 
 struct SubwayNavigatorView: View {
     @Environment(\.foldLayout) private var fold
+    /// 새 짜임(표지판) 미리 써 보기 — 설정 ▸ 앞으로 만들 기능 ▸ 새 디자인. 기본은 꺼짐.
+    /// 켜면 `sign…` 화면(이 파일 맨 아래 + KoreaNaviSignViews.swift), 끄면 지금 화면 그대로.
+    @AppStorage(LeeoPreview.key("design.new")) private var newDesign = false
+    /// 새 짜임 표지판의 가장 큰 글자(방면 · 도착역). 글자 크기 설정을 따라 커진다.
+    @ScaledMetric(relativeTo: .largeTitle) private var signHeroSize: CGFloat = 46
     @AppStorage("kora.current_station") private var persistedFromStation: String = ""
     @AppStorage("kora.destination_station") private var persistedToStation: String = ""
     /// 최근 고른 도착역(최신이 앞, 줄바꿈으로 구분). 앱을 실수로 꺼도 첫 화면에서 한 번에 다시 고른다.
@@ -186,8 +191,8 @@ struct SubwayNavigatorView: View {
         pro.hasPro || journeyGuided == true || (pro.freeRidesLeft ?? 0) > 0
     }
 
-    private func exitGuideButton(_ stationKo: String, tint: Color) -> some View {
-        ExitGuideButton(stationKo: stationKo, lang: displayLanguage, unlocked: exitGuideUnlocked, tint: tint) {
+    private func exitGuideButton(_ stationKo: String, tint: Color, flat: Bool = false) -> some View {
+        ExitGuideButton(stationKo: stationKo, lang: displayLanguage, unlocked: exitGuideUnlocked, tint: tint, flat: flat) {
             paywallReason = "exit_guide"
             showPaywall = true
         }
@@ -329,7 +334,7 @@ struct SubwayNavigatorView: View {
                                 removal:   .move(edge: .leading).combined(with: .opacity)
                             ))
                     } else {
-                        journeyConfirmView(for: j)
+                        confirmView(for: j)
                             .zIndex(0)
                             .transition(reduceMotion ? .opacity : .asymmetric(
                                 insertion: .move(edge: .bottom).combined(with: .opacity),
@@ -342,6 +347,9 @@ struct SubwayNavigatorView: View {
                         noRouteView
                     }
                     .transition(.opacity)
+                } else if newDesign {
+                    signHomeBody
+                        .transition(.opacity)
                 } else {
                     destinationFocusBody
                         .transition(.opacity)
@@ -442,8 +450,15 @@ struct SubwayNavigatorView: View {
         .animation(reduceMotion ? .easeInOut(duration: 0.2) : .spring(response: 0.42, dampingFraction: 0.9), value: previewIdx)
         .clipped()
         .safeAreaInset(edge: .top, spacing: 0) {
-            if currentBlockIdx < j.segments.count {
+            if !newDesign, currentBlockIdx < j.segments.count {
                 rideHeader(for: j)
+            }
+        }
+        // 새 짜임: 경로명과 카메라는 시스템 내비게이션 바에 선다.
+        .toolbar {
+            if newDesign, currentBlockIdx < j.segments.count {
+                ToolbarItem(placement: .principal) { signRouteTitle(for: j) }
+                ToolbarItem(placement: .topBarTrailing) { signCameraButton }
             }
         }
         .overlay(alignment: .trailing) {
@@ -722,7 +737,7 @@ struct SubwayNavigatorView: View {
                 Capsule().fill(seg.line.color.opacity(0.13 + 0.12 * progress))
                 Text(boardingSwipeHintLabel)
                     .font(.callout).fontWeight(.bold)
-                    .foregroundStyle(seg.line.color.opacity(max(0, 1.0 - progress * 2.5)))
+                    .foregroundStyle(sliderInk(seg).opacity(max(0, 1.0 - progress * 2.5)))
                     .frame(maxWidth: .infinity, alignment: .center)
                 Capsule()
                     .fill(seg.line.color)
@@ -730,10 +745,10 @@ struct SubwayNavigatorView: View {
                     .overlay(
                         Image(systemName: "chevron.right.2")
                             .font(.callout).fontWeight(.black)
-                            .foregroundStyle(.white)
+                            .foregroundStyle(sliderThumbInk(seg))
                             .flipsForRightToLeftLayoutDirection(true)
                     )
-                    .shadow(color: seg.line.color.opacity(0.4), radius: 6, y: 2)
+                    .shadow(color: seg.line.color.opacity(newDesign ? 0 : 0.4), radius: 6, y: 2)
                     .offset(x: 4 + boardDragOffset)
                     .gesture(
                         DragGesture(minimumDistance: 4)
@@ -786,7 +801,7 @@ struct SubwayNavigatorView: View {
                 Capsule().fill(seg.line.color.opacity(0.13 + 0.12 * progress))
                 Text(transferSwipeHintLabel)
                     .font(.callout).fontWeight(.bold)
-                    .foregroundStyle(seg.line.color.opacity(max(0, 1.0 - progress * 2.5)))
+                    .foregroundStyle(sliderInk(seg).opacity(max(0, 1.0 - progress * 2.5)))
                     .frame(maxWidth: .infinity, alignment: .center)
                 Capsule()
                     .fill(seg.line.color)
@@ -794,9 +809,9 @@ struct SubwayNavigatorView: View {
                     .overlay(
                         Image(systemName: "arrow.forward.circle.fill")
                             .font(.callout).fontWeight(.black)
-                            .foregroundStyle(.white)
+                            .foregroundStyle(sliderThumbInk(seg))
                     )
-                    .shadow(color: seg.line.color.opacity(0.4), radius: 6, y: 2)
+                    .shadow(color: seg.line.color.opacity(newDesign ? 0 : 0.4), radius: 6, y: 2)
                     .offset(x: 4 + transferDragOffset)
                     .gesture(
                         DragGesture(minimumDistance: 4)
@@ -848,7 +863,7 @@ struct SubwayNavigatorView: View {
                 Capsule().fill(seg.line.color.opacity(0.13 + 0.12 * progress))
                 Text(alightSliderLabel)
                     .font(.callout).fontWeight(.bold)
-                    .foregroundStyle(seg.line.color.opacity(max(0, 1.0 - progress * 2.5)))
+                    .foregroundStyle(sliderInk(seg).opacity(max(0, 1.0 - progress * 2.5)))
                     .frame(maxWidth: .infinity, alignment: .center)
                 Capsule()
                     .fill(seg.line.color)
@@ -856,9 +871,9 @@ struct SubwayNavigatorView: View {
                     .overlay(
                         Image(systemName: "door.left.hand.open")
                             .font(.callout).fontWeight(.black)
-                            .foregroundStyle(.white)
+                            .foregroundStyle(sliderThumbInk(seg))
                     )
-                    .shadow(color: seg.line.color.opacity(0.4), radius: 6, y: 2)
+                    .shadow(color: seg.line.color.opacity(newDesign ? 0 : 0.4), radius: 6, y: 2)
                     .offset(x: 4 + alightDragOffset)
                     .gesture(
                         DragGesture(minimumDistance: 4)
@@ -984,7 +999,17 @@ struct SubwayNavigatorView: View {
 
     /// Self-contained block for ONE subway ride: direction + next station +
     /// where to get off (with transfer hint or destination indicator).
+    @ViewBuilder
     private func rideBlock(seg: JourneySegment, segIdx: Int, isLast: Bool, j: TransferJourney) -> some View {
+        if newDesign {
+            signRideBlock(seg: seg, segIdx: segIdx, j: j)
+        } else {
+            legacyRideBlock(seg: seg, segIdx: segIdx, isLast: isLast, j: j)
+        }
+    }
+
+    /// 지금 화면(새 디자인을 켜지 않았을 때)의 노선 박스.
+    private func legacyRideBlock(seg: JourneySegment, segIdx: Int, isLast: Bool, j: TransferJourney) -> some View {
         let nextKo: String? = seg.stations.count > 1 ? seg.stations[1] : nil
         let nextDisplay = nextKo.map { MetroLineData.displayName(for: $0, language: displayLanguage) } ?? ""
         let displayedTerminus = terminiOverride[segIdx] ?? seg.terminus
@@ -1240,6 +1265,12 @@ struct SubwayNavigatorView: View {
             let secsRemaining = max((totalStops - stopsTraveled) * secsPerStop - (elapsed % secsPerStop), 0)
             let minsRemaining = (secsRemaining + 30) / 60
 
+            Group {
+            if newDesign {
+                signInTransit(seg: seg, currentIdx: currentStationIdx, stopsRemaining: stopsRemaining,
+                              minsRemaining: minsRemaining)
+            } else {
+            // 지금 화면(새 디자인을 켜지 않았을 때). 들여쓰기는 옛 그대로 둔다.
             VStack(alignment: .leading, spacing: 10) {
                 if !guidedRide { basicRideBanner }
 
@@ -1380,6 +1411,8 @@ struct SubwayNavigatorView: View {
                     positionConfirmed: positionConfirmed
                 )
                 .modifier(ShakeEffect(animatableData: CGFloat(alightShakeCount)))
+            }
+            }
             }
             .animation(.spring(response: 0.5, dampingFraction: 0.8), value: currentKo)
             .onChange(of: stopsRemaining) { old, new in
@@ -1832,7 +1865,13 @@ struct SubwayNavigatorView: View {
         }
     }
 
+    @ViewBuilder
     private func finishedBlock(j: TransferJourney) -> some View {
+        if newDesign { signFinishedBlock(j: j) } else { legacyFinishedBlock(j: j) }
+    }
+
+    /// 지금 화면(새 디자인을 켜지 않았을 때)의 도착 카드.
+    private func legacyFinishedBlock(j: TransferJourney) -> some View {
         let destKo = j.segments.last?.stations.last ?? ""
         // Bilingual on the arrival hero — Hangul is the platform sign anchor.
         let destDisplay = MetroLineData.displayBilingual(for: destKo, language: displayLanguage)
@@ -2842,6 +2881,12 @@ struct SubwayNavigatorView: View {
 
     // MARK: - Journey confirmation
 
+    @ViewBuilder
+    private func confirmView(for j: TransferJourney) -> some View {
+        if newDesign { signConfirmView(for: j) } else { journeyConfirmView(for: j) }
+    }
+
+    /// 지금 화면(새 디자인을 켜지 않았을 때)의 경로 확인.
     private func journeyConfirmView(for j: TransferJourney) -> some View {
         let toKo = toStation ?? ""
 
@@ -3107,6 +3152,480 @@ struct SubwayNavigatorView: View {
             Spacer()
         }
         .frame(maxWidth: .infinity)
+    }
+}
+
+// MARK: - 새 짜임: 표지판
+//
+// 설정 ▸ 앞으로 만들 기능 ▸ 새 디자인(`design.new`)을 켰을 때의 화면.
+// 승강장 방면 표지판과 열차 안 노선 안내에서 짜임을 가져왔다: 노선 색 띠 아래 답 하나를 가장 크게
+// (타기 전에는 어느 방면, 탄 뒤에는 몇 정거장), 그 밖은 작은 줄로. 그림 조각은 KoreaNaviSignViews.swift.
+// 판단 · 상태 · 센서는 옛 짜임과 같은 것을 쓴다 — 여기는 놓는 자리만 다르다.
+
+extension SubwayNavigatorView {
+
+    // MARK: 밀어서 타기 막대의 글자색
+
+    /// 새 짜임은 노선 색 글자를 쓰지 않는다(밝은 노선 색은 읽히지 않는다).
+    private func sliderInk(_ seg: JourneySegment) -> Color {
+        newDesign ? KoreaNaviTheme.labelPrimary : seg.line.color
+    }
+
+    private func sliderThumbInk(_ seg: JourneySegment) -> Color {
+        newDesign ? seg.line.color.signInk : .white
+    }
+
+    // MARK: 내비게이션 바
+
+    private var signCameraButton: some View {
+        Button { openDirectionCamera() } label: {
+            Image(systemName: "camera.viewfinder")
+        }
+        .accessibilityLabel(NavLoc.scanDirectionButton.resolved(displayLanguage))
+        .accessibilityInputLabels([Text(NavLoc.scanDirectionButton.resolved(displayLanguage))])
+        .accessibilityIdentifier("camera.open")
+    }
+
+    /// 바 가운데의 경로명 "홍대입구 → 명동".
+    private func signRouteTitle(for j: TransferJourney) -> some View {
+        let name = { (ko: String) in MetroLineData.displayName(for: ko, language: displayLanguage) }
+        let from = name(j.segments.first?.stations.first ?? fromStation ?? "")
+        let to = name(j.segments.last?.stations.last ?? toStation ?? "")
+        return HStack(spacing: 6) {
+            Text(from).lineLimit(1)
+            Image(systemName: "arrow.forward")
+                .font(.footnote.weight(.bold))
+                .foregroundStyle(KoreaNaviTheme.labelSecondary)
+            Text(to).lineLimit(1)
+        }
+        .font(.headline)
+        .foregroundStyle(KoreaNaviTheme.labelPrimary)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("\(from) → \(to)")
+        .accessibilityAddTraits(.isHeader)
+    }
+
+    // MARK: 첫 화면
+
+    /// 출발 · 도착 두 줄과 최근 도착역. 언어 · 설정은 바 오른쪽 단추 하나.
+    private var signHomeBody: some View {
+        let recents = recentDestinations
+        return List {
+            Section {
+                signStationButton(ko: fromStation,
+                                  placeholder: isLocating ? locatingLabel : departurePlaceholderLabel,
+                                  isBusy: isLocating, id: "card.departure",
+                                  inputLabel: NavLoc.currentStationTitle.resolved(displayLanguage)) {
+                    showFromPicker = true
+                }
+            } header: {
+                Text(departureLabel)
+            }
+            Section {
+                signStationButton(ko: toStation,
+                                  placeholder: NavLoc.whereToGo.resolved(displayLanguage),
+                                  isBusy: false, id: "card.destination",
+                                  inputLabel: NavLoc.destinationTitle.resolved(displayLanguage)) {
+                    showToPicker = true
+                }
+                .accessibilityHint(NavLoc.tapStationForRoute.resolved(displayLanguage))
+            } header: {
+                Text(arrivalLabel)
+            }
+            if !recents.isEmpty {
+                Section {
+                    ForEach(recents, id: \.self) { ko in
+                        Button {
+                            selectedJourneyIdx = 0
+                            toStation = ko
+                        } label: {
+                            HStack(spacing: 10) {
+                                Circle()
+                                    .fill(MetroLineData.linesContaining(ko).first.map { MetroLineData.lineColor($0) }
+                                          ?? KoreaNaviTheme.labelSecondary)
+                                    .frame(width: 10, height: 10)
+                                    .accessibilityHidden(true)
+                                Text(MetroLineData.displayName(for: ko, language: displayLanguage))
+                                    .font(.body)
+                                    .foregroundStyle(KoreaNaviTheme.labelPrimary)
+                                Spacer(minLength: 0)
+                            }
+                            .frame(minHeight: 32)
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("chip.recent")
+                    }
+                } header: {
+                    Text(NavLoc.recentDestinations.resolved(displayLanguage))
+                }
+            }
+        }
+        .listStyle(.plain)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button { showLanguagePicker = true } label: {
+                    Image(systemName: "globe")
+                }
+                .accessibilityLabel(NavLoc.changeLanguageAction.resolved(displayLanguage))
+                .accessibilityInputLabels([Text(NavLoc.changeLanguageAction.resolved(displayLanguage))])
+                .accessibilityIdentifier("settings.open")
+            }
+        }
+    }
+
+    private func signStationButton(ko: String?, placeholder: String, isBusy: Bool, id: String,
+                                   inputLabel: String, action: @escaping () -> Void) -> some View {
+        let lines = ko.map { MetroLineData.linesContaining($0) } ?? []
+        return Button(action: action) {
+            SignStationRow(
+                name: ko.map { MetroLineData.displayBilingual(for: $0, language: displayLanguage) },
+                placeholder: placeholder,
+                lines: lines.map {
+                    (badge: MetroLineData.lineBadgeText($0), color: MetroLineData.lineColor($0),
+                     spoken: MetroLineData.lineSpokenName($0, displayLanguage))
+                },
+                isBusy: isBusy)
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier(id)
+        .accessibilityInputLabels([Text(inputLabel), Text(placeholder)])
+        // 사용법 안내가 가르친 대로, 역 줄을 길게 눌러도 언어를 바꾼다.
+        .highPriorityGesture(
+            LongPressGesture(minimumDuration: 0.6).onEnded { _ in
+                UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+                showLanguagePicker = true
+                Task { await LanguageLongPressTip.didLongPress.donate() }
+            }
+        )
+    }
+
+    // MARK: 경로 확인
+
+    /// 세로 노선 한 줄 + 고를 것 두 줄 + 출발하기. 목적지 다시 선택은 바 왼쪽의 뒤로 가기가 맡는다.
+    private func signConfirmView(for j: TransferJourney) -> some View {
+        let name = { (ko: String) in MetroLineData.displayBilingual(for: ko, language: displayLanguage) }
+        return ScrollView {
+            VStack(alignment: .leading, spacing: 12) {
+                // 밤에는 이 경로의 막차 (Pro, 1~9호선만).
+                LastTrainCard(journey: j, lang: displayLanguage, unlocked: exitGuideUnlocked) {
+                    paywallReason = "last_train"
+                    showPaywall = true
+                }
+                // 펼친 화면에서는 결과 쪽 판에 같은 경로가 서므로 여기서는 그리지 않는다.
+                if !fold.isUnfolded {
+                    SignRouteList(
+                        origin: name(fromStation ?? ""),
+                        legs: j.segments.enumerated().map { idx, seg in
+                            SignRouteList.Leg(id: idx, color: seg.line.color, badge: seg.line.badgeText,
+                                              lineName: seg.line.localizedName(displayLanguage),
+                                              stops: NavLoc.stopsRemaining(seg.stopCount, displayLanguage),
+                                              alight: name(seg.stations.last ?? ""))
+                        },
+                        transferLabel: transferLabel)
+                }
+                VStack(spacing: 0) {
+                    exitGuideButton(toStation ?? "", tint: KoreaNaviTheme.accent, flat: true)
+                    LuggageModeRow(lang: displayLanguage, unlocked: exitGuideUnlocked, flat: true) {
+                        paywallReason = "luggage"
+                        showPaywall = true
+                    }
+                }
+            }
+            .padding(.horizontal, 20)
+            .padding(.top, 8)
+            .padding(.bottom, 16)
+        }
+        .scrollIndicators(.hidden)
+        .toolbar {
+            ToolbarItem(placement: .topBarLeading) {
+                Button {
+                    toStation = nil
+                    selectedJourneyIdx = 0
+                } label: {
+                    Image(systemName: "chevron.backward")
+                }
+                .accessibilityLabel(changeDestinationLabel)
+                .accessibilityInputLabels([Text(changeDestinationLabel)])
+                .accessibilityIdentifier("journey.back")
+            }
+            ToolbarItem(placement: .topBarTrailing) { signCameraButton }
+        }
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            Button {
+                withAnimation(.spring(response: 0.35, dampingFraction: 0.75)) {
+                    journeyConfirmed = true
+                }
+            } label: {
+                Label(startJourneyLabel, systemImage: "tram.fill")
+                    .font(.body.weight(.bold))
+                    .foregroundStyle(KoreaNaviTheme.onAccent)
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.borderedProminent)
+            .controlSize(.large)
+            .tint(KoreaNaviTheme.accent)
+            .accessibilityIdentifier("journey.start")
+            .padding(.horizontal, 16)
+            .padding(.top, 10)
+            .padding(.bottom, 12)
+            .background(KoreaNaviTheme.background)
+        }
+        .overlay(alignment: .trailing) { cameraEdgeSwipe }
+    }
+
+    // MARK: 표지판 (한 번 타는 열차)
+
+    /// 노선 색 띠 + 답. 타기 전에는 방면, 탄 뒤에는 남은 정거장.
+    private func signRideBlock(seg: JourneySegment, segIdx: Int, j: TransferJourney) -> some View {
+        let displayedTerminus = terminiOverride[segIdx] ?? seg.terminus
+        let isBoarded = boardedSegmentIdx == segIdx
+        return VStack(spacing: 14) {
+            VStack(spacing: 0) {
+                // 띠의 "4호선 오이도행" 은 열차 · 전광판의 행선지와 맞춰 보는 글자다.
+                SignBand(color: seg.line.color, badge: seg.line.badgeText,
+                         title: lineDirectionLabel(seg: seg, terminus: displayedTerminus),
+                         lineName: seg.line.localizedName(displayLanguage))
+                Group {
+                    if isBoarded, let bt = boardedAt {
+                        inTransitSection(seg: seg, boardedAt: bt)
+                    } else {
+                        signBoarding(seg: seg, displayedTerminus: displayedTerminus)
+                    }
+                }
+                .padding(16)
+            }
+            .signPlate()
+
+            // 갈아타는 여정에서만 — 몇 번째 열차인지.
+            if j.segments.count > 1 {
+                pageDotsIndicator(count: j.segments.count + 1, current: segIdx, journey: j)
+                    .frame(maxWidth: .infinity)
+            }
+        }
+        .animation(reduceMotion ? nil : .spring(response: 0.38, dampingFraction: 0.88), value: isBoarded)
+        // 좌우 스와이프(뒤 구간 미리 보기)는 표지판 위에서만 듣는다.
+        .contentShape(Rectangle())
+        .simultaneousGesture(pageSwipeGesture(in: j))
+    }
+
+    /// 타기 전: 어느 방면 열차인가(가장 크게), 다음 역, 내릴 역과 정거장 수.
+    private func signBoarding(seg: JourneySegment, displayedTerminus: String) -> some View {
+        let lang = displayLanguage
+        let nextKo: String? = seg.stations.count > 1 ? seg.stations[1] : nil
+        let alightKo = seg.stations.last ?? displayedTerminus
+        let alightDisplay = MetroLineData.displayName(for: alightKo, language: lang)
+        return VStack(alignment: .leading, spacing: 12) {
+            Text(signDirection(seg: seg, displayedTerminus: displayedTerminus, alightKo: alightKo))
+                .font(.system(size: min(signHeroSize, 68), weight: .black))
+                .foregroundStyle(KoreaNaviTheme.labelPrimary)
+                .lineLimit(3)
+                .minimumScaleFactor(0.5)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityAddTraits(.isHeader)
+
+            if let nk = nextKo {
+                let nextDisplay = MetroLineData.displayName(for: nk, language: lang)
+                Divider()
+                // 한글이 주인공(전광판에 뜨는 글자), 읽는 법은 그 아래.
+                SignRow(label: NavLoc.nextStationShort.resolved(lang), value: nk,
+                        reading: showsReading(ko: nk, display: nextDisplay) ? nextDisplay : nil)
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel(a11yNextStop(currentKo: seg.stations.first ?? "", nextKo: nk))
+                    .popoverTip(NextStopVerifyTip(lang: lang), arrowEdge: .top)
+            }
+
+            Divider()
+            SignRow(label: NavLoc.alightCalm.resolved(lang), value: alightKo,
+                    reading: showsReading(ko: alightKo, display: alightDisplay) ? alightDisplay : nil,
+                    trailing: NavLoc.stopsRemaining(seg.stopCount, lang))
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(a11yStopsToAlight(alightKo: alightKo, stops: seg.stopCount, mins: nil))
+
+            // 캐리어 모드: 내릴 역 엘리베이터와 가까운 문.
+            LuggageHintCard(seg: seg, lang: lang, unlocked: exitGuideUnlocked, flat: true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    /// 표지판의 큰 글자 — 순환선은 앞쪽 큰 역들("시청 · 왕십리 방향"), 그 밖은 내릴 역 방면.
+    private func signDirection(seg: JourneySegment, displayedTerminus: String, alightKo: String) -> String {
+        guard displayedTerminus == "내선순환" || displayedTerminus == "외선순환" else {
+            return towardDirectionLabel(alightKo)
+        }
+        let landmarks = MetroLineData.aheadLandmarks(from: seg.stations.first ?? "", toward: displayedTerminus,
+                                                     lineNumber: seg.line.number)
+        guard !landmarks.isEmpty else { return directionLabel(terminus: displayedTerminus) }
+        let names = landmarks.map { MetroLineData.displayName(for: $0, language: displayLanguage) }
+        return NavLoc.landmarksDirection.fill(displayLanguage, names.joined(separator: " · "))
+    }
+
+    /// 탄 뒤: 몇 정거장 남았나(가장 크게), 내릴 역, 열차 안 노선 안내.
+    private func signInTransit(seg: JourneySegment, currentIdx: Int, stopsRemaining: Int,
+                               minsRemaining: Int) -> some View {
+        let lang = displayLanguage
+        let currentKo = seg.stations[currentIdx]
+        let nextKo: String? = currentIdx + 1 < seg.stations.count ? seg.stations[currentIdx + 1] : nil
+        let alightKo = seg.stations.last ?? ""
+        let alightDisplay = MetroLineData.displayName(for: alightKo, language: lang)
+        let level = AlightWarningLevel.from(stopsRemaining: stopsRemaining)
+        return VStack(alignment: .leading, spacing: 14) {
+            SignStopsHero(count: stopsRemaining,
+                          unit: NavLoc.stopsUnitWord(stopsRemaining, lang),
+                          eta: minsRemaining == 0 ? NavLoc.arrivingSoon.resolved(lang)
+                                                  : NavLoc.aboutMinutes(minsRemaining, lang),
+                          nowText: NavLoc.getOffNow.resolved(lang))
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(a11yStopsToAlight(alightKo: alightKo, stops: stopsRemaining, mins: minsRemaining))
+
+            VStack(alignment: .leading, spacing: 2) {
+                // 가까워지면 이름표가 "곧 내릴 준비하세요" · "한 정거장 더 가세요" 로 바뀐다.
+                if level == .prepare || level == .imminent {
+                    Label(level.headline(lang: lang), systemImage: level.icon)
+                        .font(.subheadline.weight(.bold))
+                        .foregroundStyle(level.accent)
+                } else {
+                    Text(NavLoc.alightCalm.resolved(lang))
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(KoreaNaviTheme.labelSecondary)
+                }
+                Text(alightKo)
+                    .font(.largeTitle).fontWeight(.black)
+                    .foregroundStyle(KoreaNaviTheme.labelPrimary)
+                    .lineLimit(2)
+                    .minimumScaleFactor(0.6)
+                if showsReading(ko: alightKo, display: alightDisplay) {
+                    Text(alightDisplay)
+                        .font(.title3).fontWeight(.semibold)
+                        .foregroundStyle(KoreaNaviTheme.labelSecondary)
+                }
+                // 마지막 한두 정거장: 위치가 확인됐는지 밝힌다 — 어림만으로 "내리세요" 하지 않는다.
+                if level == .imminent || level == .now {
+                    signAlightCheck(confirmed: positionTracker.isCurrentStationConfirmed)
+                        .padding(.top, 4)
+                }
+            }
+            .modifier(ShakeEffect(animatableData: CGFloat(alightShakeCount)))
+            .accessibilityElement(children: .combine)
+
+            Divider()
+
+            // 열차 안 노선 안내. 누르면 지금 위치를 고친다.
+            Button { showPositionCorrection = true } label: {
+                SignRouteStrip(
+                    nodes: SignRouteStrip.nodes(
+                        stations: seg.stations,
+                        names: seg.stations.map { MetroLineData.displayName(for: $0, language: lang) },
+                        currentIndex: currentIdx),
+                    color: seg.line.color)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(a11yNearCurrent(currentKo: currentKo, nextKo: nextKo))
+            .accessibilityHint(NavLoc.correctPosition.resolved(lang))
+            .accessibilityAddTraits(.isButton)
+
+            signRideNotes
+            if !guidedRide { basicRideBanner }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    @ViewBuilder
+    private func signAlightCheck(confirmed: Bool) -> some View {
+        if confirmed {
+            Label(NavLoc.alightPositionConfirmed.resolved(displayLanguage), systemImage: "checkmark.seal.fill")
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(KoreaNaviTheme.go)
+        } else {
+            VStack(alignment: .leading, spacing: 2) {
+                Label(NavLoc.verifyStationNameAlight.resolved(displayLanguage),
+                      systemImage: "exclamationmark.triangle.fill")
+                    .font(.subheadline.weight(.bold))
+                    .foregroundStyle(KoreaNaviTheme.warn)
+                Text(NavLoc.alightPositionUnconfirmed.resolved(displayLanguage))
+                    .font(.caption)
+                    .foregroundStyle(KoreaNaviTheme.labelSecondary)
+            }
+        }
+    }
+
+    /// 탑승 중 표지판 아래의 작은 줄들: 내리실 문, 안내방송 확인, 다음 역 접근, 위치 고치기.
+    private var signRideNotes: some View {
+        let lang = displayLanguage
+        return VStack(alignment: .leading, spacing: 6) {
+            if let side = announcer.doorSide {
+                let isRight = side == .right
+                Label((isRight ? NavLoc.doorOpensRight : NavLoc.doorOpensLeft).resolved(lang),
+                      systemImage: isRight ? "arrow.right.to.line" : "arrow.left.to.line")
+                    .font(.headline)
+                    .foregroundStyle(KoreaNaviTheme.labelPrimary)
+            }
+            if positionTracker.source == .announcement {
+                Label(NavLoc.heardFromAnnouncement.resolved(lang), systemImage: "waveform.and.mic")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(KoreaNaviTheme.labelSecondary)
+            }
+            if positionTracker.arrivingAtNext {
+                Label(NavLoc.approachingNext.resolved(lang), systemImage: "dot.radiowaves.up.forward")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(KoreaNaviTheme.jaju)
+            }
+            // 위치가 흐릴 때는 같은 줄이 황토색 물음으로 바뀐다.
+            Button { showPositionCorrection = true } label: {
+                Label((uncertainVisible ? NavLoc.positionUncertain : NavLoc.correctPosition).resolved(lang),
+                      systemImage: uncertainVisible ? "exclamationmark.triangle.fill" : "mappin.and.ellipse")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(uncertainVisible ? KoreaNaviTheme.warn : KoreaNaviTheme.accentText)
+                    .frame(minHeight: 32, alignment: .leading)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityHidden(true)   // 같은 일을 위의 노선 안내가 맡는다
+        }
+    }
+
+    // MARK: 도착
+
+    private func signFinishedBlock(j: TransferJourney) -> some View {
+        let lang = displayLanguage
+        let destKo = j.segments.last?.stations.last ?? ""
+        let line = j.segments.last?.line
+        return VStack(spacing: 0) {
+            SignBand(color: line?.color ?? KoreaNaviTheme.go, badge: line?.badgeText ?? "",
+                     title: NavLoc.arrived.resolved(lang), lineName: line?.localizedName(lang) ?? "")
+            VStack(alignment: .leading, spacing: 0) {
+                // 길게 눌러 복사 — 택시 · 지도 앱에 역 이름을 붙여 넣을 때.
+                Text(MetroLineData.displayBilingual(for: destKo, language: lang))
+                    .font(.system(size: min(signHeroSize, 68), weight: .black))
+                    .foregroundStyle(KoreaNaviTheme.labelPrimary)
+                    .lineLimit(3)
+                    .minimumScaleFactor(0.5)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .textSelection(.enabled)
+                    .padding(.bottom, 12)
+
+                exitGuideButton(destKo, tint: KoreaNaviTheme.accent, flat: true)
+
+                Divider()
+                Button {
+                    withAnimation(.easeInOut(duration: 0.3)) { resetJourney() }
+                } label: {
+                    Label(NavLoc.startOver.resolved(lang), systemImage: "arrow.counterclockwise")
+                        .font(.body.weight(.semibold))
+                        .foregroundStyle(KoreaNaviTheme.accentText)
+                        .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityInputLabels([Text(NavLoc.startOver.resolved(lang))])
+            }
+            .padding(.horizontal, 16)
+            .padding(.top, 16)
+            .padding(.bottom, 4)
+        }
+        .signPlate()
     }
 }
 

@@ -66,11 +66,47 @@ enum QuickExitService {
 struct LuggageModeRow: View {
     let lang: StationLanguage
     let unlocked: Bool
+    /// 새 짜임(표지판): 색 바탕 · 설명 줄 없이 가는 선 아래 한 줄. 설명은 VoiceOver 힌트로 남는다.
+    var flat = false
     let onLocked: () -> Void
 
     @AppStorage("kora.luggage_mode") private var luggageMode = false
 
     var body: some View {
+        if flat { flatRow } else { card }
+    }
+
+    private var flatRow: some View {
+        VStack(spacing: 0) {
+            Divider()
+            HStack(spacing: 12) {
+                Image(systemName: "suitcase.rolling.fill")
+                    .font(.body).fontWeight(.semibold)
+                    .foregroundStyle(KoreaNaviTheme.accent)
+                    .frame(width: 24)
+                if unlocked {
+                    Toggle(NavLoc.luggageMode.resolved(lang), isOn: $luggageMode)
+                        .tint(KoreaNaviTheme.accent)
+                } else {
+                    Text(NavLoc.luggageMode.resolved(lang))
+                        .foregroundStyle(KoreaNaviTheme.labelPrimary)
+                    Spacer(minLength: 4)
+                    Button(action: onLocked) {
+                        Label("Pro", systemImage: "lock.fill")
+                            .font(.caption).fontWeight(.bold)
+                            .foregroundStyle(KoreaNaviTheme.accentText)
+                            .frame(minWidth: 44, minHeight: 44)
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+            .frame(minHeight: 48)
+            .accessibilityElement(children: .combine)
+            .accessibilityHint(NavLoc.luggageModeHint.resolved(lang))
+        }
+    }
+
+    private var card: some View {
         HStack(spacing: 12) {
             Image(systemName: "suitcase.rolling.fill")
                 .font(.body).fontWeight(.semibold)
@@ -112,16 +148,19 @@ struct LuggageHintCard: View {
     let seg: JourneySegment
     let lang: StationLanguage
     let unlocked: Bool
+    /// 새 짜임(표지판): 표지판 안의 한 줄 — 색 바탕 없이 가는 선 아래.
+    var flat = false
 
     @AppStorage("kora.luggage_mode") private var luggageMode = false
 
     var body: some View {
         if luggageMode, unlocked, let hint = QuickExitService.hint(for: seg) {
             let station = MetroLineData.displayName(for: hint.station, language: lang)
+            if flat { Divider() }
             HStack(alignment: .top, spacing: 12) {
                 Image(systemName: hint.elevator ? "suitcase.rolling.fill" : "arrow.up.right.circle.fill")
                     .font(.title3).fontWeight(.semibold)
-                    .foregroundStyle(seg.line.color)
+                    .foregroundStyle(flat ? KoreaNaviTheme.labelPrimary : seg.line.color)
                     .frame(width: 28)
                 VStack(alignment: .leading, spacing: 4) {
                     Text(NavLoc.luggageBoardAt.fill(lang, hint.doors.joined(separator: " / ")))
@@ -137,8 +176,8 @@ struct LuggageHintCard: View {
                 .fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: 0)
             }
-            .padding(14)
-            .background(seg.line.color.opacity(0.12), in: RoundedRectangle(cornerRadius: KoreaNaviTheme.radiusMD))
+            .padding(flat ? 0 : 14)
+            .background(seg.line.color.opacity(flat ? 0 : 0.12), in: RoundedRectangle(cornerRadius: KoreaNaviTheme.radiusMD))
             .accessibilityElement(children: .combine)
         }
     }
