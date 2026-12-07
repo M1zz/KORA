@@ -122,7 +122,7 @@ struct KoreaNaviPaywallView: View {
                 if let error = store.lastError {
                     Text(error)
                         .font(.footnote)
-                        .foregroundStyle(.red)
+                        .foregroundStyle(KoreaNaviTheme.accentText)
                         .multilineTextAlignment(.center)
                 }
             }
@@ -156,7 +156,7 @@ struct KoreaNaviPaywallView: View {
     private func buyLabel(price: String) -> some View {
         Group {
             if store.purchasingProductID != nil {
-                ProgressView().tint(.white)
+                ProgressView().tint(KoreaNaviTheme.onAccent)
             } else {
                 Text(NavLoc.proUnlockPrice.fill(lang, price))
                     .font(.headline)
@@ -165,7 +165,7 @@ struct KoreaNaviPaywallView: View {
         .frame(maxWidth: .infinity)
         .padding(.vertical, 16)
         .background(KoreaNaviTheme.accent, in: RoundedRectangle(cornerRadius: KoreaNaviTheme.radiusLG))
-        .foregroundStyle(.white)
+        .foregroundStyle(KoreaNaviTheme.onAccent)
     }
 
     /// DEBUG 스크린샷 전용 가격: `-KoreaNaviShotPrice '$6.99'`.

@@ -6,59 +6,50 @@
         "color-space": "srgb",
         "components": {
           "alpha": "1.000",
-          "red": "0.722",
-          "green": "0.137",
-          "blue": "0.184"
+          "red": "0xB8",
+          "green": "0x23",
+          "blue": "0x2F"
         }
       }
     },
     {
       "idiom": "universal",
-      "color": {
-        "color-space": "srgb",
-        "components": {
-          "alpha": "1.000",
-          "red": "0.949",
-          "green": "0.467",
-          "blue": "0.502"
-        }
-      },
-      "appearances": [
-        {
-          "appearance": "luminosity",
-          "value": "dark"
-        }
-      ]
-    },
-    {
-      "idiom": "universal",
-      "color": {
-        "color-space": "srgb",
-        "components": {
-          "alpha": "1.000",
-          "red": "0.557",
-          "green": "0.094",
-          "blue": "0.133"
-        }
-      },
       "appearances": [
         {
           "appearance": "contrast",
           "value": "high"
         }
-      ]
-    },
-    {
-      "idiom": "universal",
+      ],
       "color": {
         "color-space": "srgb",
         "components": {
           "alpha": "1.000",
-          "red": "1.000",
-          "green": "0.639",
-          "blue": "0.667"
+          "red": "0x80",
+          "green": "0x14",
+          "blue": "0x1D"
         }
-      },
+      }
+    },
+    {
+      "idiom": "universal",
+      "appearances": [
+        {
+          "appearance": "luminosity",
+          "value": "dark"
+        }
+      ],
+      "color": {
+        "color-space": "srgb",
+        "components": {
+          "alpha": "1.000",
+          "red": "0xF2",
+          "green": "0x77",
+          "blue": "0x80"
+        }
+      }
+    },
+    {
+      "idiom": "universal",
       "appearances": [
         {
           "appearance": "luminosity",
@@ -68,7 +59,16 @@
           "appearance": "contrast",
           "value": "high"
         }
-      ]
+      ],
+      "color": {
+        "color-space": "srgb",
+        "components": {
+          "alpha": "1.000",
+          "red": "0xFF",
+          "green": "0xA3",
+          "blue": "0xAA"
+        }
+      }
     }
   ],
   "info": {

@@ -216,7 +216,7 @@ struct LastTrainCard: View {
     private func card(_ deadline: LastTrainService.Deadline, minutesLeft: Double) -> some View {
         let gone = minutesLeft < 0
         let soon = !gone && minutesLeft <= 30
-        let tint: Color = gone ? .red : (soon ? .orange : KoreaNaviTheme.accent)
+        let tint: Color = gone ? KoreaNaviTheme.accentText : (soon ? KoreaNaviTheme.warn : KoreaNaviTheme.accent)
         let station = MetroLineData.displayName(for: deadline.station, language: lang)
 
         return VStack(alignment: .leading, spacing: 10) {

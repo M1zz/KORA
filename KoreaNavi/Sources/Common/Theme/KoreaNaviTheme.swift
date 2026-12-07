@@ -5,7 +5,17 @@ import SwiftUI
 enum KoreaNaviTheme {
 
     // MARK: Colors
-    static let accent        = Color("KoreaNaviAccent")       // #CD2E3A 태극 빨강 (아이콘 바탕과 같다)
+    // 단청 팔레트 — 모든 색은 라이트 · 다크 · 고대비 네 모양. 글자는 바탕 대비 4.5:1(고대비 7:1) 이상.
+    /// 단청 빨강 — 앱 색. 꽉 찬 단추 바탕이자 강조 글자.
+    static let accent        = Color("KoreaNaviAccent")
+    /// 단청 빨강 위 글자 — 라이트는 흰색, 다크는 먹색(밝아진 빨강 위에서 흰 글자는 4.5:1 이 안 된다).
+    static let onAccent      = Color("KoreaNaviOnAccent")
+    /// 황토 — 주의(내릴 준비 · 위치 확인 · 막차 임박). 시스템 주황 대신.
+    static let warn          = Color("KoreaNaviWarn")
+    /// 솔 — 내려요 · 맞는 방향. 시스템 초록 대신.
+    static let go            = Color("KoreaNaviGo")
+    /// 자주 — 실시간 도착 정보 배지. 시스템 보라 대신.
+    static let jaju          = Color("KoreaNaviJaju")
     static let accentLight   = Color("KoreaNaviAccentLight")  // #FBE8EA
     static let accentDark    = Color("KoreaNaviAccentDark")   // #9E1C28
     /// 작은 글자용 빨강 — 흰 바탕 · 검은 바탕 모두 4.5:1 이상 (고대비에서는 더 진하게).

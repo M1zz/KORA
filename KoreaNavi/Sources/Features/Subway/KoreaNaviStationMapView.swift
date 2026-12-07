@@ -152,7 +152,7 @@ struct StationMapPicker: View {
         } label: {
             Image(systemName: attraction.category.symbol)
                 .font(.caption).fontWeight(.bold)
-                .foregroundStyle(.white)
+                .foregroundStyle(KoreaNaviTheme.onAccent)
                 .frame(width: selected ? 34 : 26, height: selected ? 34 : 26)
                 .background(KoreaNaviTheme.accent, in: Circle())
                 .overlay(Circle().stroke(Color.white, lineWidth: 2))
@@ -209,7 +209,7 @@ struct StationMapPicker: View {
             Button { onPick(name) } label: {
                 Text(NavLoc.chooseThisStation.resolved(lang))
                     .font(.body).fontWeight(.semibold)
-                    .foregroundStyle(.white)
+                    .foregroundStyle(KoreaNaviTheme.onAccent)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 13)
                     .background(KoreaNaviTheme.accent, in: RoundedRectangle(cornerRadius: KoreaNaviTheme.radiusMD))

@@ -124,7 +124,7 @@ struct AttractionCard: View {
             HStack(spacing: 10) {
                 Image(systemName: attraction.category.symbol)
                     .font(.footnote).fontWeight(.semibold)
-                    .foregroundStyle(.white)
+                    .foregroundStyle(KoreaNaviTheme.onAccent)
                     .frame(width: 28, height: 28)
                     .background(KoreaNaviTheme.accent, in: Circle())
                     .accessibilityHidden(true)

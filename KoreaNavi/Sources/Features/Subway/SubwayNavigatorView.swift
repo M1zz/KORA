@@ -1265,13 +1265,13 @@ struct SubwayNavigatorView: View {
                     if uncertainVisible {
                         RoundedRectangle(cornerRadius: 18)
                             .trim(from: 0, to: uncertainBorderTrim)
-                            .stroke(.orange, style: StrokeStyle(lineWidth: 2.5, lineCap: .round))
+                            .stroke(KoreaNaviTheme.warn, style: StrokeStyle(lineWidth: 2.5, lineCap: .round))
                             .padding(1.25)
                     }
                 }
                 .background(
                     uncertainVisible
-                        ? Color.orange.opacity(0.10 * Double(uncertainBorderTrim))
+                        ? KoreaNaviTheme.warn.opacity(0.10 * Double(uncertainBorderTrim))
                         : Color.clear,
                     in: RoundedRectangle(cornerRadius: 18)
                 )
@@ -1285,7 +1285,7 @@ struct SubwayNavigatorView: View {
                         Text(NavLoc.heardFromAnnouncement.resolved(displayLanguage))
                             .font(.footnote).fontWeight(.bold)
                     }
-                    .foregroundStyle(.pink)
+                    .foregroundStyle(KoreaNaviTheme.accentText)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .transition(.opacity.combined(with: .move(edge: .top)))
                 }
@@ -1315,7 +1315,7 @@ struct SubwayNavigatorView: View {
                         Text(NavLoc.approachingNext.resolved(displayLanguage))
                             .font(.footnote).fontWeight(.bold)
                     }
-                    .foregroundStyle(.purple)
+                    .foregroundStyle(KoreaNaviTheme.jaju)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .transition(.opacity.combined(with: .move(edge: .top)))
                 }
@@ -1330,7 +1330,7 @@ struct SubwayNavigatorView: View {
                             Text(NavLoc.positionUncertain.resolved(displayLanguage))
                                 .font(.caption).fontWeight(.semibold)
                         }
-                        .foregroundStyle(.orange)
+                        .foregroundStyle(KoreaNaviTheme.warn)
                         .frame(maxWidth: .infinity, alignment: .leading)
                     }
                     .buttonStyle(.plain)
@@ -1682,7 +1682,7 @@ struct SubwayNavigatorView: View {
                         Text(NavLoc.alightPositionConfirmed.resolved(displayLanguage))
                             .font(.subheadline).fontWeight(.semibold)
                     }
-                    .foregroundStyle(.green)
+                    .foregroundStyle(KoreaNaviTheme.go)
                 } else {
                     // Unconfirmed estimate near the destination — do NOT command;
                     // tell the rider to match the station name / announcement.
@@ -1693,7 +1693,7 @@ struct SubwayNavigatorView: View {
                             Text(NavLoc.verifyStationNameAlight.resolved(displayLanguage))
                                 .font(.subheadline).fontWeight(.bold)
                         }
-                        .foregroundStyle(.orange)
+                        .foregroundStyle(KoreaNaviTheme.warn)
                         Text(NavLoc.alightPositionUnconfirmed.resolved(displayLanguage))
                             .font(.caption2).fontWeight(.medium)
                             .foregroundStyle(KoreaNaviTheme.labelSecondary)
@@ -1888,7 +1888,7 @@ struct SubwayNavigatorView: View {
             if isTrainHere {
                 Image(systemName: "tram.fill")
                     .font(.title3)
-                    .foregroundStyle(.orange)
+                    .foregroundStyle(KoreaNaviTheme.warn)
                     .symbolEffect(.pulse)
             } else if isBoarding {
                 Image(systemName: "mappin.and.ellipse")
@@ -1899,7 +1899,7 @@ struct SubwayNavigatorView: View {
             }
         } marker: {
             Circle()
-                .fill(isBoarding ? lineColor : (isTrainHere ? Color.orange : Color.gray.opacity(0.5)))
+                .fill(isBoarding ? lineColor : (isTrainHere ? KoreaNaviTheme.warn : Color.gray.opacity(0.5)))
                 .frame(width: isBoarding ? 18 : 12,
                        height: isBoarding ? 18 : 12)
                 .overlay(
@@ -2737,18 +2737,18 @@ struct SubwayNavigatorView: View {
         var accent: Color {
             switch self {
             case .calm:     return KoreaNaviTheme.labelSecondary
-            case .prepare:  return .orange
-            case .imminent: return .red
-            case .now:      return .green
+            case .prepare:  return KoreaNaviTheme.warn
+            case .imminent: return KoreaNaviTheme.accentText
+            case .now:      return KoreaNaviTheme.go
             }
         }
 
         var bgColor: Color {
             switch self {
             case .calm:     return Color.clear
-            case .prepare:  return Color.orange.opacity(0.12)
-            case .imminent: return Color.red.opacity(0.14)
-            case .now:      return Color.green.opacity(0.18)
+            case .prepare:  return KoreaNaviTheme.warn.opacity(0.12)
+            case .imminent: return KoreaNaviTheme.accent.opacity(0.14)
+            case .now:      return KoreaNaviTheme.go.opacity(0.18)
             }
         }
 
@@ -3098,7 +3098,7 @@ struct SubwayNavigatorView: View {
             } label: {
                 Text(NavLoc.pickAnotherDestination.resolved(displayLanguage))
                     .font(.body).fontWeight(.semibold)
-                    .foregroundStyle(.white)
+                    .foregroundStyle(KoreaNaviTheme.onAccent)
                     .padding(.horizontal, 18)
                     .padding(.vertical, 10)
                     .background(KoreaNaviTheme.accent)
@@ -3453,7 +3453,7 @@ struct StationSearchSheet: View {
         } label: {
             Text(cat.displayName(displayLanguage))
                 .font(.subheadline).fontWeight(isSelected ? .bold : .medium)
-                .foregroundStyle(isSelected ? .white : KoreaNaviTheme.labelSecondary)
+                .foregroundStyle(isSelected ? KoreaNaviTheme.onAccent : KoreaNaviTheme.labelSecondary)
                 .padding(.horizontal, 12)
                 .padding(.vertical, 6)
                 .background(isSelected ? KoreaNaviTheme.accent : Color(.secondarySystemBackground))
