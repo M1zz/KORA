@@ -414,3 +414,17 @@ final class DirectionScanDecisionTests: XCTestCase {
         XCTAssertNil(DirectionScanDecision.decide([(0, nil), (1, nil)]))
     }
 }
+
+/// Siri "강남까지 다음 열차 몇 분?" — 실시간이 없어도 시간표로 답한다.
+final class SiriNextTrainTests: XCTestCase {
+    func testSpokenOriginWins() {
+        XCTAssertEqual(KoreaNaviNextTrain.origin(KoreaNaviStationEntity(id: "잠실")), "잠실")
+    }
+
+    func testTimetableAnswersForASeoulRoute() throws {
+        let seg = try XCTUnwrap(MetroLineData.findAnyJourneys(from: "잠실", to: "강남").first?.segments.first)
+        XCTAssertEqual(seg.stations.first, "잠실")
+        let timing = try XCTUnwrap(SubwayScheduleService.timing(for: seg))
+        XCTAssertGreaterThanOrEqual(timing.minutesUntilArrival, 0)
+    }
+}

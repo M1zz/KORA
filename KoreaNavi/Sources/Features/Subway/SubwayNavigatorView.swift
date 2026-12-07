@@ -97,6 +97,8 @@ struct SubwayNavigatorView: View {
     /// every time the user confirms they've alighted from a train. When equal to
     /// `journey.segments.count`, the journey is finished.
     @State private var currentBlockIdx: Int = 0
+    /// Siri 하차 알림: 지금 위치로 출발역을 찾았고, 경로가 서면 첫 열차에 탄다.
+    @State private var boardAfterLocate = false
 
     /// When the user tapped "boarded" for the current segment. While non-nil,
     /// the ride block shows an in-transit view (estimated current station,
@@ -287,7 +289,19 @@ struct SubwayNavigatorView: View {
             guard let destination else { return }
             toStation = destination
             intentRouter.destination = nil
-            if fromStation == nil, !isLocating { Task { await detectCurrentStation() } }
+            if intentRouter.boardWhenReady {
+                // "○○에서 내릴 때 알려 줘": 이미 열차 안이니 출발역을 지금 위치로 다시 찾은 뒤에 탄다.
+                // 위치를 못 찾으면 타지 않는다 — 엉뚱한 역에서 센 안내는 내릴 역을 놓치게 한다. 화면에서 직접 타면 된다.
+                intentRouter.boardWhenReady = false
+                Task {
+                    let oldFrom = fromStation
+                    await detectCurrentStation()
+                    guard locationError == nil else { return }
+                    boardAfterLocate = true
+                    // 출발역이 바뀌었으면 아래 journey 변경 처리가 탄다 (거기서 탑승 상태를 먼저 비우므로).
+                    if fromStation == oldFrom { boardIfRequested() }
+                }
+            } else if fromStation == nil, !isLocating { Task { await detectCurrentStation() } }
         }
         .onChange(of: fromStation) { _, new in
             persistedFromStation = new ?? ""
@@ -315,6 +329,7 @@ struct SubwayNavigatorView: View {
             maxCompletedIdx = -1
             revisitFromIdx = nil
             terminiOverride = [:]
+            boardIfRequested()
         }
         // 열차에서 내렸거나 경로를 바꿨다 — 손목의 남은 정거장도 거둔다.
         .onChange(of: boardedAt == nil) { _, unboarded in
@@ -964,6 +979,13 @@ struct SubwayNavigatorView: View {
         guard !Task.isCancelled else { return }
         LeeoReviewRequest.markRequested(engagement: .shared)
         showReviewGate = true
+    }
+
+    /// Siri 의 하차 알림 요청이 있으면 지금 경로의 첫 열차에 탄다 — 화면의 [탔어요] 와 같다.
+    private func boardIfRequested() {
+        guard boardAfterLocate, let j = journey, let seg = j.segments.first else { return }
+        boardAfterLocate = false
+        boardCurrentTrain(seg: seg, in: j)
     }
 
     private func boardCurrentTrain(seg: JourneySegment, in j: TransferJourney) {
