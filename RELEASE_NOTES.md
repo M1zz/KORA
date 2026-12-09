@@ -5,6 +5,158 @@ DeployBar 가 배포할 때 이 파일의 `## <버전>` 절을 읽어 간다.
 언어마다 `### ...` 제목에 언어 이름이 들어 있고, 코드 블록 안의 글만 올라간다.
 코드 블록 안은 한 줄에 한 문장, 이모지나 마크다운 기호 없이 평문으로 쓴다.
 
+## 2026.50.1
+
+### App Store (English)
+
+Ask Siri when the next train is coming
+Ask Siri to alert you before your stop
+See what's new right after each update
+
+### App Store (en-GB)
+
+Ask Siri when the next train is coming
+Ask Siri to alert you before your stop
+See what's new right after each update
+
+### 앱스토어 (한국어)
+
+Siri에게 다음 열차가 몇 분 뒤인지 물어보세요
+내릴 역에서 알려 달라고 Siri에게 부탁하세요
+업데이트하면 좋아진 점을 바로 알려 드려요
+
+### App Store (Japanese)
+
+Siriに次の電車まであと何分か聞けます
+降りる駅での通知をSiriに頼めます
+アップデート後に新しくなった点をお知らせします
+
+### App Store (zh-Hans)
+
+问问Siri下一班车还有几分钟
+让Siri在你该下车时提醒你
+更新后第一时间告诉你有哪些改进
+
+### App Store (zh-Hant)
+
+問問Siri下一班車還有幾分鐘
+讓Siri在你該下車時提醒你
+更新後第一時間告訴你有哪些改進
+
+### App Store (German)
+
+Frag Siri, wann der nächste Zug kommt
+Siri erinnert dich vor deiner Station
+Nach jedem Update siehst du das Neue
+
+### App Store (Spanish)
+
+Pregunta a Siri cuándo llega el tren
+Pide a Siri que te avise antes de bajar
+Descubre las novedades al actualizar
+
+### App Store (French)
+
+Demandez à Siri quand arrive le métro
+Siri vous prévient avant votre arrêt
+Voyez les nouveautés dès la mise à jour
+
+### App Store (Italian)
+
+Chiedi a Siri quando arriva la metro
+Siri ti avvisa prima della tua fermata
+Scopri le novità dopo ogni aggiornamento
+
+### App Store (pt-BR)
+
+Pergunte à Siri quando chega o metrô
+A Siri avisa antes da sua estação
+Veja as novidades logo após atualizar
+
+### App Store (Russian)
+
+Спросите Siri, когда придёт поезд
+Siri предупредит перед вашей станцией
+После обновления сразу видно, что нового
+
+### App Store (Czech)
+
+Zeptejte se Siri, kdy jede další vlak
+Siri vás upozorní před vaší stanicí
+Po aktualizaci hned uvidíte novinky
+
+### App Store (Danish)
+
+Spørg Siri, hvornår næste tog kommer
+Siri giver besked før dit stop
+Se nyhederne lige efter en opdatering
+
+### App Store (Greek)
+
+Ρωτήστε τη Siri πότε έρχεται το τρένο
+Η Siri σας ειδοποιεί πριν τη στάση σας
+Δείτε τα νέα αμέσως μετά την ενημέρωση
+
+### App Store (Finnish)
+
+Kysy Siriltä seuraavan junan aika
+Siri muistuttaa ennen asemaasi
+Näe uudistukset heti päivityksen jälkeen
+
+### App Store (Indonesian)
+
+Tanya Siri kapan kereta berikutnya tiba
+Minta Siri mengingatkan sebelum turun
+Lihat yang baru setelah setiap pembaruan
+
+### App Store (Norwegian)
+
+Spør Siri når neste tog kommer
+Siri varsler deg før stasjonen din
+Se nyhetene rett etter en oppdatering
+
+### App Store (Dutch)
+
+Vraag Siri wanneer de trein komt
+Siri waarschuwt je vóór je halte
+Zie meteen wat er nieuw is na een update
+
+### App Store (Polish)
+
+Zapytaj Siri, kiedy przyjedzie pociąg
+Siri przypomni Ci przed Twoją stacją
+Nowości zobaczysz zaraz po aktualizacji
+
+### App Store (Swedish)
+
+Fråga Siri när nästa tåg kommer
+Siri påminner dig före din station
+Se nyheterna direkt efter en uppdatering
+
+### App Store (Thai)
+
+ถาม Siri ได้ว่ารถไฟขบวนถัดไปอีกกี่นาที
+ให้ Siri เตือนก่อนถึงสถานีที่จะลง
+ดูสิ่งที่ดีขึ้นได้ทันทีหลังอัปเดต
+
+### App Store (Turkish)
+
+Sonraki treni Siri'ye sorun
+Siri inmeden önce sizi uyarsın
+Her güncellemede yenilikleri görün
+
+### App Store (Vietnamese)
+
+Hỏi Siri còn mấy phút nữa có tàu
+Nhờ Siri nhắc trước khi đến ga cần xuống
+Xem ngay điểm mới sau mỗi lần cập nhật
+
+### App Store (Arabic)
+
+اسأل Siri متى يصل القطار التالي
+اطلب من Siri تنبيهك قبل محطة نزولك
+شاهد الجديد فور كل تحديث
+
 ## 2026.49.1
 
 ### App Store (English)
