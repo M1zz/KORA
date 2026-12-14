@@ -2921,6 +2921,9 @@ struct SubwayNavigatorView: View {
                     routeSummaryCard(for: j)
                 }
 
+                // 고를 길이 여럿이면 시간 · 환승을 견주어 고른다.
+                routeChoicesView
+
                 // 밤에는 이 경로의 막차 (Pro, 1~9호선만).
                 LastTrainCard(journey: j, lang: displayLanguage, unlocked: exitGuideUnlocked) {
                     paywallReason = "last_train"
@@ -2994,6 +2997,79 @@ struct SubwayNavigatorView: View {
             .background(reduceTransparency ? AnyShapeStyle(KoreaNaviTheme.background) : AnyShapeStyle(.ultraThinMaterial))
         }
         .overlay(alignment: .trailing) { cameraEdgeSwipe }
+    }
+
+    // MARK: - 경로 고르기
+
+    /// 길이 여럿이면 한 줄씩: 노선 · 가장 빠름/환승 적게/다른 길 · 약 N분 · 환승 수. 누르면 그 길로 안내한다.
+    @ViewBuilder
+    private var routeChoicesView: some View {
+        let all = journeys
+        if all.count > 1 {
+            VStack(alignment: .leading, spacing: 8) {
+                Text(NavLoc.routeChoices.resolved(displayLanguage))
+                    .font(.headline)
+                    .foregroundStyle(.secondary)
+                ForEach(Array(all.enumerated()), id: \.element.id) { idx, j in
+                    routeChoiceRow(j, label: routeChoiceLabel(j, in: all), selected: idx == selectedJourneyIdx) {
+                        withAnimation(.snappy) { selectedJourneyIdx = idx }
+                    }
+                }
+            }
+            .accessibilityIdentifier("journey.choices")
+        }
+    }
+
+    private func routeChoiceLabel(_ j: TransferJourney, in all: [TransferJourney]) -> String {
+        guard let first = all.first, j.id != first.id else { return NavLoc.routeFastest.resolved(displayLanguage) }
+        return j.transferCount < first.transferCount
+            ? NavLoc.routeFewerTransfers.resolved(displayLanguage)
+            : NavLoc.routeOther.resolved(displayLanguage)
+    }
+
+    private func routeChoiceRow(_ j: TransferJourney, label: String, selected: Bool, action: @escaping () -> Void) -> some View {
+        let minutes = NavLoc.routeMinutes.fill(displayLanguage, "\(j.estimatedMinutes)")
+        let detail = "\(minutes) · \(transferSummary(j.transferCount))"
+        let lines = j.segments.map(\.line.number)
+        return Button(action: action) {
+            HStack(spacing: 12) {
+                VStack(alignment: .leading, spacing: 6) {
+                    HStack(spacing: 8) {
+                        Text(label).font(.body).fontWeight(.bold)
+                        Text(minutes).font(.body).fontWeight(.semibold).monospacedDigit()
+                    }
+                    BadgeFlowLayout(spacing: 4) {
+                        ForEach(Array(lines.enumerated()), id: \.offset) { _, num in
+                            Text(MetroLineData.lineBadgeText(num))
+                                .font(.body).fontWeight(.black)
+                                .foregroundStyle(.white)
+                                .fixedSize()
+                                .padding(.horizontal, 6)
+                                .frame(minWidth: 32, minHeight: 28)
+                                .background(MetroLineData.lineColor(num))
+                                .clipShape(Capsule())
+                        }
+                    }
+                    Text(transferSummary(j.transferCount))
+                        .font(.body)
+                        .foregroundStyle(.secondary)
+                }
+                Spacer(minLength: 0)
+                Image(systemName: selected ? "checkmark.circle.fill" : "circle")
+                    .font(.title2)
+                    .foregroundStyle(selected ? KoreaNaviTheme.accent : Color.secondary)
+            }
+            .padding(14)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Color(.systemBackground))
+            .clipShape(RoundedRectangle(cornerRadius: 14))
+            .overlay(RoundedRectangle(cornerRadius: 14).stroke(selected ? KoreaNaviTheme.accent : .clear, lineWidth: 2))
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("\(label), \(detail), \(lines.map { MetroLineData.lineSpokenName($0, displayLanguage) }.joined(separator: ", "))")
+        .accessibilityAddTraits(selected ? [.isButton, .isSelected] : .isButton)
     }
 
     /// 출발 → 갈아타는 역 → 도착을 한 장에. 경로 확인 화면과 펼친 화면의 결과 쪽이 같이 쓴다.
@@ -3346,6 +3422,7 @@ extension SubwayNavigatorView {
                         },
                         transferLabel: transferLabel)
                 }
+                routeChoicesView
                 VStack(spacing: 0) {
                     exitGuideButton(toStation ?? "", tint: KoreaNaviTheme.accent, flat: true)
                     LuggageModeRow(lang: displayLanguage, unlocked: exitGuideUnlocked, flat: true) {

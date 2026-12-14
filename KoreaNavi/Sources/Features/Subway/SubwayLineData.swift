@@ -983,8 +983,7 @@ enum MetroLineData {
         return result
     }
 
-    /// Find direct + 1-transfer (+ 2-transfer fallback) journeys.
-    /// Returns the best few options sorted by (transfers ↑, total stops ↑).
+    /// 고를 수 있는 길 몇 개, 걸리는 시간순 (첫째가 가장 빠른 길).
     static func findAnyJourneys(from: String, to: String) -> [TransferJourney] {
         // 경로는 출발 · 도착만으로 정해진다. 화면은 위치가 바뀔 때마다(5초) 다시 그려지며
         // 여기를 불렀다 — 같은 두 역이면 지난 답을 그대로 돌려준다.
@@ -1004,74 +1003,8 @@ enum MetroLineData {
         guard from != to else { return [] }
         let signpost = KoreaNaviSignpost.route.beginInterval("findAnyJourneys")
         defer { KoreaNaviSignpost.route.endInterval("findAnyJourneys", signpost) }
-
-        // 0-transfer (direct)
-        let direct = findJourneys(from: from, to: to).map { d in
-            TransferJourney(segments: [
-                JourneySegment(line: d.line, stations: d.stations, terminus: d.terminus, alternativeTermini: d.alternativeTermini)
-            ])
-        }
-        if !direct.isEmpty {
-            return Array(direct.prefix(4))
-        }
-
-        let fromLines = linesContaining(from)
-        let toLines = linesContaining(to)
-        var results: [TransferJourney] = []
-        var seen = Set<String>()
-
-        // 1-transfer
-        for fL in fromLines {
-            for tL in toLines where tL != fL {
-                for ts in transferStations(between: fL, and: tL) where ts != from && ts != to {
-                    guard let s1 = findSegment(from: from, to: ts, lineNumber: fL),
-                          let s2 = findSegment(from: ts, to: to, lineNumber: tL) else { continue }
-                    let sig = "\(fL)|\(ts)|\(tL)"
-                    if seen.insert(sig).inserted {
-                        results.append(TransferJourney(segments: [s1, s2]))
-                    }
-                }
-            }
-        }
-
-        // 2-transfer fallback (only if no 1-transfer path exists)
-        if results.isEmpty {
-            for fL in fromLines {
-                let fRegion = seoulLines.first(where: { $0.number == fL })?.region
-                for tL in toLines where tL != fL {
-                    for mid in seoulLines where mid.number != fL && mid.number != tL
-                        && mid.region == fRegion {
-                        let mL = mid.number
-                        let firstHops = transferStations(between: fL, and: mL)
-                        let secondHops = transferStations(between: mL, and: tL)
-                        guard !firstHops.isEmpty, !secondHops.isEmpty else { continue }
-
-                        for t1 in firstHops where t1 != from && t1 != to {
-                            for t2 in secondHops where t2 != from && t2 != to && t2 != t1 {
-                                guard let s1 = findSegment(from: from, to: t1, lineNumber: fL),
-                                      let s2 = findSegment(from: t1, to: t2, lineNumber: mL),
-                                      let s3 = findSegment(from: t2, to: to, lineNumber: tL) else { continue }
-                                let sig = "\(fL)|\(t1)|\(mL)|\(t2)|\(tL)"
-                                if seen.insert(sig).inserted {
-                                    results.append(TransferJourney(segments: [s1, s2, s3]))
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
-
-        let sorted = results.sorted { a, b in
-            if a.transferCount != b.transferCount { return a.transferCount < b.transferCount }
-            if a.totalStops   != b.totalStops   { return a.totalStops   < b.totalStops }
-            // Stable, content-based tiebreaker so the chosen journey is fully
-            // deterministic. Without this, equal-cost journeys (e.g. 가능→가좌 via
-            // 청량리 vs 회기, both 27 stops) could reorder between renders — flipping
-            // journey.id and spuriously resetting journeyConfirmed (bounce to confirm).
-            return a.id < b.id
-        }
-        return Array(sorted.prefix(4))
+        // 걸리는 시간으로 찾는다 (JourneyPlanner). 가장 빠른 길 · 환승 적은 길 · 다른 길, 시간순.
+        return JourneyPlanner.journeys(from: from, to: to)
     }
 }
 
