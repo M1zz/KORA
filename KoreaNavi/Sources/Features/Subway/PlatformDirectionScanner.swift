@@ -54,6 +54,28 @@ enum DirectionScanDecision {
     }
 }
 
+// MARK: - 급행 타도 되나
+
+extension TrainBoardJudge {
+    /// `judge(rows:)` 와 같은 판정에, 판정을 낸 줄에 적힌 열차 종류(급행)를 붙인다.
+    ///
+    /// 판정기는 급행이 내 역을 건너뛸 때만 따로 알려 준다(`.skipsStop`). 급행이 두 역에
+    /// 다 서면 그냥 `.board` 라서, 급행을 봐도 되는 건지 탄 사람은 알 수 없었다.
+    /// 그 줄에 급행이 적혀 있었으면 `serviceWord` 로 돌려줘 "급행도 서요"라고 말하게 한다.
+    func judgeWithService(rows: [String]) -> (verdict: Verdict, serviceWord: String?)? {
+        for row in rows {
+            guard let v = judge(row: row) else { continue }
+            guard case .board = v else { return (v, nil) }
+            let norm = Self.normalize(row)
+            let word = services.flatMap(\.signWords)
+                .filter { norm.contains(Self.normalize($0)) }
+                .max { $0.count < $1.count }
+            return (v, word)
+        }
+        return nil
+    }
+}
+
 // MARK: - 촬영 화면 (독립된 전체 화면)
 //
 // 경로 화면 · 노선 화면 어디서든 열린다. 좌상단 X 로 닫으면 열었던 화면으로 돌아간다.
@@ -67,11 +89,21 @@ struct DirectionCameraScreen: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
     @StateObject private var cam = DirectionCameraModel()
+    /// 핀치를 시작할 때의 배율.
+    @State private var pinchBase: CGFloat?
 
     var body: some View {
         ZStack {
             CameraPreview(session: cam.session)
                 .ignoresSafeArea()
+                .gesture(
+                    MagnifyGesture()
+                        .onChanged { value in
+                            if pinchBase == nil { pinchBase = cam.zoom }
+                            cam.setZoom((pinchBase ?? 1) * value.magnification)
+                        }
+                        .onEnded { _ in pinchBase = nil }
+                )
 
             // 위아래 글자가 읽히게 어둡게.
             LinearGradient(colors: [.black.opacity(0.6), .clear, .black.opacity(0.7)],
@@ -92,6 +124,10 @@ struct DirectionCameraScreen: View {
             VStack(spacing: 0) {
                 header
                 Spacer()
+                if cam.verdict != .denied {
+                    zoomControl
+                        .padding(.bottom, 14)
+                }
                 verdictCard
                     .padding(.horizontal, 20)
                     .padding(.bottom, 40)
@@ -139,6 +175,35 @@ struct DirectionCameraScreen: View {
         .padding(.top, 12)
     }
 
+    /// 확대 버튼 (1× · 2× · 5×). 멀리 있는 행선지 안내판을 크게 비춘다.
+    /// 지금 배율이 버튼 사이에 있으면(핀치) 아래 버튼이 지금 배율을 보여 준다 — 기본 카메라 앱처럼.
+    private var zoomControl: some View {
+        let presets = cam.zoomPresets
+        let active = presets.last { $0 <= cam.zoom + 0.05 } ?? presets.first
+        return HStack(spacing: 8) {
+            ForEach(presets, id: \.self) { preset in
+                let isActive = preset == active
+                Button { cam.setZoom(preset, animated: true) } label: {
+                    Text(Self.zoomLabel(isActive ? cam.zoom : preset))
+                        .font(.body).fontWeight(.bold).monospacedDigit()
+                        .foregroundStyle(isActive ? .yellow : .white)
+                        .frame(minWidth: 52, minHeight: 44)
+                        .background(.black.opacity(reduceTransparency ? 0.85 : 0.45), in: Capsule())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("\(NavLoc.cameraZoom.resolved(displayLanguage)) \(Self.zoomLabel(preset))")
+                .accessibilityAddTraits(isActive ? .isSelected : [])
+                .accessibilityIdentifier("camera.zoom.\(Int(preset))")
+            }
+        }
+        .environment(\.layoutDirection, .leftToRight)   // 배율은 아랍어에서도 작은 것부터
+    }
+
+    private static func zoomLabel(_ z: CGFloat) -> String {
+        let rounded = (z * 10).rounded() / 10
+        return rounded == rounded.rounded() ? "\(Int(rounded))×" : String(format: "%.1f×", rounded)
+    }
+
     /// 걸린 구간 ("신분당선 신사행") — 여러 구간 가운데 어느 열차 얘기인지 알려 준다.
     private var matchedTarget: DirectionScanTarget? {
         cam.matchedTarget.flatMap { id in targets.first { $0.id == id } }
@@ -153,6 +218,14 @@ struct DirectionCameraScreen: View {
 
     @ViewBuilder private var verdictCard: some View {
         switch cam.verdict {
+        case .correct where cam.serviceWord != nil:
+            // 급행이지만 탈 역 · 내릴 역 둘 다 선다 — 타도 된다는 걸 분명히 말한다.
+            verdictBox(icon: "hare.fill",
+                       title: NavLoc.scanExpressOK.resolved(displayLanguage),
+                       station: cam.matchedText,
+                       reading: [NavLoc.trainTypeExpress.resolved(displayLanguage), localizedReading]
+                           .compactMap { $0 }.joined(separator: " · "),
+                       color: .green)
         case .correct:
             verdictBox(icon: "checkmark.circle.fill",
                        title: NavLoc.scanCorrect.resolved(displayLanguage),
@@ -247,11 +320,38 @@ final class DirectionCameraModel: ObservableObject, @unchecked Sendable {
     @Published private(set) var skippedStation: String?
     /// 판정이 걸린 구간 (`DirectionScanTarget.id`).
     @Published private(set) var matchedTarget: Int?
+    /// `.correct` 일 때 그 줄에 적힌 열차 종류("급행") — 급행인데 타도 되는 경우.
+    @Published private(set) var serviceWord: String?
+
+    /// 지금 배율과 고를 수 있는 배율. 장치를 열면 실제 한도로 다시 정한다.
+    @Published private(set) var zoom: CGFloat = 1
+    @Published private(set) var zoomPresets: [CGFloat] = [1, 2]
+    private var maxZoom: CGFloat = 2
+    /// 촬영 장치. `videoQueue` 에서만 만진다.
+    private var device: AVCaptureDevice?
 
     let session = AVCaptureSession()
     private let videoQueue = DispatchQueue(label: "kora.direction.scanner")
     private let output = AVCaptureVideoDataOutput()
     private let delegate = SampleHandler()
+
+    /// 배율을 바꾼다 (메인에서 부른다). 버튼은 부드럽게, 핀치는 손가락을 바로 따라간다.
+    @MainActor
+    func setZoom(_ factor: CGFloat, animated: Bool = false) {
+        let z = min(max(factor, 1), maxZoom)
+        zoom = z
+        videoQueue.async { [weak self] in
+            guard let device = self?.device, (try? device.lockForConfiguration()) != nil else { return }
+            let clamped = min(z, device.maxAvailableVideoZoomFactor)
+            if animated {
+                device.ramp(toVideoZoomFactor: clamped, withRate: 8)
+            } else {
+                device.cancelVideoZoomRamp()
+                device.videoZoomFactor = clamped
+            }
+            device.unlockForConfiguration()
+        }
+    }
 
     /// 볼 순서대로 놓인 구간별 판정기.
     private var judges: [(target: Int, judge: TrainBoardJudge)] = []
@@ -284,11 +384,23 @@ final class DirectionCameraModel: ObservableObject, @unchecked Sendable {
     /// Runs on `videoQueue`.
     private func setupSession() {
         session.beginConfiguration()
-        session.sessionPreset = .hd1280x720
-        if let device = AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .back),
-           let input = try? AVCaptureDeviceInput(device: device),
+        // 확대하면 화면 일부만 쓰므로 원본이 클수록 멀리 있는 글자를 잘 읽는다.
+        session.sessionPreset = session.canSetSessionPreset(.hd1920x1080) ? .hd1920x1080 : .hd1280x720
+        // 망원이 있는 기기는 광각 + 망원 묶음: 1× 는 광각, 확대하면 저절로 망원으로 넘어가 선명하다.
+        // (초광각이 든 묶음은 1× 가 초광각이라 쓰지 않는다.)
+        let camera = AVCaptureDevice.default(.builtInDualCamera, for: .video, position: .back)
+            ?? AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .back)
+        if let camera,
+           let input = try? AVCaptureDeviceInput(device: camera),
            session.canAddInput(input) {
             session.addInput(input)
+            device = camera
+            let maxZoom = min(camera.maxAvailableVideoZoomFactor, 10)
+            let presets = ([1, 2, 5] as [CGFloat]).filter { $0 <= maxZoom }
+            DispatchQueue.main.async { [weak self] in
+                self?.maxZoom = maxZoom
+                self?.zoomPresets = presets
+            }
         }
         output.videoSettings = [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA]
         output.alwaysDiscardsLateVideoFrames = true
@@ -300,7 +412,9 @@ final class DirectionCameraModel: ObservableObject, @unchecked Sendable {
 
     /// Called on `videoQueue` from the OCR delegate; publishes on the main thread.
     private func evaluate(_ rows: [String]) {
-        let decision = DirectionScanDecision.decide(judges.map { ($0.target, $0.judge.judge(rows: rows)) })
+        let results = judges.map { (target: $0.target, result: $0.judge.judgeWithService(rows: rows)) }
+        let decision = DirectionScanDecision.decide(results.map { ($0.target, $0.result?.verdict) })
+        let word = results.first { $0.target == decision?.target }?.result?.serviceWord
 
         DispatchQueue.main.async { [weak self] in
             guard let self else { return }
@@ -309,22 +423,26 @@ final class DirectionCameraModel: ObservableObject, @unchecked Sendable {
             case .board(let station):
                 self.missStreak = 0
                 self.verdict = .correct; self.matchedText = station; self.skippedStation = nil
+                self.serviceWord = word
             case .wrongDirection(let station):
                 self.missStreak = 0
                 self.verdict = .wrong; self.matchedText = station; self.skippedStation = nil
+                self.serviceWord = nil
             case .skipsStop(let word, let station):
                 self.missStreak = 0
                 self.verdict = .skips; self.matchedText = word; self.skippedStation = station
+                self.serviceWord = nil
             case .ambiguous:
                 self.missStreak = 0
                 self.verdict = .ambiguous; self.matchedText = nil; self.skippedStation = nil
+                self.serviceWord = nil
             case nil:
                 // No destination read. Hold briefly to avoid flicker, then go neutral
                 // so a stale verdict can't linger when nothing is in frame.
                 self.missStreak += 1
                 if self.missStreak >= 3 {
                     self.verdict = .searching
-                    self.matchedText = nil; self.skippedStation = nil
+                    self.matchedText = nil; self.skippedStation = nil; self.serviceWord = nil
                 }
             }
         }

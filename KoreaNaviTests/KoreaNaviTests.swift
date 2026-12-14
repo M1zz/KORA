@@ -413,6 +413,28 @@ final class DirectionScanDecisionTests: XCTestCase {
         XCTAssertEqual(DirectionScanDecision.decide([(0, .ambiguous), (1, nil)])?.verdict, .ambiguous)
         XCTAssertNil(DirectionScanDecision.decide([(0, nil), (1, nil)]))
     }
+    /// 9호선 여의도 → 고속터미널: 급행이 두 역 다 서니 "급행도 타도 된다".
+    /// 여의도 → 사평: 급행은 사평을 건너뛴다. 급행이 안 적힌 줄은 그냥 타세요.
+    func testExpressOKWhenItStopsAtBoth() {
+        let toward = ["고속터미널", "신논현", "중앙보훈병원"]
+        let ok = TrainBoardJudge(forward: Set(toward), backward: ["개화", "김포공항"],
+                                 boarding: "여의도", destination: "고속터미널",
+                                 services: [MetroLineData.line9Express])
+        let express = ok.judgeWithService(rows: ["급행 중앙보훈병원 전역출발"])
+        XCTAssertEqual(express?.verdict, .board(matched: "중앙보훈병원"))
+        XCTAssertEqual(express?.serviceWord, "급행")
+
+        let local = ok.judgeWithService(rows: ["일반 중앙보훈병원 전역출발"])
+        XCTAssertEqual(local?.verdict, .board(matched: "중앙보훈병원"))
+        XCTAssertNil(local?.serviceWord)
+
+        let skip = TrainBoardJudge(forward: ["사평", "중앙보훈병원"], backward: ["개화"],
+                                   boarding: "여의도", destination: "사평",
+                                   services: [MetroLineData.line9Express])
+        XCTAssertEqual(skip.judgeWithService(rows: ["급행 중앙보훈병원"])?.verdict,
+                       .skipsStop(serviceWord: "급행", station: "사평"))
+        XCTAssertNil(skip.judgeWithService(rows: ["급행 중앙보훈병원"])?.serviceWord)
+    }
 }
 
 /// Siri "강남까지 다음 열차 몇 분?" — 실시간이 없어도 시간표로 답한다.
