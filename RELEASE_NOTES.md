@@ -5,6 +5,183 @@ DeployBar 가 배포할 때 이 파일의 `## <버전>` 절을 읽어 간다.
 언어마다 `### ...` 제목에 언어 이름이 들어 있고, 코드 블록 안의 글만 올라간다.
 코드 블록 안은 한 줄에 한 문장, 이모지나 마크다운 기호 없이 평문으로 쓴다.
 
+## 2026.51.1
+
+### App Store (English)
+
+Routes are now found by travel time
+Pick the fastest or fewest transfers
+Zoom in when scanning a departure board
+See if the express stops at your station
+
+### App Store (en-GB)
+
+Routes are now found by journey time
+Pick the fastest or fewest changes
+Zoom in when scanning a departure board
+See if the express stops at your station
+
+### 앱스토어 (한국어)
+
+걸리는 시간으로 가장 빠른 길을 찾아 드려요
+빠른 길과 환승 적은 길 중에서 고를 수 있어요
+전광판을 찍을 때 화면을 확대할 수 있어요
+급행을 타도 되는지 바로 알려 드려요
+
+### App Store (Japanese)
+
+所要時間でいちばん早い経路を探します
+早い経路と乗り換えの少ない経路から選べます
+電光掲示板を撮るときにズームできます
+急行に乗ってよいかすぐにわかります
+
+### App Store (zh-Hans)
+
+按用时为你找出最快的路线
+可在最快路线和少换乘路线中选择
+拍摄站台显示屏时可以放大
+马上知道快车能不能坐
+
+### App Store (zh-Hant)
+
+依所需時間為你找出最快的路線
+可在最快路線和少轉乘路線中選擇
+拍攝月台顯示螢幕時可以放大
+馬上知道快車能不能搭
+
+### App Store (German)
+
+Routen werden jetzt nach Fahrzeit gesucht
+Wähle die schnellste Route oder weniger Umstiege
+Beim Scannen der Anzeigetafel kannst du zoomen
+Sieh sofort, ob der Express an deinem Halt hält
+
+### App Store (Spanish)
+
+Ahora las rutas se buscan por tiempo de viaje
+Elige la ruta más rápida o con menos transbordos
+Amplía la imagen al escanear el panel
+Mira al instante si el exprés para en tu estación
+
+### App Store (French)
+
+Les trajets sont cherchés selon la durée
+Choisissez le plus rapide ou moins de changements
+Zoomez en scannant le panneau d'affichage
+Voyez tout de suite si l'express s'arrête chez vous
+
+### App Store (Italian)
+
+I percorsi ora si cercano in base al tempo
+Scegli il più veloce o quello con meno cambi
+Ingrandisci mentre inquadri il tabellone
+Scopri subito se l'espresso ferma alla tua stazione
+
+### App Store (pt-BR)
+
+As rotas agora são buscadas pelo tempo de viagem
+Escolha a mais rápida ou a com menos baldeações
+Dê zoom ao escanear o painel da estação
+Veja na hora se o expresso para na sua estação
+
+### App Store (Russian)
+
+Маршруты теперь ищутся по времени в пути
+Выбирайте самый быстрый или с меньшим числом пересадок
+Приближайте табло при съёмке
+Сразу видно, подходит ли вам экспресс
+
+### App Store (Czech)
+
+Trasy se nově hledají podle doby jízdy
+Vyberte nejrychlejší trasu nebo méně přestupů
+Při snímání tabule si můžete přiblížit
+Hned uvidíte, zda expres staví ve vaší stanici
+
+### App Store (Danish)
+
+Ruter findes nu efter rejsetid
+Vælg den hurtigste rute eller færre skift
+Zoom ind, når du scanner afgangstavlen
+Se med det samme, om eksprestoget stopper hos dig
+
+### App Store (Greek)
+
+Οι διαδρομές βρίσκονται πλέον με βάση τον χρόνο
+Διαλέξτε την ταχύτερη ή με λιγότερες αλλαγές
+Κάντε ζουμ όταν σαρώνετε τον πίνακα
+Δείτε αμέσως αν το εξπρές σταματά στον σταθμό σας
+
+### App Store (Finnish)
+
+Reitit haetaan nyt matka-ajan mukaan
+Valitse nopein reitti tai vähemmän vaihtoja
+Zoomaa, kun kuvaat aikataulunäyttöä
+Näet heti, pysähtyykö pikajuna asemallasi
+
+### App Store (Indonesian)
+
+Rute kini dicari berdasarkan waktu tempuh
+Pilih rute tercepat atau yang lebih sedikit transit
+Perbesar saat memindai papan keberangkatan
+Langsung tahu apakah kereta ekspres berhenti di stasiunmu
+
+### App Store (Norwegian)
+
+Ruter finnes nå etter reisetid
+Velg raskeste rute eller færre bytter
+Zoom inn når du skanner avgangstavlen
+Se med en gang om ekspresstoget stopper hos deg
+
+### App Store (Dutch)
+
+Routes worden nu op reistijd gezocht
+Kies de snelste route of minder overstappen
+Zoom in bij het scannen van het vertrekbord
+Zie meteen of de sneltrein op jouw station stopt
+
+### App Store (Polish)
+
+Trasy są teraz wyszukiwane według czasu przejazdu
+Wybierz najszybszą trasę lub mniej przesiadek
+Przybliżaj obraz podczas skanowania tablicy
+Od razu zobacz, czy ekspres staje na twojej stacji
+
+### App Store (Swedish)
+
+Rutter söks nu efter restid
+Välj snabbaste rutten eller färre byten
+Zooma in när du skannar avgångstavlan
+Se direkt om expresståget stannar vid din station
+
+### App Store (Thai)
+
+ค้นหาเส้นทางจากเวลาเดินทางแล้ว
+เลือกเส้นทางที่เร็วที่สุดหรือเปลี่ยนสายน้อยกว่าได้
+ซูมได้ขณะสแกนป้ายบอกขบวนรถ
+รู้ทันทีว่าขึ้นรถด่วนได้หรือไม่
+
+### App Store (Turkish)
+
+Rotalar artık yolculuk süresine göre bulunuyor
+En hızlı rotayı veya az aktarmalı olanı seçin
+Tabelayı tararken yakınlaştırabilirsiniz
+Ekspresin durağınızda durup durmadığını hemen görün
+
+### App Store (Vietnamese)
+
+Lộ trình nay được tìm theo thời gian di chuyển
+Chọn lộ trình nhanh nhất hoặc ít lần chuyển tuyến
+Phóng to khi quét bảng thông tin tàu
+Biết ngay tàu nhanh có dừng ở ga của bạn không
+
+### App Store (Arabic)
+
+يتم الآن البحث عن المسارات حسب مدة الرحلة
+اختر المسار الأسرع أو الأقل تبديلاً
+كبّر الصورة عند مسح لوحة المغادرة
+اعرف فوراً إن كان القطار السريع يتوقف في محطتك
+
 ## 2026.50.1
 
 ### App Store (English)
