@@ -11,8 +11,10 @@
 		290461C75D6D853C173B9666 /* KoreaNaviIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA67AC0EDB3F7840F439533A /* KoreaNaviIntents.swift */; };
 		52C1E797CE3FF9EB6B79569B /* KoreaNaviOps.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C8E41CBC41FA1E01C421558 /* KoreaNaviOps.swift */; };
 		6F5D0AC2E2C8C983A7D6D753 /* KoreaNaviTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBC1DA18C0A341E50817C804 /* KoreaNaviTests.swift */; };
-		AA0JT1 /* JourneyPlannerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1JT1 /* JourneyPlannerTests.swift */; };
 		749636181A0BA9BFD20746A2 /* KoreaNaviRoadmap.swift in Sources */ = {isa = PBXBuildFile; fileRef = F30AA3727A6C748762BDB882 /* KoreaNaviRoadmap.swift */; };
+		7A0C0A010000000000000001 /* KoreaNaviWatchLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A0C0A010000000000000002 /* KoreaNaviWatchLink.swift */; };
+		7A0C0A010000000000000003 /* KoreaNaviWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 7A0C0A020000000000000001 /* KoreaNaviWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		7A0C0A010000000000000004 /* KoreaNaviWatchWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 7A0C0A030000000000000001 /* KoreaNaviWatchWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		7B0A1C2D3E4F5061728394A1 /* TrainBoardKit in Frameworks */ = {isa = PBXBuildFile; productRef = 7B0A1C2D3E4F5061728394A2 /* TrainBoardKit */; };
 		818B386BB6FEB822B14E7710 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D017B436A4BFC9338A4A8F52 /* Foundation.framework */; };
 		8A14F36F5007632AAE94FA30 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 6F81E7A000AC68E81820E191 /* Localizable.xcstrings */; };
@@ -44,8 +46,6 @@
 		AA053 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = AA155 /* InfoPlist.xcstrings */; };
 		AA060 /* SeoulTransitConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA160 /* SeoulTransitConfig.swift */; };
 		AA061 /* StationAnnouncementListener.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA161 /* StationAnnouncementListener.swift */; };
-		AA0S1 /* StationSearch.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1S1 /* StationSearch.swift */; };
-		AA0JP1 /* JourneyPlanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1JP1 /* JourneyPlanner.swift */; };
 		AA062 /* PlatformDirectionScanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA162 /* PlatformDirectionScanner.swift */; };
 		AA070 /* SubwayLineDataExpansion.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA170 /* SubwayLineDataExpansion.swift */; };
 		AA071 /* SubwayLineDataRegional.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA171 /* SubwayLineDataRegional.swift */; };
@@ -57,8 +57,11 @@
 		AA094 /* KoreaNaviLastTrain.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA194 /* KoreaNaviLastTrain.swift */; };
 		AA095 /* last_trains.json in Resources */ = {isa = PBXBuildFile; fileRef = AA195 /* last_trains.json */; };
 		AA096 /* KoreaNaviLuggageMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA196 /* KoreaNaviLuggageMode.swift */; };
-		AA0D7 /* KoreaNaviSignViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1D7 /* KoreaNaviSignViews.swift */; };
 		AA097 /* quick_exits.json in Resources */ = {isa = PBXBuildFile; fileRef = AA197 /* quick_exits.json */; };
+		AA0D7 /* KoreaNaviSignViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1D7 /* KoreaNaviSignViews.swift */; };
+		AA0JP1 /* JourneyPlanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1JP1 /* JourneyPlanner.swift */; };
+		AA0JT1 /* JourneyPlannerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1JT1 /* JourneyPlannerTests.swift */; };
+		AA0S1 /* StationSearch.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1S1 /* StationSearch.swift */; };
 		AAAT1 /* KoreaNaviAttractions.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAAT2 /* KoreaNaviAttractions.swift */; };
 		AAAT3 /* attractions.json in Resources */ = {isa = PBXBuildFile; fileRef = AAAT4 /* attractions.json */; };
 		AAMP1 /* KoreaNaviStationMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAMP2 /* KoreaNaviStationMapView.swift */; };
@@ -67,12 +70,23 @@
 		D1286038A08AD446436B2949 /* LeeoKit in Frameworks */ = {isa = PBXBuildFile; productRef = B166D3AACB5B9C90AC428313 /* LeeoKit */; };
 		D999DB981385F94B4D7355AB /* KoreaNaviUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E04A2D1E8A09BD26E4BFA2F /* KoreaNaviUITests.swift */; };
 		F9C1A5B07B654E85BB6129D6 /* KoreaNaviOnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F01AD801998564ABFD99FEA /* KoreaNaviOnboardingView.swift */; };
-		7A0C0A010000000000000001 /* KoreaNaviWatchLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A0C0A010000000000000002 /* KoreaNaviWatchLink.swift */; };
-		7A0C0A010000000000000003 /* KoreaNaviWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 7A0C0A020000000000000001 /* KoreaNaviWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
-		7A0C0A010000000000000004 /* KoreaNaviWatchWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 7A0C0A030000000000000001 /* KoreaNaviWatchWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		7A0C0A060000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AA700 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 7A0C0A020000000000000002;
+			remoteInfo = KoreaNaviWatch;
+		};
+		7A0C0A060000000000000002 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AA700 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 7A0C0A030000000000000002;
+			remoteInfo = KoreaNaviWatchWidget;
+		};
 		86D4A78F2E5C7D9EDFEC0F04 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = AA700 /* Project object */;
@@ -93,20 +107,6 @@
 			proxyType = 1;
 			remoteGlobalIDString = 9C8F745D2FC6E3A000B6DA22;
 			remoteInfo = widgetExtension;
-		};
-		7A0C0A060000000000000001 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = AA700 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 7A0C0A020000000000000002;
-			remoteInfo = KoreaNaviWatch;
-		};
-		7A0C0A060000000000000002 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = AA700 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 7A0C0A030000000000000002;
-			remoteInfo = KoreaNaviWatchWidget;
 		};
 /* End PBXContainerItemProxy section */
 
@@ -155,6 +155,9 @@
 		53D94BF998F4FA289367D996 /* KoreaNaviSpec.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KoreaNaviSpec.swift; sourceTree = "<group>"; };
 		58FF4F082FC47ADC00DF7156 /* KoreaNavi.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = KoreaNavi.entitlements; sourceTree = "<group>"; };
 		6F81E7A000AC68E81820E191 /* Localizable.xcstrings */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		7A0C0A010000000000000002 /* KoreaNaviWatchLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KoreaNaviWatchLink.swift; sourceTree = "<group>"; };
+		7A0C0A020000000000000001 /* KoreaNaviWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = KoreaNaviWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		7A0C0A030000000000000001 /* KoreaNaviWatchWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = KoreaNaviWatchWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		9C8F745E2FC6E3A000B6DA22 /* widgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = widgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		9C8F74602FC6E3A000B6DA22 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
 		9C8F74622FC6E3A000B6DA22 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
@@ -182,8 +185,6 @@
 		AA155 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
 		AA160 /* SeoulTransitConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeoulTransitConfig.swift; sourceTree = "<group>"; };
 		AA161 /* StationAnnouncementListener.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StationAnnouncementListener.swift; sourceTree = "<group>"; };
-		AA1S1 /* StationSearch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StationSearch.swift; sourceTree = "<group>"; };
-		AA1JP1 /* JourneyPlanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JourneyPlanner.swift; sourceTree = "<group>"; };
 		AA162 /* PlatformDirectionScanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlatformDirectionScanner.swift; sourceTree = "<group>"; };
 		AA170 /* SubwayLineDataExpansion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubwayLineDataExpansion.swift; sourceTree = "<group>"; };
 		AA171 /* SubwayLineDataRegional.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubwayLineDataRegional.swift; sourceTree = "<group>"; };
@@ -195,8 +196,11 @@
 		AA194 /* KoreaNaviLastTrain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KoreaNaviLastTrain.swift; sourceTree = "<group>"; };
 		AA195 /* last_trains.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = last_trains.json; sourceTree = "<group>"; };
 		AA196 /* KoreaNaviLuggageMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KoreaNaviLuggageMode.swift; sourceTree = "<group>"; };
-		AA1D7 /* KoreaNaviSignViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KoreaNaviSignViews.swift; sourceTree = "<group>"; };
 		AA197 /* quick_exits.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = quick_exits.json; sourceTree = "<group>"; };
+		AA1D7 /* KoreaNaviSignViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KoreaNaviSignViews.swift; sourceTree = "<group>"; };
+		AA1JP1 /* JourneyPlanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JourneyPlanner.swift; sourceTree = "<group>"; };
+		AA1JT1 /* JourneyPlannerTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = JourneyPlannerTests.swift; sourceTree = "<group>"; };
+		AA1S1 /* StationSearch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StationSearch.swift; sourceTree = "<group>"; };
 		AA200 /* KoreaNavi.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = KoreaNavi.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		AA67AC0EDB3F7840F439533A /* KoreaNaviIntents.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = KoreaNaviIntents.swift; sourceTree = "<group>"; };
 		AAAT2 /* KoreaNaviAttractions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KoreaNaviAttractions.swift; sourceTree = "<group>"; };
@@ -205,25 +209,14 @@
 		B0BF0AF98EA2E04687A92072 /* SubwayNavigatorCatalog.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SubwayNavigatorCatalog.swift; sourceTree = "<group>"; };
 		B80A15DD4F041A3443CC9668 /* KoreaNaviTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = KoreaNaviTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		CBC1DA18C0A341E50817C804 /* KoreaNaviTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = KoreaNaviTests.swift; sourceTree = "<group>"; };
-		AA1JT1 /* JourneyPlannerTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = JourneyPlannerTests.swift; sourceTree = "<group>"; };
 		D017B436A4BFC9338A4A8F52 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
 		E8B0BC9C834088B328FF6507 /* WhatsNewView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WhatsNewView.swift; sourceTree = "<group>"; };
 		F30AA3727A6C748762BDB882 /* KoreaNaviRoadmap.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = KoreaNaviRoadmap.swift; sourceTree = "<group>"; };
 		F3C1F37D764C0981336FB8ED /* SubwayStationChineseTraditionalNames.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SubwayStationChineseTraditionalNames.swift; sourceTree = "<group>"; };
 		F9DAF9F41F3F11EB6784EA2F /* Version.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = Version.xcconfig; sourceTree = "<group>"; };
-		7A0C0A010000000000000002 /* KoreaNaviWatchLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KoreaNaviWatchLink.swift; sourceTree = "<group>"; };
-		7A0C0A020000000000000001 /* KoreaNaviWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = KoreaNaviWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		7A0C0A030000000000000001 /* KoreaNaviWatchWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = KoreaNaviWatchWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		9C8F74752FC6E3A100B6DA22 /* Exceptions for "widget" folder in "widgetExtension" target */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				Info.plist,
-			);
-			target = 9C8F745D2FC6E3A000B6DA22 /* widgetExtension */;
-		};
 		7A0C0A040000000000000002 /* Exceptions for "KoreaNaviWatchWidget" folder in "KoreaNaviWatchWidget" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
@@ -231,23 +224,27 @@
 			);
 			target = 7A0C0A030000000000000002 /* KoreaNaviWatchWidget */;
 		};
+		9C8F74752FC6E3A100B6DA22 /* Exceptions for "widget" folder in "widgetExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 9C8F745D2FC6E3A000B6DA22 /* widgetExtension */;
+		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		9C8F74642FC6E3A000B6DA22 /* widget */ = {
+		4FACF3D1F380DBA41D6BD5FC /* KoreaNaviUITests/QA */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				9C8F74752FC6E3A100B6DA22 /* Exceptions for "widget" folder in "widgetExtension" target */,
 			);
-			explicitFileTypes = {
-			};
-			explicitFolders = (
-			);
-			path = widget;
+			path = KoreaNaviUITests/QA;
 			sourceTree = "<group>";
 		};
 		7A0C0A020000000000000003 /* KoreaNaviWatch */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+			);
 			path = KoreaNaviWatch;
 			sourceTree = "<group>";
 		};
@@ -261,12 +258,40 @@
 		};
 		7A0C0A040000000000000001 /* Shared */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+			);
 			path = Shared;
+			sourceTree = "<group>";
+		};
+		9C8F74642FC6E3A000B6DA22 /* widget */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				9C8F74752FC6E3A100B6DA22 /* Exceptions for "widget" folder in "widgetExtension" target */,
+			);
+			explicitFileTypes = {
+			};
+			explicitFolders = (
+			);
+			path = widget;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		7A0C0A070000000000000002 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7A0C0A080000000000000002 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		7AD617B964300EF0BF089F6C /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -298,20 +323,6 @@
 			buildActionMask = 2147483647;
 			files = (
 				818B386BB6FEB822B14E7710 /* Foundation.framework in Frameworks */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		7A0C0A070000000000000002 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		7A0C0A080000000000000002 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -359,6 +370,7 @@
 				AA402 /* Products */,
 				31B746DFE9F2D92C9C461D14 /* KoreaNaviTests */,
 				8261D23189CAB96FB290B7BB /* KoreaNaviUITests */,
+				4FACF3D1F380DBA41D6BD5FC /* KoreaNaviUITests/QA */,
 			);
 			sourceTree = "<group>";
 		};
@@ -568,10 +580,57 @@
 			dependencies = (
 				3715CDD9FF26F0E06DE3EF55 /* PBXTargetDependency */,
 			);
+			fileSystemSynchronizedGroups = (
+				4FACF3D1F380DBA41D6BD5FC /* KoreaNaviUITests/QA */,
+			);
 			name = KoreaNaviUITests;
 			productName = KoreaNaviUITests;
 			productReference = 153D72F9D07DFBA98CE0E192 /* KoreaNaviUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		7A0C0A020000000000000002 /* KoreaNaviWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7A0C0A090000000000000001 /* Build configuration list for PBXNativeTarget "KoreaNaviWatch" */;
+			buildPhases = (
+				7A0C0A070000000000000001 /* Sources */,
+				7A0C0A070000000000000002 /* Frameworks */,
+				7A0C0A070000000000000003 /* Resources */,
+				7A0C0A050000000000000002 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				7A0C0A060000000000000004 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				7A0C0A020000000000000003 /* KoreaNaviWatch */,
+				7A0C0A040000000000000001 /* Shared */,
+			);
+			name = KoreaNaviWatch;
+			productName = KoreaNaviWatch;
+			productReference = 7A0C0A020000000000000001 /* KoreaNaviWatch.app */;
+			productType = "com.apple.product-type.application";
+		};
+		7A0C0A030000000000000002 /* KoreaNaviWatchWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7A0C0A0A0000000000000001 /* Build configuration list for PBXNativeTarget "KoreaNaviWatchWidget" */;
+			buildPhases = (
+				7A0C0A080000000000000001 /* Sources */,
+				7A0C0A080000000000000002 /* Frameworks */,
+				7A0C0A080000000000000003 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				7A0C0A030000000000000003 /* KoreaNaviWatchWidget */,
+				7A0C0A040000000000000001 /* Shared */,
+			);
+			name = KoreaNaviWatchWidget;
+			productName = KoreaNaviWatchWidget;
+			productReference = 7A0C0A030000000000000001 /* KoreaNaviWatchWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 		9C8F745D2FC6E3A000B6DA22 /* widgetExtension */ = {
 			isa = PBXNativeTarget;
@@ -620,50 +679,6 @@
 			productName = KoreaNavi;
 			productReference = AA200 /* KoreaNavi.app */;
 			productType = "com.apple.product-type.application";
-		};
-		7A0C0A020000000000000002 /* KoreaNaviWatch */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 7A0C0A090000000000000001 /* Build configuration list for PBXNativeTarget "KoreaNaviWatch" */;
-			buildPhases = (
-				7A0C0A070000000000000001 /* Sources */,
-				7A0C0A070000000000000002 /* Frameworks */,
-				7A0C0A070000000000000003 /* Resources */,
-				7A0C0A050000000000000002 /* Embed Foundation Extensions */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				7A0C0A060000000000000004 /* PBXTargetDependency */,
-			);
-			fileSystemSynchronizedGroups = (
-				7A0C0A020000000000000003 /* KoreaNaviWatch */,
-				7A0C0A040000000000000001 /* Shared */,
-			);
-			name = KoreaNaviWatch;
-			productName = KoreaNaviWatch;
-			productReference = 7A0C0A020000000000000001 /* KoreaNaviWatch.app */;
-			productType = "com.apple.product-type.application";
-		};
-		7A0C0A030000000000000002 /* KoreaNaviWatchWidget */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 7A0C0A0A0000000000000001 /* Build configuration list for PBXNativeTarget "KoreaNaviWatchWidget" */;
-			buildPhases = (
-				7A0C0A080000000000000001 /* Sources */,
-				7A0C0A080000000000000002 /* Frameworks */,
-				7A0C0A080000000000000003 /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-			);
-			fileSystemSynchronizedGroups = (
-				7A0C0A030000000000000003 /* KoreaNaviWatchWidget */,
-				7A0C0A040000000000000001 /* Shared */,
-			);
-			name = KoreaNaviWatchWidget;
-			productName = KoreaNaviWatchWidget;
-			productReference = 7A0C0A030000000000000001 /* KoreaNaviWatchWidget.appex */;
-			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -742,6 +757,20 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		7A0C0A070000000000000003 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7A0C0A080000000000000003 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		9C8F745C2FC6E3A000B6DA22 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -774,23 +803,23 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		7A0C0A070000000000000003 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		7A0C0A080000000000000003 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		7A0C0A070000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7A0C0A080000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		9C8F745A2FC6E3A000B6DA22 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -862,20 +891,6 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		7A0C0A070000000000000001 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		7A0C0A080000000000000001 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -891,11 +906,6 @@
 			target = AA500 /* KoreaNavi */;
 			targetProxy = 937FC8A1618E21EC90F8F950 /* PBXContainerItemProxy */;
 		};
-		9C8F74712FC6E3A100B6DA22 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 9C8F745D2FC6E3A000B6DA22 /* widgetExtension */;
-			targetProxy = 9C8F74702FC6E3A100B6DA22 /* PBXContainerItemProxy */;
-		};
 		7A0C0A060000000000000003 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 7A0C0A020000000000000002 /* KoreaNaviWatch */;
@@ -905,6 +915,11 @@
 			isa = PBXTargetDependency;
 			target = 7A0C0A030000000000000002 /* KoreaNaviWatchWidget */;
 			targetProxy = 7A0C0A060000000000000002 /* PBXContainerItemProxy */;
+		};
+		9C8F74712FC6E3A100B6DA22 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 9C8F745D2FC6E3A000B6DA22 /* widgetExtension */;
+			targetProxy = 9C8F74702FC6E3A100B6DA22 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -943,6 +958,120 @@
 				TEST_TARGET_NAME = KoreaNavi;
 			};
 			name = Debug;
+		};
+		7A0C0A090000000000000002 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = F9DAF9F41F3F11EB6784EA2F /* Version.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = KoreaNaviWatch/KoreaNaviWatch.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Korea Navi";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.kora.leeo;
+				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = NO;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kora.leeo.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Debug;
+		};
+		7A0C0A090000000000000003 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = F9DAF9F41F3F11EB6784EA2F /* Version.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = KoreaNaviWatch/KoreaNaviWatch.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Korea Navi";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.kora.leeo;
+				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = NO;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kora.leeo.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				VALIDATE_PRODUCT = YES;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Release;
+		};
+		7A0C0A0A0000000000000002 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = F9DAF9F41F3F11EB6784EA2F /* Version.xcconfig */;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = KoreaNaviWatchWidget/KoreaNaviWatchWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = KoreaNaviWatchWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Korea Navi";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kora.leeo.watchkitapp.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Debug;
+		};
+		7A0C0A0A0000000000000003 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = F9DAF9F41F3F11EB6784EA2F /* Version.xcconfig */;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = KoreaNaviWatchWidget/KoreaNaviWatchWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = KoreaNaviWatchWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Korea Navi";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kora.leeo.watchkitapp.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				VALIDATE_PRODUCT = YES;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Release;
 		};
 		9C8F74732FC6E3A100B6DA22 /* Debug */ = {
 			isa = XCBuildConfiguration;
@@ -1226,120 +1355,6 @@
 			};
 			name = Debug;
 		};
-		7A0C0A090000000000000002 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = F9DAF9F41F3F11EB6784EA2F /* Version.xcconfig */;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = KoreaNaviWatch/KoreaNaviWatch.entitlements;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
-				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.kora.leeo;
-				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = NO;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.kora.leeo.watchkitapp;
-				CODE_SIGN_STYLE = Automatic;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "Korea Navi";
-				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = watchos;
-				SKIP_INSTALL = YES;
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 4;
-				WATCHOS_DEPLOYMENT_TARGET = 10.0;
-			};
-			name = Debug;
-		};
-		7A0C0A090000000000000003 /* Release */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = F9DAF9F41F3F11EB6784EA2F /* Version.xcconfig */;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = KoreaNaviWatch/KoreaNaviWatch.entitlements;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
-				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.kora.leeo;
-				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = NO;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.kora.leeo.watchkitapp;
-				CODE_SIGN_STYLE = Automatic;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "Korea Navi";
-				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = watchos;
-				SKIP_INSTALL = YES;
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 4;
-				WATCHOS_DEPLOYMENT_TARGET = 10.0;
-				VALIDATE_PRODUCT = YES;
-			};
-			name = Release;
-		};
-		7A0C0A0A0000000000000002 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = F9DAF9F41F3F11EB6784EA2F /* Version.xcconfig */;
-			buildSettings = {
-				APPLICATION_EXTENSION_API_ONLY = YES;
-				CODE_SIGN_ENTITLEMENTS = KoreaNaviWatchWidget/KoreaNaviWatchWidget.entitlements;
-				INFOPLIST_FILE = KoreaNaviWatchWidget/Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@executable_path/../../Frameworks",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.kora.leeo.watchkitapp.widget;
-				CODE_SIGN_STYLE = Automatic;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "Korea Navi";
-				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = watchos;
-				SKIP_INSTALL = YES;
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 4;
-				WATCHOS_DEPLOYMENT_TARGET = 10.0;
-			};
-			name = Debug;
-		};
-		7A0C0A0A0000000000000003 /* Release */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = F9DAF9F41F3F11EB6784EA2F /* Version.xcconfig */;
-			buildSettings = {
-				APPLICATION_EXTENSION_API_ONLY = YES;
-				CODE_SIGN_ENTITLEMENTS = KoreaNaviWatchWidget/KoreaNaviWatchWidget.entitlements;
-				INFOPLIST_FILE = KoreaNaviWatchWidget/Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@executable_path/../../Frameworks",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.kora.leeo.watchkitapp.widget;
-				CODE_SIGN_STYLE = Automatic;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "Korea Navi";
-				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = watchos;
-				SKIP_INSTALL = YES;
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 4;
-				WATCHOS_DEPLOYMENT_TARGET = 10.0;
-				VALIDATE_PRODUCT = YES;
-			};
-			name = Release;
-		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -1348,6 +1363,24 @@
 			buildConfigurations = (
 				CD0DDE6C3FF5A064E1C2B192 /* Release */,
 				CF58C6FDE50C12D67F96F562 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		7A0C0A090000000000000001 /* Build configuration list for PBXNativeTarget "KoreaNaviWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7A0C0A090000000000000002 /* Debug */,
+				7A0C0A090000000000000003 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		7A0C0A0A0000000000000001 /* Build configuration list for PBXNativeTarget "KoreaNaviWatchWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7A0C0A0A0000000000000002 /* Debug */,
+				7A0C0A0A0000000000000003 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
@@ -1384,24 +1417,6 @@
 			buildConfigurations = (
 				2567600EBE8FA53C4EB4C6AE /* Release */,
 				2A7FA2F309DDE1CE19114D25 /* Debug */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		7A0C0A090000000000000001 /* Build configuration list for PBXNativeTarget "KoreaNaviWatch" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				7A0C0A090000000000000002 /* Debug */,
-				7A0C0A090000000000000003 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		7A0C0A0A0000000000000001 /* Build configuration list for PBXNativeTarget "KoreaNaviWatchWidget" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				7A0C0A0A0000000000000002 /* Debug */,
-				7A0C0A0A0000000000000003 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
