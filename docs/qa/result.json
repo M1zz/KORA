@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-15",
+  "commit": "b7015d3",
+  "verdict": "fail",
+  "passed": 11,
+  "failed": 3,
+  "device": "iPhone 16 Plus (실기기, POS-KJ29XWKT6H)",
+  "locales": ["ko", "en-US"],
+  "bugs": [
+    {"id": "journey-no-way-out", "title": "여정 화면에서 끝내기 · 뒤로 갈 길이 없어 앱을 강제로 꺼야 한다", "severity": "high", "locale": "all", "test": "KoreaNaviUITests/QAButtonTests/testJourneyScreenHasWayOut"},
+    {"id": "departure-forgotten", "title": "직접 고른 출발역을 앱을 다시 켜면 잊는다", "severity": "medium", "locale": "all", "test": "KoreaNaviUITests/QAPersistenceTests/testDepartureStationRememberedAfterRelaunch"},
+    {"id": "en-journey-text-layout", "title": "영어 여정 화면에서 'Next station' 이 세로로 찌그러지고 현재 역 이름이 잘린다", "severity": "low", "locale": "en-US", "test": "KoreaNaviUITests/QALocaleTests/testEnglishUS"}
+  ],
+  "suspects": [
+    {"id": "en-hangul-line-chips", "title": "영어 화면 노선 칩 일부가 한글 약칭(수인 · 경춘 · 서해 등)", "severity": "low", "locale": "en-US", "test": "KoreaNaviUITests/QALocaleTests/testEnglishUS"},
+    {"id": "en-toward-ambiguous", "title": "영어 탑승 전 화면의 'Toward Oido' 와 'Toward Sadang' 이 헷갈림(한국어는 행 · 방면으로 갈림)", "severity": "low", "locale": "en-US", "test": "KoreaNaviUITests/QALocaleTests/testEnglishUS"},
+    {"id": "language-count-mismatch", "title": "처음 안내는 24개 언어, 영어 스토어 설명은 23 languages", "severity": "low", "locale": "all", "test": "KoreaNaviUITests/QALocaleTests/testKorean"},
+    {"id": "ko-spacing-tap", "title": "한국어 첫 화면 '탭 해서' 띄어쓰기", "severity": "low", "locale": "ko", "test": "KoreaNaviUITests/QALocaleTests/testKorean"},
+    {"id": "region-chip-carries-over", "title": "목적지 검색 · 지도의 지역이 출발역 지역이 아니라 이전에 고른 지역(부산)으로 열린다", "severity": "low", "locale": "all", "test": "KoreaNaviUITests/QACoreTests/testPickDestinationOnMap"}
+  ],
+  "notChecked": [
+    "카메라 방향 확인 · 급행 판단 · 전광판 확대(실제 표지판 필요)",
+    "실제 탑승 추적: GPS · 가속도계 · 안내방송 인식 · 문 열리는 쪽 · 내릴 역 진동",
+    "잠금 화면 · Dynamic Island 라이브 액티비티",
+    "Apple Watch",
+    "인터넷 없이 경로 찾기(네트워크를 끌 수 없음)",
+    "실시간 도착 정보",
+    "Pro 구매 · 복원 · 선물 코드(실제 결제), 한국 계정 원화 가격",
+    "무료 안내 탑승 3회 경계",
+    "Pro 사용자의 출구 안내 · 막차 알림 · 짐 모드",
+    "ko · en-US 외 23개 언어와 아랍어 오른쪽→왼쪽 배치",
+    "대구 · 광주 · 대전 · 인천 경로, 환승 단계 이후 흐름"
+  ],
+  "failures": [
+    {"feature": "여정 그만두기", "what": "여정을 시작한 뒤 끝내기 · 뒤로 · 닫기가 없고 아래로 밀거나 왼쪽 끝에서 밀어도 첫 화면 · 경로 화면으로 돌아가지 않는다", "test": "KoreaNaviUITests/QAButtonTests/testJourneyScreenHasWayOut", "locale": "en-US"},
+    {"feature": "출발역 기억", "what": "출발역으로 홍대입구를 고르고 앱을 다시 켰더니 출발 카드가 비어 있다", "test": "KoreaNaviUITests/QAPersistenceTests/testDepartureStationRememberedAfterRelaunch", "locale": "en-US"},
+    {"feature": "출발역 기억", "what": "시험 표시 없이 다시 켜도 고른 출발역(홍대입구)이 사라진다", "test": "KoreaNaviUITests/QAPersistenceTests/testDepartureStationRememberedAfterPlainRelaunch", "locale": "en-US"}
+  ]
+}
