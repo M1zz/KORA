@@ -26,6 +26,7 @@
 		A840DAF76879186E63CC68B5 /* SubwayNavigatorCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0BF0AF98EA2E04687A92072 /* SubwayNavigatorCatalog.swift */; };
 		AA001 /* KoreaNaviApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA101 /* KoreaNaviApp.swift */; };
 		AA012 /* KoreaNaviTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA112 /* KoreaNaviTheme.swift */; };
+		A1C0DE5E1C0A11CE00000002 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = A1C0DE5E1C0A11CE00000001 /* AppIcon.icon */; };
 		AA018 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AA118 /* Assets.xcassets */; };
 		AA023 /* SubwayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA123 /* SubwayView.swift */; };
 		AA024 /* seoul_metro.pdf in Resources */ = {isa = PBXBuildFile; fileRef = AA124 /* seoul_metro.pdf */; };
@@ -164,6 +165,7 @@
 		AA101 /* KoreaNaviApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KoreaNaviApp.swift; sourceTree = "<group>"; };
 		AA112 /* KoreaNaviTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KoreaNaviTheme.swift; sourceTree = "<group>"; };
 		AA118 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A1C0DE5E1C0A11CE00000001 /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = AppIcon.icon; sourceTree = "<group>"; };
 		AA123 /* SubwayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubwayView.swift; sourceTree = "<group>"; };
 		AA124 /* seoul_metro.pdf */ = {isa = PBXFileReference; lastKnownFileType = com.adobe.pdf; path = seoul_metro.pdf; sourceTree = "<group>"; };
 		AA125 /* SubwayLineData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubwayLineData.swift; sourceTree = "<group>"; };
@@ -383,6 +385,7 @@
 				AA425 /* Config */,
 				AA410 /* Sources */,
 				AA118 /* Assets.xcassets */,
+				A1C0DE5E1C0A11CE00000001 /* AppIcon.icon */,
 				AA124 /* seoul_metro.pdf */,
 				AA128 /* subway_jp.pdf */,
 				AA154 /* PrivacyInfo.xcprivacy */,
@@ -783,6 +786,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				AA018 /* Assets.xcassets in Resources */,
+				A1C0DE5E1C0A11CE00000002 /* AppIcon.icon in Resources */,
 				AA024 /* seoul_metro.pdf in Resources */,
 				AA052 /* PrivacyInfo.xcprivacy in Resources */,
 				AA053 /* InfoPlist.xcstrings in Resources */,
