@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""소개 · 지원 · 개인정보 페이지 생성기 (GitHub Pages, docs/<로케일>/).
+"""지원 · 개인정보 페이지 생성기 (GitHub Pages, docs/<로케일>/).
+소개 페이지(index.html)는 공용 생성기가 docs/site/ 글로 만든다: DeployBar/scripts/sitegen/sitegen.py
 
 - scripts/i18n/site/<로케일>.py 의 T 사전으로 그 언어의 세 페이지를 만든다
   (ko·en·ja·zh-Hans·zh-Hant 다섯 언어는 손으로 쓴 페이지라 생성하지 않는다).
@@ -241,8 +242,8 @@ def main():
     for loc, _ in LANGS:
         d = DOCS / loc
         if loc in HANDWRITTEN:
-            for page in PAGES:
-                f = d / ("index.html" if page == "index" else PAGES[page])
+            for page in ("support", "privacy"):
+                f = d / PAGES[page]
                 f.write_text(fix_nav(f.read_text(encoding="utf-8"), loc, page), encoding="utf-8")
             continue
         src = ROOT / "scripts/i18n/site" / f"{loc}.py"
@@ -252,11 +253,10 @@ def main():
         T = mod.T
         labels[loc] = (T["nav_home"], T["nav_support"], T["nav_privacy"])
         d.mkdir(exist_ok=True)
-        (d / "index.html").write_text(index_page(loc, T), encoding="utf-8")
         (d / "support.html").write_text(support_page(loc, T), encoding="utf-8")
         (d / "privacy.html").write_text(privacy_page(loc, T), encoding="utf-8")
         print("wrote", loc)
-    for page in PAGES:
+    for page in ("support", "privacy"):
         fix_root(page, labels)
 
 

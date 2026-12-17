@@ -1,6 +1,10 @@
 {
   "name": {
-    "en": "KoreaNavi"
+    "en": "Korea Navi",
+    "ko": "한국길찾기",
+    "ja": "韓国ナビ",
+    "zh-Hans": "韩国导航",
+    "zh-Hant": "韓國導航"
   },
   "url": "https://m1zz.github.io/KORA/",
   "appStoreId": "6775176578",
@@ -137,6 +141,11 @@
       "code": "vi",
       "path": "vi/",
       "name": "Tiếng Việt"
+    },
+    {
+      "code": "ar",
+      "path": "ar/",
+      "name": "العربية"
     }
   ]
 }
