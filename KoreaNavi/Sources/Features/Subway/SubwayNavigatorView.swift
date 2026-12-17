@@ -4396,8 +4396,8 @@ struct LanguagePickerSheet: View {
     var body: some View {
         NavigationStack {
             List {
-                KoreaNaviProSection(lang: sheetLang)
-                KoreaNaviGiftSection()
+                // 요금제와 응원: Pro, 개발자 응원하기, 선물
+                KoreaNaviPlanSection(lang: sheetLang)
 
                 Section {
                     Button {
@@ -4437,8 +4437,6 @@ struct LanguagePickerSheet: View {
                         .foregroundStyle(KoreaNaviTheme.labelPrimary)
                     }
                 }
-
-                KoreaNaviTipSection()
 
                 Section {
                     Button {

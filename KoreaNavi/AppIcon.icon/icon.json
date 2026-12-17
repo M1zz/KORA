@@ -47,6 +47,10 @@
           "image-name-specializations": [
             {
               "value": "face.svg"
+            },
+            {
+              "appearance": "dark",
+              "value": "face-night.svg"
             }
           ],
           "name": "face"
@@ -78,30 +82,6 @@
       ],
       "lighting": "individual",
       "name": "body",
-      "shadow": {
-        "kind": "neutral",
-        "opacity": 0.5
-      },
-      "specular": true,
-      "translucency": {
-        "enabled": true,
-        "value": 0.2
-      }
-    },
-    {
-      "layers": [
-        {
-          "glass": true,
-          "image-name-specializations": [
-            {
-              "value": "rails.svg"
-            }
-          ],
-          "name": "rails"
-        }
-      ],
-      "lighting": "individual",
-      "name": "rails",
       "shadow": {
         "kind": "neutral",
         "opacity": 0.5

@@ -193,27 +193,41 @@ struct KoreaNaviPaywallView: View {
     }
 }
 
-/// 언어 선택 시트 안의 Pro 줄 — 결제 화면을 스스로 열거나, 산 사람에게 고맙다고 말하는 곳.
-/// 심사에서 요구하는 "구매 복원" 경로도 여기서 늘 닿는다.
-struct KoreaNaviProSection: View {
+/// 언어 선택 시트(설정) 맨 위 ▸ 요금제와 응원. Pro 줄, 개발자 응원하기, 선물 순서.
+/// 심사에서 요구하는 "구매 복원" 경로는 Pro 줄이 여는 결제 화면에서 늘 닿는다.
+///
+/// ⚠️ 시트는 Pro 줄 하나에만 건다. List 안의 Section 에 건 수식어는 줄마다 따로 붙어
+///    같은 시트를 여러 줄이 한꺼번에 띄우려 한다.
+/// ⚠️ 칸 머리 · 응원 · 선물 문구는 LeeoKit 카탈로그의 것이라 앱 안 언어가 아니라 휴대폰 언어를 따른다
+///    (앞으로 만들 기능 줄과 같다).
+struct KoreaNaviPlanSection: View {
     let lang: StationLanguage
 
     @ObservedObject private var pro = KoreaNaviPro.shared
     @State private var showPaywall = false
+    @State private var showGiftSupport = false
 
     var body: some View {
         Section {
-            if pro.hasPro {
-                Label(NavLoc.proActive.resolved(lang), systemImage: "checkmark.seal.fill")
-                    .foregroundStyle(KoreaNaviTheme.accent)
-            } else {
-                Button {
-                    showPaywall = true
-                } label: {
-                    Label(NavLoc.proGet.resolved(lang), systemImage: "bell.badge.fill")
+            proRow
+                .sheet(isPresented: $showPaywall) {
+                    KoreaNaviPaywallView(lang: lang, reason: "settings")
                 }
-                .foregroundStyle(KoreaNaviTheme.accent)
+                .sheet(isPresented: $showGiftSupport) {
+                    NavigationStack {
+                        LeeoFeedbackView<KoreaNaviSpec>(initialType: .bug, extraInfo: pro.store.gift?.supportLines ?? [],
+                                                   initialCategory: .purchase)
+                    }
+                }
+            // 개발자 응원하기: 판매 중인 팁이 있어야 선다
+            if let tipJar = pro.store.tipJar {
+                TipRow(tipJar: tipJar)
             }
+            if let gift = pro.store.gift {
+                GiftRows(gift: gift, hasPro: pro.hasPro, onContactSupport: { showGiftSupport = true })
+            }
+        } header: {
+            Text(LeeoTipText.planSection)
         } footer: {
             if let left = pro.freeRidesLeft, left == 0 {
                 Text(NavLoc.proUsedUp.resolved(lang))
@@ -221,65 +235,55 @@ struct KoreaNaviProSection: View {
                 Text(NavLoc.proLastFreeRide.resolved(lang))
             }
         }
-        .sheet(isPresented: $showPaywall) {
-            KoreaNaviPaywallView(lang: lang, reason: "settings")
+    }
+
+    /// 결제 화면을 스스로 열거나, 산 사람에게 고맙다고 말하는 줄.
+    @ViewBuilder
+    private var proRow: some View {
+        if pro.hasPro {
+            Label(NavLoc.proActive.resolved(lang), systemImage: "checkmark.seal.fill")
+                .foregroundStyle(KoreaNaviTheme.accent)
+        } else {
+            Button {
+                showPaywall = true
+            } label: {
+                Label(NavLoc.proGet.resolved(lang), systemImage: "bell.badge.fill")
+            }
+            .foregroundStyle(KoreaNaviTheme.accent)
         }
     }
 }
 
-/// 언어 시트의 선물 줄 — Pro 줄 바로 아래. 받은 App Store 코드(오퍼 코드)는 여기서 넣고,
+/// 선물 줄: 응원 줄 바로 아래. 받은 App Store 코드(오퍼 코드)는 여기서 넣고,
 /// 판매를 연 뒤에는(`LeeoGiftConfig.sellsGifts`) Pro 를 다른 사람에게 보낸다.
 ///
 /// ⚠️ 보내기는 `isAvailable`(판매가 열렸고 상품이 왔다), 받기는 `canRedeem` 을 본다.
-///    판매가 닫혀 있어도 이미 결제했거나 보낸 선물이 있는 사람에게는 보내기 줄이 남는다 —
+///    판매가 닫혀 있어도 이미 결제했거나 보낸 선물이 있는 사람에게는 보내기 줄이 남는다.
 ///    코드를 다시 보거나 문의까지 갈 길이 있어야 한다.
-/// ⚠️ 문구는 LeeoKit 카탈로그(`LeeoGiftText`)의 것이라 앱 안 언어가 아니라 휴대폰 언어를 따른다
-///    (앞으로 만들 기능 줄과 같다).
-struct KoreaNaviGiftSection: View {
-    @ObservedObject private var pro = KoreaNaviPro.shared
-
-    var body: some View {
-        if let gift = pro.store.gift {
-            GiftRows(gift: gift, hasPro: pro.hasPro)
-        }
-    }
-}
-
 /// `LeeoGiftStore` 는 따로 관찰한다. 상품은 앱이 뜬 뒤에 오는데 `LeeoStore` 는 그 변화를 알리지 않는다.
 private struct GiftRows: View {
     @ObservedObject var gift: LeeoGiftStore
     let hasPro: Bool
-    @State private var showSupport = false
+    /// 선물이 안 되면 결제 번호·코드를 붙여 문의하게 한다. 문의 화면은 요금제 칸이 띄운다.
+    let onContactSupport: () -> Void
 
     var body: some View {
         let sends = gift.isAvailable || gift.pendingCount > 0 || !gift.sentGifts.isEmpty
-        // 이미 Pro 인 사람은 받을 것이 없다 — 받은 적이 있으면 그 기록을 볼 수 있게만 남긴다.
+        // 이미 Pro 인 사람은 받을 것이 없다. 받은 적이 있으면 그 기록을 볼 수 있게만 남긴다.
         let receives = gift.canRedeem && (!hasPro || gift.redeemed != nil)
-        if sends || receives {
-            Section {
-                if sends {
-                    NavigationLink {
-                        // 선물이 안 되면 결제 번호·코드를 붙여 문의하게 한다 — 막힌 사람을 놓치지 않게.
-                        LeeoGiftView<KoreaNaviSpec>(gift: gift, showsRedeemLink: false,
-                                               onContactSupport: { showSupport = true })
-                    } label: {
-                        Label(LeeoGiftText.sendEntry, systemImage: "gift.fill")
-                    }
-                }
-                if receives {
-                    NavigationLink {
-                        LeeoGiftRedeemView<KoreaNaviSpec>(gift: gift,
-                                                     onContactSupport: { showSupport = true })
-                    } label: {
-                        Label(LeeoGiftText.redeemEntry, systemImage: "giftcard")
-                    }
-                }
+        if sends {
+            NavigationLink {
+                LeeoGiftView<KoreaNaviSpec>(gift: gift, showsRedeemLink: false,
+                                       onContactSupport: onContactSupport)
+            } label: {
+                Label(LeeoGiftText.sendEntry, systemImage: "gift.fill")
             }
-            .sheet(isPresented: $showSupport) {
-                NavigationStack {
-                    LeeoFeedbackView<KoreaNaviSpec>(initialType: .bug, extraInfo: gift.supportLines,
-                                               initialCategory: .purchase)
-                }
+        }
+        if receives {
+            NavigationLink {
+                LeeoGiftRedeemView<KoreaNaviSpec>(gift: gift, onContactSupport: onContactSupport)
+            } label: {
+                Label(LeeoGiftText.redeemEntry, systemImage: "giftcard")
             }
         }
     }
@@ -287,24 +291,13 @@ private struct GiftRows: View {
 
 // MARK: - 개발자 응원하기 (팁)
 
-/// 설정의 '개발자 응원하기' 줄. 판매 중인 팁이 있어야 선다 — 줄이 없으면 묶음도 세우지 않는다.
-struct KoreaNaviTipSection: View {
-    var body: some View {
-        if let tipJar = KoreaNaviPro.shared.store.tipJar {
-            TipRows(tipJar: tipJar)
-        }
-    }
-}
-
 /// 상품은 앱이 뜬 뒤에 온다. `LeeoTipJar` 를 따로 관찰해야 줄이 제때 선다.
-private struct TipRows: View {
+private struct TipRow: View {
     @ObservedObject var tipJar: LeeoTipJar
 
     var body: some View {
         if tipJar.isAvailable {
-            Section {
-                LeeoTipJarLink<KoreaNaviSpec>(tipJar: tipJar)
-            }
+            LeeoTipJarLink<KoreaNaviSpec>(tipJar: tipJar)
         }
     }
 }
