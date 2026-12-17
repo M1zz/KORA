@@ -4492,6 +4492,7 @@ struct DeveloperContactSection: View {
         Section {
             // 의견 보내기 · 보낸 의견의 답장 · 리뷰 남기기 · 개인정보처리방침 · 앱 버전.
             LeeoSupportSection<KoreaNaviSpec>(showFamily: false)
+            LeeoShareAppLink<KoreaNaviSpec>()
         } header: {
             Text(NavLoc.contactSectionTitle.resolved(lang))
         }
