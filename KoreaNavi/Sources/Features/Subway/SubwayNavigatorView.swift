@@ -1,6 +1,7 @@
 import SwiftUI
 import TrainBoardKit
 import CoreLocation
+import CoreSpotlight
 import TipKit
 import LeeoKit
 import OSLog
@@ -305,6 +306,14 @@ struct SubwayNavigatorView: View {
                     if fromStation == oldFrom { boardIfRequested() }
                 }
             } else if fromStation == nil, !isLocating { Task { await detectCurrentStation() } }
+        }
+        // 최근에 간 역을 아이폰 검색에 싣고, 검색에서 누르면 그 역까지 가는 길을 연다.
+        .task(id: recentDestinationsRaw + languagePref) {
+            guard !ScreenshotScene.isActive else { return }
+            await KoreaNaviSpotlight.index(recentDestinationsRaw.split(separator: "\n").map(String.init), language: displayLanguage)
+        }
+        .onContinueUserActivity(CSSearchableItemActionType) { activity in
+            if let station = KoreaNaviSpotlight.station(from: activity) { intentRouter.destination = station }
         }
         .onChange(of: fromStation) { _, new in
             persistedFromStation = new ?? ""

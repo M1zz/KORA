@@ -9,6 +9,7 @@ import XCTest
 import LeeoKit
 import TrainBoardKit
 import CoreLocation
+import CoreSpotlight
 @testable import KoreaNavi
 
 final class KoreaNaviSpecTests: XCTestCase {
@@ -448,5 +449,19 @@ final class SiriNextTrainTests: XCTestCase {
         XCTAssertEqual(seg.stations.first, "잠실")
         let timing = try XCTUnwrap(SubwayScheduleService.timing(for: seg))
         XCTAssertGreaterThanOrEqual(timing.minutesUntilArrival, 0)
+    }
+}
+
+final class SpotlightTests: XCTestCase {
+    /// 최근에 간 역은 한글로도 영어로도 검색되고, 누르면 그 역이 나온다.
+    func testRecentStationIsSearchableInEveryLanguage() {
+        let item = KoreaNaviSpotlight.item(for: "강남", language: .english)
+        XCTAssertTrue(item.attributeSet.keywords?.contains("강남") == true)
+        XCTAssertTrue(item.attributeSet.keywords?.contains("Gangnam") == true)
+        XCTAssertEqual(item.attributeSet.contentDescription?.isEmpty, false)
+
+        let activity = NSUserActivity(activityType: CSSearchableItemActionType)
+        activity.userInfo = [CSSearchableItemActivityIdentifier: item.uniqueIdentifier]
+        XCTAssertEqual(KoreaNaviSpotlight.station(from: activity), "강남")
     }
 }

@@ -16,6 +16,7 @@
 
 import AppIntents
 import CoreLocation
+import CoreSpotlight
 import Foundation
 
 // MARK: - 앱 화면으로 넘기는 요청
@@ -79,6 +80,38 @@ struct KoreaNaviStationQuery: EntityStringQuery {
     private static func fold(_ s: String) -> String {
         s.folding(options: [.caseInsensitive, .diacriticInsensitive, .widthInsensitive], locale: nil)
             .filter { !" -·.'’()역站駅".contains($0) }
+    }
+}
+
+// MARK: - 아이폰 검색
+
+/// 최근에 간 역을 아이폰 검색(Spotlight)에 싣는다. 누르면 그 역까지 가는 길이 열린다 (→ SubwayView).
+enum KoreaNaviSpotlight {
+    private static let domain = "recent-stations"
+
+    /// 실려 있던 역을 지우고 지금 목록으로 바꾼다. 어느 언어 표기로 쳐도 찾는다.
+    static func index(_ stations: [String], language: StationLanguage) async {
+        let index = CSSearchableIndex.default()
+        try? await index.deleteSearchableItems(withDomainIdentifiers: [domain])
+        try? await index.indexSearchableItems(stations.map { item(for: $0, language: language) })
+    }
+
+    static func item(for ko: String, language: StationLanguage) -> CSSearchableItem {
+        let attributes = CSSearchableItemAttributeSet(contentType: .content)
+        attributes.title = MetroLineData.displayBilingual(for: ko, language: language)
+        attributes.contentDescription = MetroLineData.linesContaining(ko)
+            .map { MetroLineData.lineSpokenName($0, language) }
+            .joined(separator: ", ")
+        attributes.keywords = Array(Set([ko] + StationLanguage.allCases.map { MetroLineData.displayName(for: ko, language: $0) }))
+        let item = CSSearchableItem(uniqueIdentifier: ko, domainIdentifier: domain, attributeSet: attributes)
+        item.expirationDate = .distantFuture
+        return item
+    }
+
+    /// 검색 결과를 눌러 들어왔을 때 그 역.
+    static func station(from activity: NSUserActivity) -> String? {
+        (activity.userInfo?[CSSearchableItemActivityIdentifier] as? String)
+            .flatMap { MetroLineData.stationCoordinates[$0] != nil ? $0 : nil }
     }
 }
 
