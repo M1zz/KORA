@@ -1680,8 +1680,8 @@ struct SubwayNavigatorView: View {
                                         Text(nextStDisplay)
                                             .font(.subheadline).fontWeight(.semibold)
                                             .foregroundStyle(KoreaNaviTheme.labelSecondary)
-                                            .lineLimit(1)
-                                            .minimumScaleFactor(0.6)
+                                            .lineLimit(2)
+                                            .fixedSize(horizontal: false, vertical: true)
                                             .padding(.top, 8)
                                     }
                                 }
