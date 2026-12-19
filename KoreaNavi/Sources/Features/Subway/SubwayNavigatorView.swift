@@ -143,6 +143,7 @@ struct SubwayNavigatorView: View {
     @State private var alightShakeCount: Int = 0
     @State private var maxCompletedIdx: Int = -1
     @State private var showRevisitAlert = false
+    @State private var confirmingEnd = false
     @State private var revisitFromIdx: Int? = nil
     @State private var terminiOverride: [Int: String] = [:]
     @State private var boardDragOffset: CGFloat = 0
@@ -279,6 +280,8 @@ struct SubwayNavigatorView: View {
             #if DEBUG
             if ScreenshotScene.current != nil { applyScreenshotScene(); return }
             #endif
+            // 지난번 출발역을 먼저 채운다. 위치를 쓸 수 있으면 지금 가까운 역으로 바뀐다.
+            if fromStation == nil { fromStation = Self.rememberedStation(persistedFromStation) }
             autoLocateIfNeeded()
         }
         .onChange(of: hasCompletedOnboarding) { _, done in
@@ -472,6 +475,7 @@ struct SubwayNavigatorView: View {
         // 새 짜임: 경로명과 카메라는 시스템 내비게이션 바에 선다.
         .toolbar {
             if newDesign, currentBlockIdx < j.segments.count {
+                ToolbarItem(placement: .topBarLeading) { endJourneyButton }
                 ToolbarItem(placement: .principal) { signRouteTitle(for: j) }
                 ToolbarItem(placement: .topBarTrailing) { signCameraButton }
             }
@@ -559,8 +563,12 @@ struct SubwayNavigatorView: View {
         let from = name(j.segments.first?.stations.first ?? fromStation ?? "")
         let to = name(j.segments.last?.stations.last ?? toStation ?? "")
         return HStack(spacing: 8) {
-            // 카메라 버튼만큼 비워 경로명이 화면 가운데에 선다.
-            Color.clear.frame(width: 44, height: 44)
+            endJourneyButton
+                .font(.body.weight(.semibold))
+                .foregroundStyle(KoreaNaviTheme.labelSecondary)
+                .frame(width: 44, height: 44)
+                .contentShape(Rectangle())
+                .buttonStyle(.plain)
             HStack(spacing: 6) {
                 Text(from).lineLimit(1).truncationMode(.tail)
                 Image(systemName: "arrow.forward")
@@ -580,6 +588,37 @@ struct SubwayNavigatorView: View {
         .padding(.top, 6)
         .padding(.bottom, 2)
         .background(KoreaNaviTheme.background)
+    }
+
+    /// 여정을 그만두고 경로 화면으로 돌아간다. 타고 있을 때는 남은 정거장 셈이 사라지므로 한 번 묻는다.
+    private var endJourneyButton: some View {
+        Button {
+            if boardedAt == nil { endJourney() } else { confirmingEnd = true }
+        } label: {
+            Image(systemName: "xmark")
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .contentShape(Rectangle())
+        }
+        .accessibilityLabel(endGuidanceLabel)
+        .accessibilityInputLabels([Text(endGuidanceLabel)])
+        .accessibilityIdentifier("journey.end")
+        .confirmationDialog(endGuidanceLabel, isPresented: $confirmingEnd) {
+            Button(endGuidanceLabel, role: .destructive) { endJourney() }
+        }
+    }
+
+    private var endGuidanceLabel: String { NavLoc.endGuidance.resolved(displayLanguage) }
+
+    /// 고른 경로와 이번 여정의 무료 안내 탑승(journeyGuided)은 그대로 둔다 — 다시 출발해도 한 번 더 세지 않는다.
+    private func endJourney() {
+        previewIdx = nil
+        maxCompletedIdx = -1
+        revisitFromIdx = nil
+        boardDragOffset = 0
+        transferDragOffset = 0
+        currentBlockIdx = 0
+        journeyConfirmed = false
+        endRideAfterPageChange()
     }
 
     /// 경로 화면 · 노선 화면 우측 상단의 카메라 버튼 (무료).
@@ -1201,30 +1240,40 @@ struct SubwayNavigatorView: View {
     /// "다음역  ❯❯❯  한남" — the next station, with the chevrons flowing toward
     /// the name so the eye is pulled to what to match against the LED display.
     private func verifyNextStopCard(currentKo: String, nextKo: String, nextDisplay: String, lineColor: Color) -> some View {
-        return HStack(spacing: 12) {
-            Text(NavLoc.nextStationShort.resolved(displayLanguage))
-                .font(.subheadline).fontWeight(.bold)
-                .foregroundStyle(lineColor.opacity(0.8))
-            FlowingChevrons(lineColor: lineColor)
-            // Hangul stays the hero (it's what the LED board shows); the rider's
-            // own reading sits underneath as a small single line so it never
-            // pushes the card taller than two lines or wraps.
-            VStack(alignment: .leading, spacing: 0) {
-                Text(nextKo)
-                    .font(.system(size: 32, weight: .black))
-                    .foregroundStyle(lineColor)
+        let label = Text(NavLoc.nextStationShort.resolved(displayLanguage))
+            .font(.subheadline).fontWeight(.bold)
+            .foregroundStyle(lineColor.opacity(0.8))
+        // Hangul stays the hero (it's what the LED board shows); the rider's
+        // own reading sits underneath as a small single line so it never
+        // pushes the card taller than two lines or wraps.
+        let name = VStack(alignment: .leading, spacing: 0) {
+            Text(nextKo)
+                .font(.system(size: 32, weight: .black))
+                .foregroundStyle(lineColor)
+                .minimumScaleFactor(0.6)
+                .lineLimit(1)
+            if showsReading(ko: nextKo, display: nextDisplay) {
+                Text(nextDisplay)
+                    .font(.subheadline).fontWeight(.semibold)
+                    .foregroundStyle(KoreaNaviTheme.labelSecondary)
                     .minimumScaleFactor(0.6)
                     .lineLimit(1)
-                if showsReading(ko: nextKo, display: nextDisplay) {
-                    Text(nextDisplay)
-                        .font(.subheadline).fontWeight(.semibold)
-                        .foregroundStyle(KoreaNaviTheme.labelSecondary)
-                        .minimumScaleFactor(0.6)
-                        .lineLimit(1)
-                }
             }
-            .layoutPriority(1)
-            Spacer(minLength: 0)
+        }
+        // 이름표와 역 이름이 한 줄에 다 들어가지 않으면 위아래로 쌓는다 — 이름표가 세로로 찌그러지지 않게.
+        return ViewThatFits(in: .horizontal) {
+            HStack(spacing: 12) {
+                label.fixedSize()
+                FlowingChevrons(lineColor: lineColor)
+                name.fixedSize()
+            }
+            VStack(alignment: .leading, spacing: 4) {
+                HStack(spacing: 12) {
+                    label
+                    FlowingChevrons(lineColor: lineColor)
+                }
+                name
+            }
         }
         .padding(12)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -1593,16 +1642,19 @@ struct SubwayNavigatorView: View {
                     .frame(width: trackW)
                     VStack(alignment: .leading, spacing: 0) {
                         // 채운 점 옆 = 지금 역 (작게), 빈 점 옆 = 다음 역 (크게). 꼬리표로 어느 쪽인지 바로 읽힌다.
-                        HStack(spacing: 8) {
-                            stationRowTag(NavLoc.currentStationTitle.resolved(displayLanguage),
-                                          color: seg.line.color, filled: false)
-                            Text(MetroLineData.displayName(for: currentKo, language: displayLanguage))
-                                .font(.headline)
-                                .foregroundStyle(KoreaNaviTheme.labelSecondary)
-                                .lineLimit(1)
-                                .minimumScaleFactor(0.6)
+                        let tag = stationRowTag(NavLoc.currentStationTitle.resolved(displayLanguage),
+                                                color: seg.line.color, filled: false)
+                        let name = Text(MetroLineData.displayName(for: currentKo, language: displayLanguage))
+                            .font(.headline)
+                            .foregroundStyle(KoreaNaviTheme.labelSecondary)
+                            .lineLimit(1)
+                        // 긴 역 이름은 잘리는 대신 꼬리표 아래로 내려간다(바로 아래는 빈 연결선 자리다).
+                        ViewThatFits(in: .horizontal) {
+                            HStack(spacing: 8) { tag; name.fixedSize() }
+                            VStack(alignment: .leading, spacing: 1) { tag; name.minimumScaleFactor(0.6) }
                         }
-                        .frame(height: trackW, alignment: .center)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .frame(height: trackW, alignment: .top)
                         .id(currentKo)
                         .transition(.asymmetric(insertion: .push(from: .bottom), removal: .push(from: .top)))
                         Color.clear.frame(height: connectorH)
@@ -2621,7 +2673,7 @@ struct SubwayNavigatorView: View {
 
     private var alightSliderLabel: String {
         // 마지막 노선의 슬라이더: 밀면 안내를 끝내고 도착 화면으로 간다.
-        NavLoc.endGuidance.resolved(displayLanguage)
+        endGuidanceLabel
     }
 
     private var revisitAlertTitle: String {
@@ -2761,12 +2813,17 @@ struct SubwayNavigatorView: View {
     #endif
 
     private func autoLocateIfNeeded() {
-        guard !didAutoLocate, !isLocating, fromStation == nil else { return }
+        guard !didAutoLocate, !isLocating else { return }
         // 세이프 모드에서는 시작하자마자 위치를 찾지 않는다 — 사용자가 직접 출발역을 누르면 찾는다.
         guard !KoreaNaviLaunch.isSafeMode else { return }
         guard hasCompletedOnboarding || ScreenshotScene.isActive else { return }
         didAutoLocate = true
-        Task { await detectCurrentStation() }
+        Task { await detectCurrentStation(automatic: true) }
+    }
+
+    /// 저장해 둔 역 이름이 지금 노선도에도 있을 때만 돌려준다.
+    static func rememberedStation(_ saved: String) -> String? {
+        MetroLineData.linesContaining(saved).isEmpty ? nil : saved
     }
 
     // MARK: Alight warning escalation
@@ -2861,7 +2918,9 @@ struct SubwayNavigatorView: View {
 
     // MARK: Setup bar
 
-    private func detectCurrentStation() async {
+    /// `automatic`: 사용자가 누르지 않았는데 앱이 스스로 찾는 것. 그사이 출발역을 고르거나 출발했으면 바꾸지 않는다.
+    private func detectCurrentStation(automatic: Bool = false) async {
+        let before = fromStation
         isLocating = true
         locationError = nil
         let signpost = KoreaNaviSignpost.location.beginInterval("detectCurrentStation")
@@ -2885,6 +2944,7 @@ struct SubwayNavigatorView: View {
                 latitude: coord.latitude,
                 longitude: coord.longitude
             ) {
+                if automatic, fromStation != before || journeyConfirmed { return }
                 fromStation = local.name
                 selectedJourneyIdx = 0
                 return

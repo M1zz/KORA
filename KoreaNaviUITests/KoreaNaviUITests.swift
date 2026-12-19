@@ -111,3 +111,87 @@ final class KoreaNaviUITests: XCTestCase {
         }
     }
 }
+
+/// 여정에서 나가기 · 출발역 기억 (QA 2026-12-15 에서 나온 버그).
+final class JourneyExitUITests: XCTestCase {
+    override func setUp() {
+        super.setUp()
+        continueAfterFailure = false
+    }
+
+    private func launch() -> XCUIApplication {
+        let app = XCUIApplication()
+        app.launchArguments += [
+            "-kora.hasCompletedOnboarding", "YES", "-kora.whatsNew.lastSeenVersion", "9999",
+            "-kora.display_language", "english", "-KoreaNaviUITest",
+        ]
+        app.launch()
+        let alert = XCUIApplication(bundleIdentifier: "com.apple.springboard").alerts.firstMatch
+        if alert.waitForExistence(timeout: 3) {
+            let deny = alert.buttons["Don’t Allow"]
+            if deny.exists { deny.tap() } else { alert.buttons.element(boundBy: alert.buttons.count - 1).tap() }
+        }
+        XCTAssertTrue(app.buttons["card.departure"].waitForExistence(timeout: 10))
+        if app.staticTexts["Switch language"].waitForExistence(timeout: 3) {
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.12)).tap()
+            sleep(1)
+        }
+        return app
+    }
+
+    private func pick(_ app: XCUIApplication, card: String, station: String) {
+        app.buttons[card].tap()
+        let search = app.searchFields.firstMatch
+        XCTAssertTrue(search.waitForExistence(timeout: 5))
+        search.tap()
+        search.typeText(station)
+        let row = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@ AND identifier != 'chip.recent'", station)).firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 5))
+        row.tap()
+        XCTAssertTrue(search.waitForNonExistence(timeout: 5))
+    }
+
+    func testDepartureIsRememberedAndJourneyCanBeLeft() {
+        var app = launch()
+        pick(app, card: "card.departure", station: "Seoul Station")
+        app.terminate()
+
+        app = launch()
+        XCTAssertTrue(app.buttons["card.departure"].label.contains("Seoul Station"), "다시 켜니 출발역을 잊었다")
+        pick(app, card: "card.destination", station: "Gangnam")
+
+        // 타기 전: 바로 경로 화면으로.
+        app.buttons["journey.start"].tap()
+        XCTAssertTrue(app.buttons["slider.board"].waitForExistence(timeout: 10))
+        // '다음 역 확인' 말풍선이 떠 있으면 첫 탭을 먹으므로 먼저 닫는다.
+        let closeTip = app.buttons["xmark.circle.fill"].firstMatch
+        if closeTip.waitForExistence(timeout: 3) { closeTip.tap() }
+        attach(app, "before-boarding")
+        app.buttons["journey.end"].tap()
+        XCTAssertTrue(app.buttons["journey.start"].waitForExistence(timeout: 5), "타기 전 여정에서 나갈 수 없다")
+
+        // 탄 뒤: 한 번 묻고 나간다.
+        sleep(1)
+        app.buttons["journey.start"].tap()
+        let board = app.buttons["slider.board"]
+        XCTAssertTrue(board.waitForExistence(timeout: 10))
+        board.coordinate(withNormalizedOffset: CGVector(dx: 0.08, dy: 0.5))
+            .press(forDuration: 0.2, thenDragTo: board.coordinate(withNormalizedOffset: CGVector(dx: 0.98, dy: 0.5)))
+        XCTAssertTrue(board.waitForNonExistence(timeout: 8), "밀어도 타지지 않는다")
+        let alert = XCUIApplication(bundleIdentifier: "com.apple.springboard").alerts.firstMatch
+        while alert.waitForExistence(timeout: 3) { alert.buttons.element(boundBy: alert.buttons.count - 1).tap() }
+        attach(app, "after-boarding")
+        app.buttons["journey.end"].tap()
+        let end = app.buttons.matching(NSPredicate(format: "label == 'End guidance' AND identifier != 'journey.end'")).firstMatch
+        XCTAssertTrue(end.waitForExistence(timeout: 5))
+        end.tap()
+        XCTAssertTrue(app.buttons["journey.start"].waitForExistence(timeout: 5), "탄 뒤 여정에서 나갈 수 없다")
+    }
+
+    private func attach(_ app: XCUIApplication, _ name: String) {
+        let shot = XCTAttachment(screenshot: app.screenshot())
+        shot.name = name
+        shot.lifetime = .keepAlways
+        add(shot)
+    }
+}
