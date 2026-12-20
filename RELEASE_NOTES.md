@@ -5,6 +5,158 @@ DeployBar 가 배포할 때 이 파일의 `## <버전>` 절을 읽어 간다.
 언어마다 `### ...` 제목에 언어 이름이 들어 있고, 코드 블록 안의 글만 올라간다.
 코드 블록 안은 한 줄에 한 문장, 이모지나 마크다운 기호 없이 평문으로 쓴다.
 
+## 2026.52.1
+
+### App Store (en-US)
+
+Find your recent stations in iPhone Search
+Leave a trip easily, and your start station is saved
+Tell a friend about the app from Settings
+
+### App Store (en-GB)
+
+Find your recent stations in iPhone Search
+Leave a trip easily, and your start station is saved
+Tell a friend about the app from Settings
+
+### 앱스토어 (한국어)
+
+아이폰 검색에서 최근에 간 역을 바로 찾아요
+길 안내에서 쉽게 나가고 출발역도 기억해요
+설정에서 친구에게 앱을 소개할 수 있어요
+
+### App Store (ja)
+
+iPhoneの検索から最近の駅をすぐ探せます
+案内を終えやすくなり、出発駅も覚えます
+設定から友だちにアプリを紹介できます
+
+### App Store (zh-Hans)
+
+在 iPhone 搜索里直接找到最近去过的车站
+更容易退出导航，也会记住出发站
+可以在设置里把应用推荐给朋友
+
+### App Store (zh-Hant)
+
+在 iPhone 搜尋裡直接找到最近去過的車站
+更容易退出導航，也會記住出發站
+可以在設定裡把 App 推薦給朋友
+
+### App Store (de)
+
+Letzte Stationen in der iPhone-Suche finden
+Fahrt leicht beenden, Startstation wird gemerkt
+Empfiehl die App in den Einstellungen weiter
+
+### App Store (es)
+
+Encuentra tus últimas estaciones en la búsqueda
+Sal del trayecto fácil y recuerda tu salida
+Recomienda la app a un amigo desde Ajustes
+
+### App Store (fr)
+
+Vos dernières stations dans la recherche iPhone
+Quittez un trajet, la station de départ est gardée
+Recommandez l'app à un ami depuis les réglages
+
+### App Store (it)
+
+Trova le ultime stazioni nella ricerca iPhone
+Esci dal tragitto facilmente, partenza memorizzata
+Consiglia l'app a un amico dalle impostazioni
+
+### App Store (pt-BR)
+
+Ache suas últimas estações na busca do iPhone
+Saia do trajeto fácil, com a partida salva
+Indique o app a um amigo nos Ajustes
+
+### App Store (ru)
+
+Недавние станции находятся в поиске iPhone
+Из поездки легко выйти, станция отправления сохранена
+Расскажите другу о приложении в настройках
+
+### App Store (cs)
+
+Poslední stanice najdete ve vyhledávání iPhonu
+Cestu snadno ukončíte, výchozí stanice se pamatuje
+Doporučte aplikaci příteli v nastavení
+
+### App Store (da)
+
+Find dine seneste stationer i iPhone-søgning
+Forlad turen nemt, startstationen huskes
+Anbefal appen til en ven i indstillingerne
+
+### App Store (el)
+
+Βρείτε πρόσφατους σταθμούς στην αναζήτηση iPhone
+Εύκολη έξοδος από τη διαδρομή, η αφετηρία μένει
+Προτείνετε την εφαρμογή σε φίλο από τις ρυθμίσεις
+
+### App Store (fi)
+
+Löydä viime asemat iPhonen hausta
+Poistu matkasta helposti, lähtöasema muistetaan
+Suosittele sovellusta ystävälle asetuksista
+
+### App Store (id)
+
+Temukan stasiun terakhir di Pencarian iPhone
+Keluar dari rute lebih mudah, stasiun awal diingat
+Kenalkan aplikasi ke teman lewat Pengaturan
+
+### App Store (nb)
+
+Finn siste stasjoner i iPhone-søk
+Avslutt reisen enkelt, startstasjonen huskes
+Tips en venn om appen i innstillingene
+
+### App Store (nl)
+
+Vind je laatste stations via zoeken op iPhone
+Stop een rit makkelijk, je vertrekstation blijft bewaard
+Raad de app aan bij een vriend via Instellingen
+
+### App Store (pl)
+
+Znajdź ostatnie stacje w wyszukiwarce iPhone'a
+Łatwo wyjdziesz z trasy, stacja startu zapamiętana
+Poleć aplikację znajomemu w ustawieniach
+
+### App Store (sv)
+
+Hitta senaste stationerna i iPhone-sökningen
+Lämna resan lätt, startstationen sparas
+Tipsa en vän om appen i inställningarna
+
+### App Store (th)
+
+ค้นหาสถานีล่าสุดได้จากการค้นหาของ iPhone
+ออกจากเส้นทางได้ง่าย และจำสถานีต้นทางไว้
+แนะนำแอปให้เพื่อนได้จากการตั้งค่า
+
+### App Store (tr)
+
+Son istasyonlarınızı iPhone aramasında bulun
+Yolculuktan kolayca çıkın, kalkış istasyonu saklanır
+Ayarlardan uygulamayı bir arkadaşınıza önerin
+
+### App Store (vi)
+
+Tìm ga gần đây ngay trong Tìm kiếm iPhone
+Thoát hành trình dễ hơn, ga đi được ghi nhớ
+Giới thiệu ứng dụng cho bạn bè trong Cài đặt
+
+### App Store (ar)
+
+اعثر على محطاتك الأخيرة من بحث iPhone
+الخروج من الرحلة أسهل وتُحفظ محطة الانطلاق
+أخبر صديقًا عن التطبيق من الإعدادات
+
 ## 2026.51.1
 
 ### App Store (English)
