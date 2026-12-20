@@ -43,25 +43,25 @@ iPhoneの検索から最近の駅をすぐ探せます
 更容易退出導航，也會記住出發站
 可以在設定裡把 App 推薦給朋友
 
-### App Store (de)
+### App Store (German)
 
 Letzte Stationen in der iPhone-Suche finden
 Fahrt leicht beenden, Startstation wird gemerkt
 Empfiehl die App in den Einstellungen weiter
 
-### App Store (es)
+### App Store (Spanish)
 
 Encuentra tus últimas estaciones en la búsqueda
 Sal del trayecto fácil y recuerda tu salida
 Recomienda la app a un amigo desde Ajustes
 
-### App Store (fr)
+### App Store (French)
 
 Vos dernières stations dans la recherche iPhone
 Quittez un trajet, la station de départ est gardée
 Recommandez l'app à un ami depuis les réglages
 
-### App Store (it)
+### App Store (Italian)
 
 Trova le ultime stazioni nella ricerca iPhone
 Esci dal tragitto facilmente, partenza memorizzata
@@ -73,85 +73,85 @@ Ache suas últimas estações na busca do iPhone
 Saia do trajeto fácil, com a partida salva
 Indique o app a um amigo nos Ajustes
 
-### App Store (ru)
+### App Store (Russian)
 
 Недавние станции находятся в поиске iPhone
 Из поездки легко выйти, станция отправления сохранена
 Расскажите другу о приложении в настройках
 
-### App Store (cs)
+### App Store (Czech)
 
 Poslední stanice najdete ve vyhledávání iPhonu
 Cestu snadno ukončíte, výchozí stanice se pamatuje
 Doporučte aplikaci příteli v nastavení
 
-### App Store (da)
+### App Store (Danish)
 
 Find dine seneste stationer i iPhone-søgning
 Forlad turen nemt, startstationen huskes
 Anbefal appen til en ven i indstillingerne
 
-### App Store (el)
+### App Store (Greek)
 
 Βρείτε πρόσφατους σταθμούς στην αναζήτηση iPhone
 Εύκολη έξοδος από τη διαδρομή, η αφετηρία μένει
 Προτείνετε την εφαρμογή σε φίλο από τις ρυθμίσεις
 
-### App Store (fi)
+### App Store (Finnish)
 
 Löydä viime asemat iPhonen hausta
 Poistu matkasta helposti, lähtöasema muistetaan
 Suosittele sovellusta ystävälle asetuksista
 
-### App Store (id)
+### App Store (Indonesian)
 
 Temukan stasiun terakhir di Pencarian iPhone
 Keluar dari rute lebih mudah, stasiun awal diingat
 Kenalkan aplikasi ke teman lewat Pengaturan
 
-### App Store (nb)
+### App Store (Norwegian Bokmål)
 
 Finn siste stasjoner i iPhone-søk
 Avslutt reisen enkelt, startstasjonen huskes
 Tips en venn om appen i innstillingene
 
-### App Store (nl)
+### App Store (Dutch)
 
 Vind je laatste stations via zoeken op iPhone
 Stop een rit makkelijk, je vertrekstation blijft bewaard
 Raad de app aan bij een vriend via Instellingen
 
-### App Store (pl)
+### App Store (Polish)
 
 Znajdź ostatnie stacje w wyszukiwarce iPhone'a
 Łatwo wyjdziesz z trasy, stacja startu zapamiętana
 Poleć aplikację znajomemu w ustawieniach
 
-### App Store (sv)
+### App Store (Swedish)
 
 Hitta senaste stationerna i iPhone-sökningen
 Lämna resan lätt, startstationen sparas
 Tipsa en vän om appen i inställningarna
 
-### App Store (th)
+### App Store (Thai)
 
 ค้นหาสถานีล่าสุดได้จากการค้นหาของ iPhone
 ออกจากเส้นทางได้ง่าย และจำสถานีต้นทางไว้
 แนะนำแอปให้เพื่อนได้จากการตั้งค่า
 
-### App Store (tr)
+### App Store (Turkish)
 
 Son istasyonlarınızı iPhone aramasında bulun
 Yolculuktan kolayca çıkın, kalkış istasyonu saklanır
 Ayarlardan uygulamayı bir arkadaşınıza önerin
 
-### App Store (vi)
+### App Store (Vietnamese)
 
 Tìm ga gần đây ngay trong Tìm kiếm iPhone
 Thoát hành trình dễ hơn, ga đi được ghi nhớ
 Giới thiệu ứng dụng cho bạn bè trong Cài đặt
 
-### App Store (ar)
+### App Store (Arabic)
 
 اعثر على محطاتك الأخيرة من بحث iPhone
 الخروج من الرحلة أسهل وتُحفظ محطة الانطلاق
