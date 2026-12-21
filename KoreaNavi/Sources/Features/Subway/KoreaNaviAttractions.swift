@@ -18,6 +18,9 @@ struct Attraction: Identifiable, Decodable, Hashable {
     let lng: Double
     let stations: [Access]
     let sources: [String]
+    /// 카드 머리에 까는 사진(에셋 이름). 이름난 곳만 있고, 없으면 아이콘 머리 그대로다.
+    /// 사진은 모두 CC0 · 퍼블릭 도메인 — 출처는 docs/engineering/photo-credits.md.
+    let photo: String?
 
     /// 명소에서 역으로 가는 길 한 줄.
     struct Access: Decodable, Hashable {
@@ -121,22 +124,26 @@ struct AttractionCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            HStack(spacing: 10) {
-                Image(systemName: attraction.category.symbol)
-                    .font(.footnote).fontWeight(.semibold)
-                    .foregroundStyle(KoreaNaviTheme.onAccent)
-                    .frame(width: 28, height: 28)
-                    .background(KoreaNaviTheme.accent, in: Circle())
-                    .accessibilityHidden(true)
-                VStack(alignment: .leading, spacing: 1) {
-                    Text(attraction.displayName(lang))
-                        .font(.body).fontWeight(.semibold)
-                        .foregroundStyle(KoreaNaviTheme.labelPrimary)
-                    if let ko = attraction.koreanSubtitle(lang) {
-                        Text(ko)
-                            .font(.subheadline)
-                            .foregroundStyle(KoreaNaviTheme.labelSecondary)
-                    }
+            Group {
+                if let photo = attraction.photo {
+                    // 사진 위에 이름 — 아래쪽을 어둡게 깔아 흰 글자가 늘 읽힌다. 큰 글씨면 머리가 같이 커진다.
+                    header(onPhoto: true)
+                        .padding(12)
+                        .frame(maxWidth: .infinity, minHeight: 136, alignment: .bottomLeading)
+                        .background {
+                            Image(photo)
+                                .resizable()
+                                .scaledToFill()
+                                .overlay {
+                                    LinearGradient(stops: [.init(color: .clear, location: 0.35),
+                                                           .init(color: .black.opacity(0.7), location: 1)],
+                                                   startPoint: .top, endPoint: .bottom)
+                                }
+                                .accessibilityHidden(true)
+                        }
+                        .clipShape(RoundedRectangle(cornerRadius: KoreaNaviTheme.radiusMD, style: .continuous))
+                } else {
+                    header(onPhoto: false)
                 }
             }
             .accessibilityElement(children: .combine)
@@ -148,6 +155,27 @@ struct AttractionCard: View {
             }
         }
         .padding(.vertical, 4)
+    }
+
+    private func header(onPhoto: Bool) -> some View {
+        HStack(spacing: 10) {
+            Image(systemName: attraction.category.symbol)
+                .font(.footnote).fontWeight(.semibold)
+                .foregroundStyle(KoreaNaviTheme.onAccent)
+                .frame(width: 28, height: 28)
+                .background(KoreaNaviTheme.accent, in: Circle())
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 1) {
+                Text(attraction.displayName(lang))
+                    .font(.body).fontWeight(.semibold)
+                    .foregroundStyle(onPhoto ? .white : KoreaNaviTheme.labelPrimary)
+                if let ko = attraction.koreanSubtitle(lang) {
+                    Text(ko)
+                        .font(.subheadline)
+                        .foregroundStyle(onPhoto ? .white.opacity(0.85) : KoreaNaviTheme.labelSecondary)
+                }
+            }
+        }
     }
 
     private func accessRow(_ access: Attraction.Access) -> some View {

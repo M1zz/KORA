@@ -6,6 +6,7 @@
 //
 
 import XCTest
+import UIKit
 import LeeoKit
 import TrainBoardKit
 import CoreLocation
@@ -317,6 +318,15 @@ final class AttractionSearchTests: XCTestCase {
         XCTAssertEqual(AttractionCard.detail(access, .english), "Exits 5·6 · About 3 min walk")
         XCTAssertEqual(AttractionCard.detail(Attraction.Access(station: "삼성", exits: ["5"], walk: nil), .japanese), "5番出口")
         XCTAssertNil(AttractionCard.detail(Attraction.Access(station: "삼성", exits: nil, walk: nil), .korean))
+    }
+
+    /// 명소에 적은 사진 이름은 모두 에셋에 있다 — 이름이 틀리면 카드 머리가 빈칸이 된다.
+    func testAttractionPhotosExist() {
+        let photos = KoreaNaviAttractions.all.compactMap(\.photo)
+        XCTAssertGreaterThanOrEqual(photos.count, 20)
+        for name in photos {
+            XCTAssertNotNil(UIImage(named: name), name)
+        }
     }
 }
 

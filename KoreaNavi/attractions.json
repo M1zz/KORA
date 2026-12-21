@@ -10,6 +10,7 @@
       "zh-Hans": "景福宫",
       "zh-Hant": "景福宮"
     },
+    "photo": "SpotGyeongbokgung",
     "aliases": [
       "Gyeongbokgung",
       "キョンボックン",
@@ -58,6 +59,7 @@
       "zh-Hans": "昌德宫",
       "zh-Hant": "昌德宮"
     },
+    "photo": "SpotChangdeokgung",
     "aliases": [
       "Changdeokgung",
       "チャンドックン",
@@ -103,6 +105,7 @@
       "zh-Hans": "昌庆宫",
       "zh-Hant": "昌慶宮"
     },
+    "photo": "SpotChanggyeonggung",
     "aliases": [
       "Changgyeonggung",
       "チャンギョングン",
@@ -138,6 +141,7 @@
       "zh-Hans": "德寿宫",
       "zh-Hant": "德壽宮"
     },
+    "photo": "SpotDeoksugung",
     "aliases": [
       "Deoksugung",
       "トクスグン",
@@ -185,6 +189,7 @@
       "zh-Hans": "宗庙",
       "zh-Hant": "宗廟"
     },
+    "photo": "SpotJongmyo",
     "aliases": [
       "Jongmyo",
       "チョンミョ",
@@ -220,6 +225,7 @@
       "zh-Hans": "光化门广场",
       "zh-Hant": "光化門廣場"
     },
+    "photo": "SpotGwanghwamun",
     "aliases": [
       "Gwanghwamun",
       "광화문",
@@ -259,6 +265,7 @@
       "zh-Hans": "北村韩屋村",
       "zh-Hant": "北村韓屋村"
     },
+    "photo": "SpotBukchon",
     "aliases": [
       "Bukchon",
       "북촌",
@@ -296,6 +303,7 @@
       "zh-Hans": "仁寺洞",
       "zh-Hant": "仁寺洞"
     },
+    "photo": "SpotInsadong",
     "aliases": [
       "Insa-dong",
       "インサドン",
@@ -561,6 +569,7 @@
       "zh-Hans": "东大门设计广场",
       "zh-Hant": "東大門設計廣場"
     },
+    "photo": "SpotDDP",
     "aliases": [
       "DDP",
       "Dongdaemun",
@@ -600,6 +609,7 @@
       "zh-Hans": "广藏市场",
       "zh-Hant": "廣藏市場"
     },
+    "photo": "SpotGwangjangMarket",
     "aliases": [
       "Kwangjang Market",
       "クァンジャン市場",
@@ -637,6 +647,7 @@
       "zh-Hans": "清溪川",
       "zh-Hant": "清溪川"
     },
+    "photo": "SpotCheonggyecheon",
     "aliases": [
       "Cheonggyecheon",
       "チョンゲチョン",
@@ -1187,6 +1198,7 @@
       "zh-Hans": "石村湖",
       "zh-Hant": "石村湖"
     },
+    "photo": "SpotSeokchonLake",
     "aliases": [
       "Seokchon Lake",
       "ソクチョン湖",
@@ -1441,6 +1453,7 @@
       "zh-Hans": "首尔林",
       "zh-Hant": "首爾林"
     },
+    "photo": "SpotSeoulForest",
     "aliases": [
       "Seoul Forest Park",
       "서울숲공원",
@@ -1537,6 +1550,7 @@
       "zh-Hans": "盘浦汉江公园",
       "zh-Hant": "盤浦漢江公園"
     },
+    "photo": "SpotBanpoBridge",
     "aliases": [
       "달빛무지개분수",
       "Moonlight Rainbow Fountain",
@@ -2119,6 +2133,7 @@
       "zh-Hans": "爱宝乐园",
       "zh-Hant": "愛寶樂園"
     },
+    "photo": "SpotEverland",
     "aliases": [
       "Everland Resort",
       "에버랜드 리조트",
@@ -2166,6 +2181,7 @@
       "zh-Hans": "海云台海水浴场",
       "zh-Hant": "海雲台海水浴場"
     },
+    "photo": "SpotHaeundae",
     "aliases": [
       "해운대",
       "Haeundae",
@@ -2199,6 +2215,7 @@
       "zh-Hans": "广安里海水浴场",
       "zh-Hant": "廣安里海水浴場"
     },
+    "photo": "SpotGwangalli",
     "aliases": [
       "광안리",
       "광안대교",
@@ -2244,6 +2261,7 @@
       "zh-Hans": "甘川文化村",
       "zh-Hant": "甘川文化村"
     },
+    "photo": "SpotGamcheon",
     "aliases": [
       "감천마을",
       "Gamcheon",
@@ -2393,6 +2411,7 @@
       "zh-Hans": "龙头山公园",
       "zh-Hant": "龍頭山公園"
     },
+    "photo": "SpotYongdusan",
     "aliases": [
       "부산타워",
       "Busan Tower",
@@ -2436,6 +2455,7 @@
       "zh-Hans": "海东龙宫寺",
       "zh-Hant": "海東龍宮寺"
     },
+    "photo": "SpotHaedongYonggungsa",
     "aliases": [
       "용궁사",
       "Yonggungsa",
@@ -2665,6 +2685,7 @@
       "zh-Hans": "白川文化村",
       "zh-Hant": "白淺灘文化村"
     },
+    "photo": "SpotHuinnyeoul",
     "aliases": [
       "흰여울마을",
       "흰여울길",
@@ -2862,6 +2883,7 @@
       "zh-Hans": "松岛中央公园",
       "zh-Hant": "松島中央公園"
     },
+    "photo": "SpotSongdoCentralPark",
     "aliases": [
       "센트럴파크",
       "Central Park",
@@ -3101,6 +3123,7 @@
       "zh-Hans": "寿城池",
       "zh-Hant": "壽城池"
     },
+    "photo": "SpotSuseongmot",
     "aliases": [
       "スソンモッ",
       "Suseong Lake",
