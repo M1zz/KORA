@@ -193,7 +193,7 @@ struct KoreaNaviPaywallView: View {
     }
 }
 
-/// 언어 선택 시트(설정) 맨 위 ▸ 요금제와 응원. Pro 줄, 개발자 응원하기, 선물 순서.
+/// 언어 선택 시트(설정) 맨 위 ▸ 요금제와 응원. Pro 줄, 내 회원 카드, 개발자 응원하기, 선물 순서.
 /// 심사에서 요구하는 "구매 복원" 경로는 Pro 줄이 여는 결제 화면에서 늘 닿는다.
 ///
 /// ⚠️ 시트는 Pro 줄 하나에만 건다. List 안의 Section 에 건 수식어는 줄마다 따로 붙어
@@ -219,6 +219,8 @@ struct KoreaNaviPlanSection: View {
                                                    initialCategory: .purchase)
                     }
                 }
+            // 내 회원 카드: 요금제 · 응원 중 높은 쪽의 등급. 등급이 있을 때만 선다
+            LeeoMemberCardRow<KoreaNaviSpec>()
             // 개발자 응원하기: 판매 중인 팁이 있어야 선다
             if let tipJar = pro.store.tipJar {
                 TipRow(tipJar: tipJar)
