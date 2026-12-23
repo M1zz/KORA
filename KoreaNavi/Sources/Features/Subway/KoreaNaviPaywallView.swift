@@ -220,8 +220,6 @@ struct KoreaNaviPlanSection: View {
                                                    initialCategory: .purchase)
                     }
                 }
-            // 내 회원 카드: 요금제 · 응원 중 높은 쪽의 등급. 등급이 있을 때만 선다
-            LeeoMemberCardRow<KoreaNaviSpec>()
             // 개발자 응원하기: 판매 중인 팁이 있어야 선다
             if let tipJar = pro.store.tipJar {
                 TipRow(tipJar: tipJar)
@@ -244,8 +242,11 @@ struct KoreaNaviPlanSection: View {
     @ViewBuilder
     private var proRow: some View {
         if pro.hasPro {
-            Label(NavLoc.proActive.resolved(lang), systemImage: "checkmark.seal.fill")
-                .foregroundStyle(KoreaNaviTheme.accent)
+            // 산 사람은 눌러서 내 회원 카드로 들어간다
+            LeeoPlanLink<KoreaNaviSpec> {
+                Label(NavLoc.proActive.resolved(lang), systemImage: "checkmark.seal.fill")
+                    .foregroundStyle(KoreaNaviTheme.accent)
+            }
         } else {
             Button {
                 showPaywall = true
