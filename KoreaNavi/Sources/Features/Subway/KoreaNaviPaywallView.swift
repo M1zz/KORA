@@ -10,7 +10,7 @@ import LeeoKit
 /// 상품 로드·구매·복원·권한은 `KoreaNaviPro.shared.store`(LeeoStore)가 한다.
 struct KoreaNaviPaywallView: View {
     let lang: StationLanguage
-    /// 분석용: 어디서 열렸는지 ("arrival", "basic_ride", "exit_guide", "last_train", "luggage", "settings").
+    /// 분석용: 어디서 열렸는지 ("arrival", "basic_ride", "exit_guide", "last_train", "luggage", "fare", "settings").
     let reason: String
 
     @ObservedObject private var pro = KoreaNaviPro.shared
@@ -84,6 +84,7 @@ struct KoreaNaviPaywallView: View {
             benefitRow("door.right.hand.open", NavLoc.proBenefitExitGuide)
             benefitRow("moon.stars.fill", NavLoc.proBenefitLastTrain)
             benefitRow("suitcase.rolling.fill", NavLoc.proBenefitLuggage)
+            benefitRow("wonsign.circle.fill", NavLoc.proBenefitFare)
             benefitRow("infinity", NavLoc.proBenefitOneTime)
         }
         .frame(maxWidth: .infinity, alignment: .leading)

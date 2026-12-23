@@ -2992,6 +2992,7 @@ struct SubwayNavigatorView: View {
 
                 // 고를 길이 여럿이면 시간 · 환승을 견주어 고른다.
                 routeChoicesView
+                fareRow(for: j)
 
                 // 밤에는 이 경로의 막차 (Pro, 1~9호선만).
                 LastTrainCard(journey: j, lang: displayLanguage, unlocked: exitGuideUnlocked) {
@@ -3086,6 +3087,36 @@ struct SubwayNavigatorView: View {
                 }
             }
             .accessibilityIdentifier("journey.choices")
+        }
+    }
+
+    /// 고른 길의 교통카드 요금 (Pro). 규칙을 아는 수도권 길에만 선다.
+    @ViewBuilder
+    private func fareRow(for j: TransferJourney) -> some View {
+        if let won = TransitFare.won(for: j, among: journeys) {
+            if exitGuideUnlocked {
+                Label(NavLoc.fareEstimate.fill(displayLanguage, won.formatted(.number.locale(Locale(identifier: "en_US")))),
+                      systemImage: "wonsign.circle.fill")
+                    .font(.body).fontWeight(.semibold)
+                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                    .accessibilityIdentifier("journey.fare")
+            } else {
+                Button {
+                    paywallReason = "fare"
+                    showPaywall = true
+                } label: {
+                    HStack {
+                        Label(NavLoc.fareSee.resolved(displayLanguage), systemImage: "wonsign.circle")
+                        Spacer(minLength: 0)
+                        Image(systemName: "lock.fill").accessibilityHidden(true)
+                    }
+                    .font(.body).fontWeight(.semibold)
+                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("journey.fare.locked")
+            }
         }
     }
 
@@ -3492,6 +3523,7 @@ extension SubwayNavigatorView {
                         transferLabel: transferLabel)
                 }
                 routeChoicesView
+                fareRow(for: j)
                 VStack(spacing: 0) {
                     exitGuideButton(toStation ?? "", tint: KoreaNaviTheme.accent, flat: true)
                     LuggageModeRow(lang: displayLanguage, unlocked: exitGuideUnlocked, flat: true) {

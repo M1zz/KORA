@@ -46,10 +46,15 @@ enum JourneyPlanner {
     /// 한 정거장(a → b) 걸리는 분. 서서 30초, 처음 1.5km 는 시속 36km, 그 뒤 시속 80km 남짓.
     /// 좌표가 없거나 이름이 같은 다른 도시 역이라 멀리 찍히면 2분으로 친다.
     static func hopMinutes(_ a: String, _ b: String) -> Double {
-        guard let p = MetroLineData.stationCoordinates[a], let q = MetroLineData.stationCoordinates[b] else { return 2 }
-        let meters = haversine(p.lat, p.lng, q.lat, q.lng)
-        guard meters < 40_000 else { return 2 }
+        let meters = hopMeters(a, b)
+        guard meters > 0, meters < 40_000 else { return 2 }
         return 0.5 + min(meters, 1500) / 600 + max(meters - 1500, 0) / 1350
+    }
+
+    /// 두 역 좌표 사이의 직선 거리. 좌표가 없으면 0.
+    static func hopMeters(_ a: String, _ b: String) -> Double {
+        guard let p = MetroLineData.stationCoordinates[a], let q = MetroLineData.stationCoordinates[b] else { return 0 }
+        return haversine(p.lat, p.lng, q.lat, q.lng)
     }
 
     private static func haversine(_ lat1: Double, _ lng1: Double, _ lat2: Double, _ lng2: Double) -> Double {
@@ -189,6 +194,74 @@ extension TransferJourney {
     /// 대략 걸리는 분: 타는 시간 + 갈아타기마다 걷고 기다리는 시간.
     var estimatedMinutes: Int {
         Int((segments.reduce(0) { $0 + $1.rideMinutes } + Double(transferCount) * JourneyPlanner.transferMinutes).rounded())
+    }
+}
+
+// MARK: - 요금
+
+/// 교통카드로 낼 어른 요금 어림. 2026-12-23 확인한 수도권 통합 요금(2025-06-28 부터):
+/// 10km 까지 1,550원, 50km 까지 5km 마다 100원, 그 뒤 8km 마다 100원. 신분당선은 구간마다 별도 운임이 붙는다.
+/// 규칙을 확인하지 못한 곳(다른 도시 · GTX-A · 의정부경전철 · 용인에버라인 · 수도권 밖 역 · 영종도 안)은 말하지 않는다.
+enum TransitFare {
+    /// 역 좌표를 이은 거리 → 실제 선로 거리. 1호선 62.4km · 27.0km 구간과 신분당선 33.4km 에 맞춘 값.
+    private static let trackFactor = 1.05
+    private static let unknownLines: Set<Int> = [14, 21, 22]
+    private static let outsideCapital: Set<String> = [
+        "성환", "직산", "두정", "천안", "봉명", "쌍용", "아산", "탕정", "배방", "온양온천", "신창",
+        "굴봉산", "백양리", "강촌", "김유정", "남춘천", "춘천",
+    ]
+    /// 청라국제도시를 지나 공항까지 더 내는 돈 (서울역에서 4,750원 · 5,350원이 되게).
+    private static let airportExtra = ["인천공항1터미널": 2_700, "인천공항2터미널": 3_300]
+    private static let islandStops: Set<String> = ["영종", "운서", "공항화물청사", "인천공항1터미널", "인천공항2터미널"]
+
+    /// 길마다의 요금. 교통카드는 어느 길로 갔는지 모르므로 거리는 가장 짧은 길로 세고, 별도 운임만 길마다 다르다.
+    static func won(for journey: TransferJourney, among all: [TransferJourney]) -> Int? {
+        guard let extra = extra(journey) else { return nil }
+        let km = ([journey] + all).map(distance).min() ?? 0
+        return base(km: km) + extra
+    }
+
+    static func base(km: Double) -> Int {
+        let near = max(0, min(km, 50) - 10), far = max(0, km - 50)
+        return 1_550 + Int((near / 5).rounded(.up)) * 100 + Int((far / 8).rounded(.up)) * 100
+    }
+
+    /// 섬 안 구간은 따로 받으므로 통합 요금 거리에서 뺀다.
+    private static func distance(_ j: TransferJourney) -> Double {
+        j.segments.reduce(0) { sum, seg in
+            sum + zip(seg.stations, seg.stations.dropFirst())
+                .filter { !islandStops.contains($0) && !islandStops.contains($1) }
+                .reduce(0) { $0 + JourneyPlanner.hopMeters($1.0, $1.1) }
+        } / 1000 * trackFactor
+    }
+
+    private static func extra(_ j: TransferJourney) -> Int? {
+        var won = 0
+        for seg in j.segments {
+            guard seg.line.region == .capital, !unknownLines.contains(seg.line.number),
+                  outsideCapital.isDisjoint(with: seg.stations) else { return nil }
+            if seg.line.number == 11 { won += shinbundang(seg.stations) }
+        }
+        let ends = [j.segments.first?.stations.first, j.segments.last?.stations.last].compactMap { $0 }
+        let island = ends.filter(islandStops.contains)
+        guard island.count < 2 else { return nil }
+        if let stop = island.first {
+            guard let airport = airportExtra[stop] else { return nil }
+            won += airport
+        }
+        return won
+    }
+
+    /// 신사~강남 700원, 강남~정자 1,000원, 정자~광교 1,000원 (뒤의 둘을 이어 타면 1,500원).
+    private static func shinbundang(_ stations: [String]) -> Int {
+        let hops = zip(stations, stations.dropFirst()).map { Set([$0, $1]) }
+        func rides(_ zone: [String]) -> Bool {
+            zip(zone, zone.dropFirst()).contains { hops.contains(Set([$0, $1])) }
+        }
+        let north = rides(["신사", "논현", "신논현", "강남"])
+        let middle = rides(["강남", "양재", "양재시민의숲", "청계산입구", "판교", "정자"])
+        let south = rides(["정자", "미금", "동천", "수지구청", "성복", "상현", "광교중앙", "광교"])
+        return (north ? 700 : 0) + (middle && south ? 1_500 : middle || south ? 1_000 : 0)
     }
 }
 

@@ -218,6 +218,12 @@ struct DirectionCameraScreen: View {
 
     @ViewBuilder private var verdictCard: some View {
         switch cam.verdict {
+        case .correct where MetroLineData.line10Direct.signWords.contains(cam.serviceWord ?? ""):
+            // 공항철도 직통: 서기는 하지만 교통카드로는 못 탄다.
+            verdictBox(icon: "ticket.fill",
+                       title: NavLoc.scanDirectTicket.resolved(displayLanguage),
+                       station: cam.matchedText, reading: localizedReading,
+                       color: .yellow)
         case .correct where cam.serviceWord != nil:
             // 급행이지만 탈 역 · 내릴 역 둘 다 선다 — 타도 된다는 걸 분명히 말한다.
             verdictBox(icon: "hare.fill",
