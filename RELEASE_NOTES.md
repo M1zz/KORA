@@ -5,6 +5,158 @@ DeployBar 가 배포할 때 이 파일의 `## <버전>` 절을 읽어 간다.
 언어마다 `### ...` 제목에 언어 이름이 들어 있고, 코드 블록 안의 글만 올라간다.
 코드 블록 안은 한 줄에 한 문장, 이모지나 마크다운 기호 없이 평문으로 쓴다.
 
+## 2026.52.2
+
+### App Store (en-US)
+
+More express trains recognized, now with fares
+Real photos make every screen feel more alive
+Plus and Pro members get a card in Settings
+
+### App Store (en-GB)
+
+More express trains recognised, now with fares
+Real photos make every screen feel more alive
+Plus and Pro members get a card in Settings
+
+### 앱스토어 (한국어)
+
+급행을 더 많은 노선에서 알려 주고 요금도 보여요
+실제 사진을 더해 화면이 더 생생해졌어요
+구매한 분은 설정에서 회원 카드를 볼 수 있어요
+
+### App Store (ja)
+
+急行の案内を多くの路線に広げ、運賃も表示します
+本物の写真を加え、画面がより生き生きしました
+PlusとProの方は設定で会員カードを見られます
+
+### App Store (zh-Hans)
+
+识别更多线路的快车，并显示票价
+加入真实照片，画面更生动
+Plus 和 Pro 用户可在设置中查看会员卡
+
+### App Store (zh-Hant)
+
+辨識更多路線的快車，並顯示票價
+加入真實照片，畫面更生動
+Plus 和 Pro 用戶可在設定中查看會員卡
+
+### App Store (German)
+
+Mehr Expresszüge erkannt, jetzt mit Fahrpreisen
+Echte Fotos machen die Ansichten lebendiger
+Mit Plus oder Pro gibt es eine Mitgliedskarte
+
+### App Store (Spanish)
+
+Más trenes exprés reconocidos y precios del viaje
+Fotos reales para pantallas con más vida
+Con Plus o Pro tienes tu tarjeta en Ajustes
+
+### App Store (French)
+
+Plus de trains express reconnus, avec les tarifs
+De vraies photos pour des écrans plus vivants
+Avec Plus ou Pro, votre carte est dans Réglages
+
+### App Store (Italian)
+
+Più treni espressi riconosciuti, ora con le tariffe
+Foto vere per schermate più vive
+Con Plus o Pro hai la tua tessera in Impostazioni
+
+### App Store (pt-BR)
+
+Mais trens expressos reconhecidos, com tarifas
+Fotos reais deixam as telas mais vivas
+Quem tem Plus ou Pro vê seu cartão nos Ajustes
+
+### App Store (Russian)
+
+Больше экспрессов на линиях и цены поездок
+Настоящие фото сделали экраны живее
+У владельцев Plus и Pro есть карта в настройках
+
+### App Store (Czech)
+
+Více rozpoznaných expresů a nově i ceny jízdného
+Skutečné fotky oživily obrazovky
+S Plus nebo Pro máte v Nastavení členskou kartu
+
+### App Store (Danish)
+
+Flere eksprestog genkendes, nu med billetpriser
+Ægte fotos giver mere liv på skærmen
+Med Plus eller Pro får du et medlemskort
+
+### App Store (Greek)
+
+Περισσότερα εξπρές τρένα, τώρα και με ναύλους
+Αληθινές φωτογραφίες, πιο ζωντανές οθόνες
+Με Plus ή Pro έχεις κάρτα μέλους στις Ρυθμίσεις
+
+### App Store (Finnish)
+
+Enemmän pikajunia ja nyt myös lippujen hinnat
+Aidot valokuvat tuovat näkymiin eloa
+Plus- ja Pro-käyttäjillä on jäsenkortti
+
+### App Store (Indonesian)
+
+Lebih banyak kereta ekspres dikenali, plus tarifnya
+Foto asli membuat layar terasa lebih hidup
+Pengguna Plus dan Pro punya kartu di Pengaturan
+
+### App Store (Norwegian Bokmål)
+
+Flere ekspresstog gjenkjennes, nå med billettpriser
+Ekte bilder gir mer liv på skjermen
+Med Plus eller Pro får du et medlemskort
+
+### App Store (Dutch)
+
+Meer sneltreinen herkend, nu met tarieven
+Echte foto's maken elk scherm levendiger
+Met Plus of Pro heb je een ledenkaart
+
+### App Store (Polish)
+
+Więcej pociągów ekspresowych i ceny przejazdów
+Prawdziwe zdjęcia ożywiły ekrany
+Masz Plus lub Pro? Karta czeka w Ustawieniach
+
+### App Store (Swedish)
+
+Fler snabbtåg känns igen, nu med biljettpriser
+Riktiga foton ger mer liv åt skärmen
+Med Plus eller Pro får du ett medlemskort
+
+### App Store (Thai)
+
+รู้จักรถด่วนมากสายขึ้น พร้อมแสดงค่าโดยสาร
+เพิ่มภาพถ่ายจริง ให้หน้าจอดูมีชีวิตชีวาขึ้น
+ผู้ใช้ Plus และ Pro ดูบัตรสมาชิกได้ในการตั้งค่า
+
+### App Store (Turkish)
+
+Daha çok ekspres tren tanınır, ücretler de görünür
+Gerçek fotoğraflarla ekranlar daha canlı
+Plus ve Pro kullanıcılarının kartı Ayarlar'da
+
+### App Store (Vietnamese)
+
+Nhận ra thêm nhiều tàu nhanh và hiện giá vé
+Thêm ảnh thật, màn hình sống động hơn
+Người dùng Plus và Pro có thẻ hội viên ở Cài đặt
+
+### App Store (Arabic)
+
+قطارات سريعة أكثر مع عرض الأجرة
+صور حقيقية تجعل الشاشات أكثر حيوية
+لمشتركي Plus وPro بطاقة عضوية في الإعدادات
+
 ## 2026.52.1
 
 ### App Store (en-US)
