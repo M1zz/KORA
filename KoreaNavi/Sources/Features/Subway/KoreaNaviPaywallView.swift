@@ -78,13 +78,7 @@ struct KoreaNaviPaywallView: View {
 
     private var benefits: some View {
         VStack(alignment: .leading, spacing: 16) {
-            benefitRow("lock.iphone", NavLoc.proBenefitLockScreen)
-            benefitRow("waveform.and.mic", NavLoc.proBenefitAnnouncement)
-            benefitRow("iphone.radiowaves.left.and.right", NavLoc.proBenefitAlight)
-            benefitRow("door.right.hand.open", NavLoc.proBenefitExitGuide)
-            benefitRow("moon.stars.fill", NavLoc.proBenefitLastTrain)
-            benefitRow("suitcase.rolling.fill", NavLoc.proBenefitLuggage)
-            benefitRow("wonsign.circle.fill", NavLoc.proBenefitFare)
+            ForEach(NavLoc.proBenefits, id: \.icon) { benefitRow($0.icon, $0.text) }
             benefitRow("infinity", NavLoc.proBenefitOneTime)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -107,7 +101,11 @@ struct KoreaNaviPaywallView: View {
 
     @ViewBuilder
     private var purchaseSection: some View {
-        if let product {
+        if pro.hasPro {
+            Label(NavLoc.proActive.resolved(lang), systemImage: "checkmark.seal.fill")
+                .font(.headline)
+                .foregroundStyle(KoreaNaviTheme.accent)
+        } else if let product {
             VStack(spacing: 10) {
                 Button {
                     Task { await store.purchase(product) { try await purchaseAction($0) } }
@@ -243,9 +241,11 @@ struct KoreaNaviPlanSection: View {
     private var proRow: some View {
         if pro.hasPro {
             // 산 사람은 눌러서 내 회원 카드로 들어간다
-            LeeoPlanLink<KoreaNaviSpec> {
+            LeeoPlanLink<KoreaNaviSpec>(.koreaNaviPro(lang)) {
                 Label(NavLoc.proActive.resolved(lang), systemImage: "checkmark.seal.fill")
                     .foregroundStyle(KoreaNaviTheme.accent)
+            } plans: {
+                KoreaNaviPaywallView(lang: lang, reason: "settings")
             }
         } else {
             Button {
@@ -318,5 +318,27 @@ enum KoreaNaviTipMoments {
 
     static func reachedNow(lang: StationLanguage) -> [LeeoTipMoment] {
         reached(arrivals: LeeoEngagement.shared.significantEventCount, lang: lang)
+    }
+}
+
+// MARK: - Pro 가 여는 것 (페이월과 회원 카드 화면이 함께 읽는다 → LeeoPlanLink)
+
+private extension NavLoc {
+    static let proBenefits: [(icon: String, text: NavLoc)] = [
+        ("lock.iphone", proBenefitLockScreen),
+        ("waveform.and.mic", proBenefitAnnouncement),
+        ("iphone.radiowaves.left.and.right", proBenefitAlight),
+        ("door.right.hand.open", proBenefitExitGuide),
+        ("moon.stars.fill", proBenefitLastTrain),
+        ("suitcase.rolling.fill", proBenefitLuggage),
+        ("wonsign.circle.fill", proBenefitFare),
+    ]
+}
+
+private extension LeeoPlan {
+    static func koreaNaviPro(_ lang: StationLanguage) -> LeeoPlan {
+        LeeoPlan(id: "pro", name: "Pro", features: NavLoc.proBenefits.map {
+            .init(icon: $0.icon, title: $0.text.resolved(lang))
+        })
     }
 }
