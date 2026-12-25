@@ -14,7 +14,7 @@ Seoul metro, never miss a stop
 
 ### 키워드
 
-arex,train,gwangju,daejeon,korean,busan,daegu,incheon,exit,gtx,tourist,ktx,station,airport,transfer
+arex,busan,incheon,airport,transit,travel,map,guide,line,alarm,korean,station,train,transfer,exit
 
 ### 프로모션 텍스트
 
@@ -89,7 +89,7 @@ Seoul metro, never miss a stop
 
 ### 키워드
 
-busan,incheon,daegu,daejeon,gwangju,gtx,arex,airport,train,transfer,station,tube,holiday,tourist
+busan,incheon,airport,arex,transit,travel,map,trip,guide,myeongdong,hongdae,alarm,station,train
 
 ### 프로모션 텍스트
 
@@ -164,7 +164,7 @@ https://m1zz.github.io/KORA/en/
 
 ### 키워드
 
-신분당선,경전철,안내방송,출구정보,지하철노선도,GTX,부산지하철,공항철도,수도권,막차,동해선,수인분당선,경의중앙선,대구지하철,인천지하철,대전지하철,subway,metro
+신분당선,경전철,안내방송,출구정보,지하철노선도,부산지하철,공항철도,수도권,동해선,수인분당선,경의중앙선,인천지하철,대전지하철,지하철알림,지하철도착,하차알람,도착알람,내릴역,지하철앱
 
 ### 프로모션 텍스트
 
@@ -239,7 +239,7 @@ https://m1zz.github.io/KORA/ko/
 
 ### 키워드
 
-大邱,京畿,空港鉄道,GTX,車内アナウンス,所要時間,下車,ソウル地下鉄,地下鉄アプリ,韓国地下鉄,韓国 交通,韓国観光,韓国旅行,韓国語,大田,到着,仁川,日本語,ハングル,路線図,メトロ,光州
+大邱,空港鉄道,車内アナウンス,所要時間,下車,ソウル地下鉄,韓国地下鉄,韓国 交通,韓国観光,仁川空港,釜山地下鉄,韓国路線図,ソウル路線図,韓国乗換,乗り過ごし防止,金浦空港,釜山旅行,韓国ガイド
 
 ### 프로모션 텍스트
 
@@ -389,7 +389,7 @@ https://m1zz.github.io/KORA/zh-Hans/
 
 ### 키워드
 
-旅遊,自由行,路線圖,路線,到站,即時,車站,仁川,大邱,光州,大田,京畿,機場鐵路,GTX,中文,韓文,交通,離線,大眾運輸,旅行,乘車,列車,遊客,攻略,站名,轉車,捷運,觀光,出口,換線
+韓國地鐵,首爾地鐵,釜山地鐵,韓國捷運,首爾捷運,釜山捷運,仁川機場,金浦機場,機場鐵路,韓國自由行,首爾自由行,釜山自由行,首爾旅遊,釜山旅遊,韓國交通,韓國旅遊,地鐵報站,大邱,車站,路線圖
 
 ### 프로모션 텍스트
 
