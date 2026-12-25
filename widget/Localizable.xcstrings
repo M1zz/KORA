@@ -78,7 +78,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Metroruter"
+            "value" : "Rutevejledning til metroen"
           }
         },
         "el" : {
@@ -102,7 +102,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "T-banevei"
+            "value" : "T-baneguide"
           }
         },
         "nl" : {
@@ -120,7 +120,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tunnelbanevägen"
+            "value" : "Vägvisning i tunnelbanan"
           }
         },
         "th" : {
@@ -160,7 +160,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Open the subway navigator in one tap."
+            "value" : "Open subway directions in one tap."
           }
         },
         "ja" : {
@@ -232,7 +232,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Åbn metroguiden med ét tryk."
+            "value" : "Åbn rutevejledningen til metroen med ét tryk."
           }
         },
         "el" : {
@@ -244,7 +244,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Avaa metro-opas yhdellä napautuksella."
+            "value" : "Avaa metroreitit yhdellä napautuksella."
           }
         },
         "id" : {
@@ -262,7 +262,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Open de metrogids met één tik."
+            "value" : "Open de metroroute met één tik."
           }
         },
         "pl" : {
@@ -274,13 +274,13 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Öppna tunnelbaneguiden med ett tryck."
+            "value" : "Öppna vägvisningen i tunnelbanan med ett tryck."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "เปิดตัวนำทางรถไฟใต้ดินได้ในแตะเดียว"
+            "value" : "เปิดการนำทางรถไฟใต้ดินได้ด้วยการแตะครั้งเดียว"
           }
         },
         "tr" : {
@@ -298,13 +298,13 @@
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Open the subway navigator in one tap."
+            "value" : "Open subway directions in one tap."
           }
         },
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "افتح دليل المترو بلمسة واحدة."
+            "value" : "يفتح إرشادات المترو بلمسة واحدة."
           }
         }
       }
@@ -386,7 +386,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Åbn metroruter"
+            "value" : "Åbn rutevejledning til metroen"
           }
         },
         "el" : {
@@ -410,7 +410,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Åpne T-banevei"
+            "value" : "Åpne T-baneguiden"
           }
         },
         "nl" : {
@@ -428,7 +428,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Öppna tunnelbanevägen"
+            "value" : "Öppna vägvisning i tunnelbanan"
           }
         },
         "th" : {

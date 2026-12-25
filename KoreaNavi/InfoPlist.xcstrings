@@ -195,13 +195,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "用相机对准站台指示牌或列车终点站显示屏，确认您乘坐的方向是否正确。画面仅在设备上处理，不会保存或发送。"
+            "value" : "用相机对准站台指示牌或列车终点站显示屏，确认你乘坐的方向是否正确。画面仅在设备上处理，不会保存或发送。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "用相機對準月台指示牌或列車終點站顯示幕，確認您搭乘的方向是否正確。畫面僅在裝置上處理，不會儲存或傳送。"
+            "value" : "用相機對準月台指示牌或列車終點站顯示幕，確認你搭乘的方向是否正確。畫面僅在裝置上處理，不會儲存或傳送。"
           }
         },
         "de" : {
@@ -237,7 +237,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Наведите камеру на указатель на платформе или табло поезда, чтобы проверить, в правильную ли сторону вы садитесь. Изображение обрабатывается только на устройстве и не сохраняется и не передаётся."
+            "value" : "Наведите камеру на указатель на платформе или табло поезда, чтобы проверить, в правильную ли сторону вы садитесь. Изображение обрабатывается только на устройстве, не сохраняется и не передаётся."
           }
         },
         "cs" : {
@@ -261,7 +261,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Suuntaa kamera laiturin kylttiin tai junan määränpääkylttiin, niin näet, nouseeko oikeaan suuntaan menevään junaan. Kuvat käsitellään vain laitteessa, eikä niitä tallenneta tai lähetetä."
+            "value" : "Suuntaa kamera laiturin kylttiin tai junan määränpääkylttiin, niin näet, oletko nousemassa oikeaan suuntaan menevään junaan. Kuvat käsitellään vain laitteessa, eikä niitä tallenneta tai lähetetä."
           }
         },
         "id" : {
@@ -345,25 +345,25 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "현재 위치에서 가장 가까운 지하철 역을 찾고, 탑승 중 지금 어느 역인지 확인하기 위해 위치 정보를 사용합니다."
+            "value" : "현재 위치에서 가장 가까운 지하철역을 찾고, 탑승 중 지금 어느 역인지 확인하기 위해 위치 정보를 사용합니다."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "用于查找离您最近的地铁站，并在乘车时确认您所在的车站。"
+            "value" : "用于查找离你最近的地铁站，并在乘车时确认你所在的车站。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "用於尋找離您最近的地鐵站，並在搭乘時確認您所在的車站。"
+            "value" : "用於尋找離你最近的地鐵站，並在搭乘時確認你所在的車站。"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Damit findest du die nächste U-Bahn-Station und siehst während der Fahrt, an welcher Station du bist."
+            "value" : "Damit findest du die nächstgelegene U-Bahn-Station und siehst während der Fahrt, an welcher Station du bist."
           }
         },
         "es" : {
@@ -393,7 +393,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Нужна, чтобы найти ближайшую станцию метро и понимать, на какой станции вы находитесь во время поездки."
+            "value" : "Геопозиция нужна, чтобы найти ближайшую станцию метро и понимать, на какой станции вы находитесь во время поездки."
           }
         },
         "cs" : {
@@ -417,7 +417,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Käytetään lähimmän metroaseman löytämiseen ja sen näyttämiseen, millä asemalla olet matkan aikana."
+            "value" : "Sijaintia käytetään lähimmän metroaseman löytämiseen ja sen tarkistamiseen, millä asemalla olet matkan aikana."
           }
         },
         "id" : {
@@ -441,7 +441,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Służy do znalezienia najbliższej stacji metra i pokazania, na jakiej stacji jesteś podczas jazdy."
+            "value" : "Lokalizacja służy do znalezienia najbliższej stacji metra i sprawdzenia, na jakiej stacji jesteś podczas jazdy."
           }
         },
         "sv" : {
@@ -477,7 +477,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "لإيجاد أقرب محطة مترو إليك ومعرفة المحطة التي أنت فيها أثناء الرحلة."
+            "value" : "يُستخدم موقعك لإيجاد أقرب محطة مترو إليك ومعرفة المحطة التي أنت فيها أثناء الرحلة."
           }
         }
       }
@@ -507,13 +507,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "识别车厢广播，准确告诉您当前车站以及开门方向。语音仅在设备上处理，不会保存或发送。"
+            "value" : "识别车厢广播，准确告诉你当前车站以及开门方向。语音仅在设备上处理，不会保存或发送。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "辨識車廂廣播，準確告訴您目前車站以及開門方向。語音僅在裝置上處理，不會儲存或傳送。"
+            "value" : "辨識車廂廣播，準確告訴你目前車站以及開門方向。語音僅在裝置上處理，不會儲存或傳送。"
           }
         },
         "de" : {
@@ -549,7 +549,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Распознаёт объявления в вагоне, чтобы подтвердить текущую станцию и сторону выхода. Звук обрабатывается только на устройстве и не сохраняется и не передаётся."
+            "value" : "Микрофон нужен, чтобы распознавать объявления в вагоне и подтверждать текущую станцию и сторону выхода. Звук обрабатывается только на устройстве, не сохраняется и не передаётся."
           }
         },
         "cs" : {
@@ -561,7 +561,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lytter til udkaldene i toget for at bekræfte den nuværende station og hvilken side dørene åbner i. Lyden behandles kun på din enhed og bliver aldrig gemt eller sendt."
+            "value" : "Lytter til højttalerudkaldene i toget for at bekræfte den nuværende station og hvilken side dørene åbner i. Lyden behandles kun på din enhed og bliver aldrig gemt eller sendt."
           }
         },
         "el" : {
@@ -585,7 +585,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lytter til annonseringene i toget for å bekrefte nåværende stasjon og hvilken side dørene åpnes på. Lyden behandles bare på enheten og blir aldri lagret eller sendt."
+            "value" : "Lytter til høyttalermeldingene i toget for å bekrefte nåværende stasjon og hvilken side dørene åpnes på. Lyden behandles bare på enheten og blir aldri lagret eller sendt."
           }
         },
         "nl" : {
@@ -597,7 +597,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Słucha komunikatów w wagonie, by potwierdzić bieżącą stację i stronę wyjścia. Dźwięk jest przetwarzany tylko na urządzeniu i nigdy nie jest zapisywany ani wysyłany."
+            "value" : "Mikrofon służy do rozpoznawania komunikatów w wagonie, by potwierdzić bieżącą stację i stronę wyjścia. Dźwięk jest przetwarzany tylko na urządzeniu i nigdy nie jest zapisywany ani wysyłany."
           }
         },
         "sv" : {
@@ -705,13 +705,13 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "С помощью акселерометра определяет отправление и остановки поезда, чтобы текущая станция в поездке была точной."
+            "value" : "По данным акселерометра приложение определяет отправление и остановки поезда, чтобы текущая станция в поездке была точной."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pomocí akcelerometru rozpozná rozjezd a zastavení vlaku, aby aktuální stanice během jízdy odpovídala."
+            "value" : "Pomocí akcelerometru rozpozná rozjezd a zastavení vlaku, aby se během jízdy zobrazovala správná stanice."
           }
         },
         "da" : {
@@ -753,7 +753,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Za pomocą akcelerometru wykrywa ruszanie i zatrzymywanie się pociągu, by bieżąca stacja była dokładna podczas jazdy."
+            "value" : "Dane z akcelerometru pozwalają wykryć ruszanie i zatrzymywanie się pociągu, by podczas jazdy poprawnie wskazywać bieżącą stację."
           }
         },
         "sv" : {
@@ -861,7 +861,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Распознаёт названия станций в объявлениях в вагоне. Распознавание полностью выполняется на устройстве."
+            "value" : "Распознавание речи нужно, чтобы узнавать названия станций в объявлениях в вагоне. Оно полностью выполняется на устройстве."
           }
         },
         "cs" : {
@@ -873,7 +873,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Genkender stationsnavne i udkaldene i toget. Genkendelsen sker udelukkende på din enhed."
+            "value" : "Genkender stationsnavne i højttalerudkaldene i toget. Genkendelsen sker udelukkende på din enhed."
           }
         },
         "el" : {
@@ -897,7 +897,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gjenkjenner stasjonsnavn i annonseringene i toget. Gjenkjenningen skjer helt på enheten."
+            "value" : "Gjenkjenner stasjonsnavn i høyttalermeldingene i toget. Gjenkjenningen skjer helt på enheten."
           }
         },
         "nl" : {
@@ -909,7 +909,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rozpoznaje nazwy stacji w komunikatach w wagonie. Rozpoznawanie odbywa się w całości na urządzeniu."
+            "value" : "Rozpoznawanie mowy służy do wykrywania nazw stacji w komunikatach w wagonie. Odbywa się w całości na urządzeniu."
           }
         },
         "sv" : {
@@ -945,7 +945,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "للتعرّف على أسماء المحطات في إعلانات القطار. يجري التعرّف كله على جهازك."
+            "value" : "يُستخدم التعرّف على الكلام لمعرفة أسماء المحطات في إعلانات القطار. تجري المعالجة كلها على جهازك."
           }
         }
       }

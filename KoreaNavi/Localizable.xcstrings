@@ -314,7 +314,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Öffnet die Route von der nächsten Station zur gewählten Station."
+            "value" : "Öffnet die Route von der nächstgelegenen zur gewählten Station."
           }
         },
         "el" : {
@@ -350,7 +350,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Membuka rute dari stasiun terdekat ke stasiun pilihan Anda."
+            "value" : "Membuka rute dari stasiun terdekat ke stasiun pilihanmu."
           }
         },
         "it" : {
@@ -404,7 +404,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Öppnar vägen från närmaste station till den du väljer."
+            "value" : "Öppnar vägbeskrivningen från närmaste station till den du väljer."
           }
         },
         "th" : {
@@ -522,7 +522,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mål"
+            "value" : "Reisemål"
           }
         },
         "nl" : {
@@ -552,7 +552,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Destination"
+            "value" : "Resmål"
           }
         },
         "th" : {
@@ -758,7 +758,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nächste Station"
+            "value" : "Nächstgelegene Station"
           }
         },
         "el" : {
@@ -906,7 +906,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nennt dir die nächste U-Bahn-Station."
+            "value" : "Nennt dir die nächstgelegene U-Bahn-Station."
           }
         },
         "el" : {
@@ -1026,7 +1026,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "告訴你離你最近的捷運站。"
+            "value" : "告訴你離你最近的地鐵站。"
           }
         },
         "ar" : {
@@ -1202,7 +1202,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die nächste Station ist %1$@, %2$lld m entfernt."
+            "value" : "Die nächstgelegene Station ist %1$@, %2$lld m entfernt."
           }
         },
         "el" : {
@@ -1256,7 +1256,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "가장 가까운 역은 %1$@이에요. %2$lldm 떨어져 있어요."
+            "value" : "가장 가까운 역은 %1$@, %2$lldm 떨어져 있어요."
           }
         },
         "nb" : {
@@ -1351,7 +1351,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die Station, zu der du willst. Ihr Name funktioniert in jeder Sprache der App."
+            "value" : "Die Station, zu der du willst. Du kannst den Namen in jeder Sprache sagen, die die App unterstützt."
           }
         },
         "el" : {
@@ -1387,7 +1387,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Stasiun tujuan Anda. Namanya bisa disebut dalam bahasa apa pun yang didukung app."
+            "value" : "Stasiun tujuanmu. Namanya bisa disebut dalam bahasa apa pun yang didukung aplikasi."
           }
         },
         "it" : {
@@ -1417,7 +1417,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Het station waar je heen gaat. De naam werkt in elke taal van de app."
+            "value" : "Het station waar je heen gaat. Je kunt de naam zeggen in elke taal die de app ondersteunt."
           }
         },
         "pl" : {
@@ -1465,7 +1465,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "要去的车站。用 App 支持的任何语言说出站名都能找到。"
+            "value" : "要去的车站。用应用支持的任何语言说出站名都能找到。"
           }
         },
         "zh-Hant" : {
@@ -1493,13 +1493,13 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jeg ved endnu ikke, hvor du er. Åbn Korea Navi, og tillad lokalitet."
+            "value" : "Jeg ved endnu ikke, hvor du er. Åbn Korea Navi én gang, og giv adgang til din lokalitet."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ich weiß noch nicht, wo du bist. Öffne Korea Navi einmal und erlaube den Standort."
+            "value" : "Ich weiß noch nicht, wo du bist. Öffne Korea Navi einmal und erlaube den Standortzugriff."
           }
         },
         "el" : {
@@ -1535,7 +1535,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lokasi Anda belum diketahui. Buka Korea Navi sekali dan izinkan lokasi."
+            "value" : "Lokasi kamu belum diketahui. Buka Korea Navi sekali dan izinkan lokasi."
           }
         },
         "it" : {
@@ -1565,13 +1565,13 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ik weet nog niet waar je bent. Open Korea Navi en sta locatie toe."
+            "value" : "Ik weet nog niet waar je bent. Open Korea Navi één keer en sta locatietoegang toe."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nie wiem jeszcze, gdzie jesteś. Otwórz Korea Navi i zezwól na lokalizację."
+            "value" : "Nie wiem jeszcze, gdzie jesteś. Otwórz raz Korea Navi i zezwól na dostęp do lokalizacji."
           }
         },
         "pt-BR" : {
@@ -1583,13 +1583,13 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Пока не знаю, где вы. Откройте Korea Navi и разрешите доступ к геопозиции."
+            "value" : "Пока не знаю, где вы. Откройте Korea Navi один раз и разрешите доступ к геопозиции."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jag vet inte var du är än. Öppna Korea Navi och tillåt plats."
+            "value" : "Jag vet inte var du är än. Öppna Korea Navi en gång och tillåt platsåtkomst."
           }
         },
         "th" : {
@@ -1601,7 +1601,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Henüz neredesin bilmiyorum. Korea Navi’yı bir kez aç ve konuma izin ver."
+            "value" : "Henüz nerede olduğunu bilmiyorum. Korea Navi’yi bir kez aç ve konuma izin ver."
           }
         },
         "vi" : {
@@ -1654,7 +1654,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sie sind schon an dieser Station."
+            "value" : "Du bist schon an dieser Station."
           }
         },
         "el" : {
@@ -1690,7 +1690,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anda sudah di stasiun itu."
+            "value" : "Kamu sudah di stasiun itu."
           }
         },
         "it" : {
@@ -1869,7 +1869,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ik vond geen metroroute daarheen."
+            "value" : "Ik heb geen metroroute daarheen gevonden."
           }
         },
         "pl" : {
@@ -1893,7 +1893,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hittade ingen tunnelbanerutt dit."
+            "value" : "Jag hittade ingen tunnelbanerutt dit."
           }
         },
         "th" : {
@@ -1911,7 +1911,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Không tìm thấy tuyến tàu điện ngầm đến đó."
+            "value" : "Không tìm thấy lộ trình tàu điện ngầm đến đó."
           }
         },
         "zh-Hans" : {
@@ -1923,7 +1923,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "找不到去那裡的捷運路線。"
+            "value" : "找不到去那裡的地鐵路線。"
           }
         }
       }
@@ -2244,13 +2244,13 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fortæller, om hvor mange minutter næste tog mod den valgte station kommer."
+            "value" : "Fortæller, hvor mange minutter der er til næste tog mod den valgte station."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sagt Ihnen, in wie vielen Minuten der nächste Zug zur gewählten Station kommt."
+            "value" : "Sagt dir, in wie vielen Minuten der nächste Zug zur gewählten Station kommt."
           }
         },
         "el" : {
@@ -2262,7 +2262,7 @@
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tells you how many minutes until the next train toward the station you choose."
+            "value" : "Tells you how many minutes until the next train towards the station you choose."
           }
         },
         "es" : {
@@ -2286,7 +2286,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Memberi tahu berapa menit lagi kereta berikutnya menuju stasiun pilihan Anda tiba."
+            "value" : "Memberi tahu berapa menit lagi kereta berikutnya menuju stasiun pilihanmu tiba."
           }
         },
         "it" : {
@@ -2340,7 +2340,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Berättar om hur många minuter nästa tåg mot den valda stationen kommer."
+            "value" : "Talar om hur många minuter det är till nästa tåg mot den valda stationen."
           }
         },
         "th" : {
@@ -2399,7 +2399,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Von"
+            "value" : "Startstation"
           }
         },
         "el" : {
@@ -2477,7 +2477,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Partida"
+            "value" : "Origem"
           }
         },
         "ru" : {
@@ -2793,7 +2793,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "รถไฟขบวนถัดไปไป ${station}"
+            "value" : "รถไฟขบวนถัดไปที่ไป ${station}"
           }
         },
         "tr" : {
@@ -2828,7 +2828,53 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "في %1$@، يصل قطار %2$@ التالي المتجه إلى %3$@ بعد %4$lld دقيقة."
+            "value" : "في %1$@، يصل قطار %2$@ التالي المتجه إلى %3$@ بعد %#@minutes@."
+          },
+          "substitutions" : {
+            "minutes" : {
+              "argNum" : 4,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "few" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg دقائق"
+                    }
+                  },
+                  "many" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg دقيقة"
+                    }
+                  },
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "دقيقة واحدة"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg دقيقة"
+                    }
+                  },
+                  "two" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "دقيقتين"
+                    }
+                  },
+                  "zero" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "أقل من دقيقة"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "cs" : {
@@ -2858,7 +2904,7 @@
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "At %@, the next %@ train toward %@ comes in %lld min."
+            "value" : "At %@, the next %@ train towards %@ comes in %lld min."
           }
         },
         "es" : {
@@ -2870,13 +2916,13 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Asemalle %1$@ tulee seuraava %2$@-juna suuntaan %3$@ %4$lld min päästä."
+            "value" : "Asema %1$@, %2$@: seuraava juna suuntaan %3$@ tulee %4$lld min päästä."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "À %1$@, le prochain train de la %2$@ vers %3$@ arrive dans %4$lld min."
+            "value" : "À %1$@, le prochain train (%2$@) vers %3$@ arrive dans %4$lld min."
           }
         },
         "id" : {
@@ -2894,7 +2940,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@から%2$@の%3$@行きが%4$lld分後に来ます。"
+            "value" : "%1$@には、%2$@の%3$@行きが%4$lld分後に来ます。"
           }
         },
         "ko" : {
@@ -2918,7 +2964,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Na stacji %1$@ następny pociąg %2$@ w kierunku %3$@ przyjedzie za %4$lld min."
+            "value" : "Na stacji %1$@ następny pociąg (%2$@) w kierunku %3$@ przyjedzie za %4$lld min."
           }
         },
         "pt-BR" : {
@@ -2954,7 +3000,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tại %1$@, chuyến %2$@ kế tiếp hướng %3$@ sẽ đến sau %4$lld phút."
+            "value" : "Tại %1$@, chuyến tàu kế tiếp của %2$@ hướng %3$@ sẽ đến sau %4$lld phút."
           }
         },
         "zh-Hans" : {
@@ -3001,7 +3047,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ειδοποίησέ με να κατέβω"
+            "value" : "Ειδοποίηση αποβίβασης"
           }
         },
         "en-GB" : {
@@ -3067,7 +3113,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Powiadom o wysiadaniu"
+            "value" : "Powiadom, kiedy wysiąść"
           }
         },
         "pt-BR" : {
@@ -3097,7 +3143,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "İneceğim yeri haber ver"
+            "value" : "İneceğim zaman haber ver"
           }
         },
         "vi" : {
@@ -3138,13 +3184,13 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sig det, når du er steget på toget. Turen guides, og du får besked før din station."
+            "value" : "Sig det, når du er steget på toget. Appen guider dig undervejs og giver besked før din station."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sagen Sie das, sobald Sie im Zug sitzen. Die Fahrt wird begleitet, und vor Ihrer Station werden Sie erinnert."
+            "value" : "Sag das, sobald du im Zug sitzt. Die Fahrt wird begleitet, und vor deiner Station wirst du erinnert."
           }
         },
         "el" : {
@@ -3168,7 +3214,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sano tämä junassa. Matka opastetaan, ja saat muistutuksen ennen pysäkkiäsi."
+            "value" : "Sano tämä junassa. Matka opastetaan, ja saat muistutuksen ennen asemaasi."
           }
         },
         "fr" : {
@@ -3180,7 +3226,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ucapkan setelah Anda naik kereta. Perjalanan dipandu dan Anda diingatkan sebelum stasiun tujuan."
+            "value" : "Ucapkan setelah kamu naik kereta. Perjalanan dipandu dan kamu diingatkan sebelum stasiun tujuan."
           }
         },
         "it" : {
@@ -3204,7 +3250,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Si dette når du har gått på toget. Turen guides, og du får beskjed før stoppet ditt."
+            "value" : "Si dette når du har gått på toget. Du får veiledning underveis og beskjed før du skal av."
           }
         },
         "nl" : {
@@ -3216,7 +3262,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Powiedz to, gdy wsiądziesz do pociągu. Poprowadzi przejazd i powiadomi przed twoją stacją."
+            "value" : "Powiedz to, gdy wsiądziesz do pociągu. Aplikacja poprowadzi cię trasą i powiadomi przed twoją stacją."
           }
         },
         "pt-BR" : {
@@ -3228,13 +3274,13 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Скажите это, когда сядете в поезд. Приложение поведёт поездку и предупредит перед вашей станцией."
+            "value" : "Скажите это, когда сядете в поезд. Приложение будет следить за поездкой и предупредит перед вашей станцией."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Säg det när du har gått på tåget. Resan guidas och du får en påminnelse före din station."
+            "value" : "Säg det när du har gått på tåget. Appen guidar dig under resan och säger till före din station."
           }
         },
         "th" : {
@@ -3258,13 +3304,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "上车后再说。会为你导航，并在下车站前提醒你。"
+            "value" : "请在上车后说出这句话。会为你导航，并在到达下车站前提醒你。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "上車後再說。會為你導航，並在下車站前提醒你。"
+            "value" : "請在上車後說出這句話。會為你導航，並在到達下車站前提醒你。"
           }
         }
       }
@@ -3293,7 +3339,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wo steigen Sie aus?"
+            "value" : "Wo steigst du aus?"
           }
         },
         "el" : {
@@ -3448,7 +3494,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ειδοποίησέ με στο ${station}"
+            "value" : "Ειδοποίηση αποβίβασης στο ${station}"
           }
         },
         "en-GB" : {

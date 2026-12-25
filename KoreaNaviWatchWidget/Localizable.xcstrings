@@ -133,7 +133,7 @@
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Không có chuyến đi nào"
+            "value": "Bạn chưa lên tàu"
           }
         },
         "zh-Hans": {
@@ -288,7 +288,7 @@
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cho biết còn bao nhiêu ga nữa thì đến chỗ xuống."
+            "value": "Cho biết còn bao nhiêu ga nữa thì đến ga cần xuống."
           }
         },
         "zh-Hans": {
