@@ -790,6 +790,11 @@ struct SubwayNavigatorView: View {
         }
     }
 
+    /// 손잡이를 읽는 방향으로 민 거리. 아랍어에서는 손잡이가 오른쪽에서 출발해 왼쪽으로 간다.
+    private func forwardPull(_ v: DragGesture.Value) -> CGFloat {
+        layoutDirection == .rightToLeft ? -v.translation.width : v.translation.width
+    }
+
     @ViewBuilder
     private func boardSlider(seg: JourneySegment, j: TransferJourney) -> some View {
         let thumbW: CGFloat = 60
@@ -816,7 +821,7 @@ struct SubwayNavigatorView: View {
                     .gesture(
                         DragGesture(minimumDistance: 4)
                             .onChanged { v in
-                                let clamped = min(max(0, v.translation.width), maxX)
+                                let clamped = min(max(0, forwardPull(v)), maxX)
                                 boardDragOffset = clamped
                                 let newPhase = Int(clamped / maxX * 4)
                                 if newPhase != boardHapticPhase {
@@ -879,7 +884,7 @@ struct SubwayNavigatorView: View {
                     .gesture(
                         DragGesture(minimumDistance: 4)
                             .onChanged { v in
-                                let clamped = min(max(0, v.translation.width), maxX)
+                                let clamped = min(max(0, forwardPull(v)), maxX)
                                 transferDragOffset = clamped
                                 let newPhase = Int(clamped / maxX * 4)
                                 if newPhase != transferHapticPhase {
@@ -941,7 +946,7 @@ struct SubwayNavigatorView: View {
                     .gesture(
                         DragGesture(minimumDistance: 4)
                             .onChanged { v in
-                                let clamped = min(max(0, v.translation.width), maxX)
+                                let clamped = min(max(0, forwardPull(v)), maxX)
                                 alightDragOffset = clamped
                                 let newPhase = Int(clamped / maxX * 4)
                                 if newPhase != alightHapticPhase {
