@@ -1115,10 +1115,11 @@ struct SubwayNavigatorView: View {
                 ))
             } else {
                 VStack(spacing: 18) {
-                    // "X호선 ○○행" — the line + bound-for sign to match against
-                    // the platform's destination indicator before boarding.
+                    // "○○행" — the bound-for sign to match against the platform's
+                    // destination indicator before boarding. The line itself is the
+                    // big badge just below, so it isn't repeated here.
                     rideStatusHeader(icon: "clock.fill", status: preBoardingStatusLabel,
-                                     direction: lineDirectionLabel(seg: seg, terminus: displayedTerminus),
+                                     direction: directionLabel(terminus: displayedTerminus),
                                      color: seg.line.color)
 
                     if let nk = nextKo {
@@ -1170,9 +1171,9 @@ struct SubwayNavigatorView: View {
         .simultaneousGesture(pageSwipeGesture(in: j))
     }
 
-    /// Status pill above a ride block: "⏱ 탑승 전 · 4호선 사당행". Short labels
-    /// share one row; when the line name + direction is too long (Latin-script
-    /// languages, named lines like AREX) the direction drops to its own full-width
+    /// Status pill above a ride block: "⏱ 탑승 전 · 사당행". Short labels
+    /// share one row; when the direction is too long (Latin-script
+    /// languages) the direction drops to its own full-width
     /// row instead of being truncated, and the status never wraps mid-phrase.
     private func rideStatusHeader(icon: String, status: String, direction: String, color: Color) -> some View {
         let statusRow = HStack(spacing: 8) {
@@ -2654,9 +2655,8 @@ struct SubwayNavigatorView: View {
         NavLoc.preBoardingStatus.resolved(displayLanguage)
     }
 
-    /// Compact "line + bound-for" sign, e.g. "4호선 사당행", shown on the
-    /// pre-boarding status row so the rider can match it to the platform's
-    /// destination indicator.
+    /// Compact "line + bound-for" sign, e.g. "4호선 사당행", titling the train
+    /// the rider is on, the sign band and the camera scanner.
     private func lineDirectionLabel(seg: JourneySegment, terminus: String) -> String {
         let dir = directionLabel(terminus: terminus)
         // Named lines (GTX-A, 경춘선, 부산 1호선 …) don't read as "N号線" —
