@@ -164,7 +164,7 @@ extension MetroLineData {
         "동묘앞":      .init(ja: "トンミョアプ",           en: "Dongmyo"),
         "동대문":      .init(ja: "トンデムン",            en: "Dongdaemun"),
         "종각":        .init(ja: "チョンガク",            en: "Jongak"),
-        "서울역":      .init(ja: "ソウルヨク",            en: "Seoul Station"),
+        "서울역":      .init(ja: "ソウル駅",             en: "Seoul Station"),
         "남영":        .init(ja: "ナミョン",              en: "Namyeong"),
         "용산":        .init(ja: "ヨンサン",              en: "Yongsan"),
         "노량진":      .init(ja: "ノリャンジン",           en: "Noryangjin"),
