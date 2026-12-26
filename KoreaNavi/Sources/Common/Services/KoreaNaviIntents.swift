@@ -280,6 +280,7 @@ struct KoreaNaviShortcuts: AppShortcutsProvider {
         AppShortcut(
             intent: KoreaNaviRouteIntent(),
             phrases: [
+                "How do I get to the station with \(.applicationName)",
                 "Route to \(\.$station) with \(.applicationName)",
                 "Get subway directions with \(.applicationName)"
             ],
@@ -289,6 +290,7 @@ struct KoreaNaviShortcuts: AppShortcutsProvider {
         AppShortcut(
             intent: KoreaNaviNextTrainIntent(),
             phrases: [
+                "How long until the next train in \(.applicationName)",
                 "Next train to \(\.$station) with \(.applicationName)",
                 "When is the next train in \(.applicationName)"
             ],
@@ -298,6 +300,7 @@ struct KoreaNaviShortcuts: AppShortcutsProvider {
         AppShortcut(
             intent: KoreaNaviAlightAlertIntent(),
             phrases: [
+                "Let me know when it’s my stop with \(.applicationName)",
                 "Alert me at \(\.$station) with \(.applicationName)",
                 "Tell me when to get off with \(.applicationName)"
             ],
@@ -307,6 +310,7 @@ struct KoreaNaviShortcuts: AppShortcutsProvider {
         AppShortcut(
             intent: KoreaNaviNearestStationIntent(),
             phrases: [
+                "Which station is closest to me in \(.applicationName)",
                 "\(.applicationName) nearest station",
                 "Find the nearest station with \(.applicationName)"
             ],
