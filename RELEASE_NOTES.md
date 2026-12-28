@@ -5,6 +5,133 @@ DeployBar 가 배포할 때 이 파일의 `## <버전>` 절을 읽어 간다.
 언어마다 `### ...` 제목에 언어 이름이 들어 있고, 코드 블록 안의 글만 올라간다.
 코드 블록 안은 한 줄에 한 문장, 이모지나 마크다운 기호 없이 평문으로 쓴다.
 
+## 2026.53.1
+
+### App Store (en-US)
+
+Ask Siri in more natural ways
+Wording reads more naturally throughout
+
+### App Store (en-GB)
+
+Ask Siri in more natural ways
+Wording reads more naturally throughout
+
+### 앱스토어 (한국어)
+
+Siri에게 더 편한 말로 부탁할 수 있어요
+문구를 더 자연스럽게 다듬었어요
+
+### App Store (ja)
+
+Siriにもっと自然な言い方で頼めます
+表示の言葉をより自然に整えました
+
+### App Store (zh-Hans)
+
+可以用更自然的说法让 Siri 帮忙
+界面文字更自然、更好读
+
+### App Store (zh-Hant)
+
+可以用更自然的說法請 Siri 幫忙
+介面文字更自然、更好讀
+
+### App Store (German)
+
+Bitte Siri mit natürlicheren Sätzen
+Texte in der App klingen jetzt natürlicher
+
+### App Store (Spanish)
+
+Pídeselo a Siri con frases más naturales
+Los textos ahora suenan más naturales
+
+### App Store (French)
+
+Parlez à Siri plus naturellement
+Des textes plus naturels dans toute l'app
+
+### App Store (Italian)
+
+Chiedi a Siri con frasi più naturali
+Testi più naturali in tutta l'app
+
+### App Store (pt-BR)
+
+Peça à Siri com frases mais naturais
+Textos mais naturais em todo o app
+
+### App Store (Russian)
+
+Просите Siri более естественными фразами
+Тексты в приложении стали естественнее
+
+### App Store (Czech)
+
+Řekněte si Siri přirozenějšími větami
+Texty v aplikaci znějí přirozeněji
+
+### App Store (Danish)
+
+Spørg Siri med mere naturlige sætninger
+Teksterne i appen lyder mere naturlige
+
+### App Store (Greek)
+
+Μιλήστε στο Siri με πιο φυσικές φράσεις
+Πιο φυσικά κείμενα σε όλη την εφαρμογή
+
+### App Store (Finnish)
+
+Pyydä Siriltä luontevammilla lauseilla
+Sovelluksen tekstit ovat luontevampia
+
+### App Store (Indonesian)
+
+Minta ke Siri dengan kalimat lebih alami
+Teks di aplikasi kini terasa lebih alami
+
+### App Store (Norwegian Bokmål)
+
+Spør Siri med mer naturlige setninger
+Tekstene i appen er mer naturlige
+
+### App Store (Dutch)
+
+Vraag het Siri met natuurlijkere zinnen
+Teksten in de app lezen nu natuurlijker
+
+### App Store (Polish)
+
+Poproś Siri bardziej naturalnymi słowami
+Teksty w aplikacji brzmią naturalniej
+
+### App Store (Swedish)
+
+Be Siri med mer naturliga fraser
+Texterna i appen låter mer naturliga
+
+### App Store (Thai)
+
+สั่ง Siri ด้วยคำพูดที่เป็นธรรมชาติขึ้น
+ปรับข้อความในแอปให้อ่านเป็นธรรมชาติขึ้น
+
+### App Store (Turkish)
+
+Siri'den daha doğal cümlelerle isteyin
+Uygulamadaki metinler artık daha doğal
+
+### App Store (Vietnamese)
+
+Nhờ Siri bằng những câu nói tự nhiên hơn
+Câu chữ trong ứng dụng tự nhiên hơn
+
+### App Store (Arabic)
+
+اطلب من Siri بعبارات أكثر طبيعية
+نصوص التطبيق أصبحت أكثر سلاسة
+
 ## 2026.52.2
 
 ### App Store (en-US)
