@@ -54,6 +54,25 @@ struct KoreaNaviPaywallView: View {
         }
     }
 
+    // MARK: - 들어온 문턱
+
+    /// 들어온 문턱에 맞는 혜택의 아이콘(`NavLoc.proBenefits` 의 열쇠).
+    /// 요금 · 캐리어 · 막차 · 출구에서 왔으면 그 혜택을, 탑승 · 도착 · 설정에서 왔으면 nil.
+    private var entryIcon: String? {
+        switch reason {
+        case "exit_guide": return "door.right.hand.open"
+        case "last_train": return "moon.stars.fill"
+        case "luggage": return "suitcase.rolling.fill"
+        case "fare": return "wonsign.circle.fill"
+        default: return nil
+        }
+    }
+
+    /// 머리말 아래 한 줄. 방금 누른 것이 무엇을 해 주는지를 먼저 말하고, 아니면 늘 하던 말.
+    private var entrySubtitle: NavLoc {
+        NavLoc.proBenefits.first { $0.icon == entryIcon }?.text ?? NavLoc.proSubtitle
+    }
+
     // MARK: - 섹션
 
     private var header: some View {
@@ -69,7 +88,7 @@ struct KoreaNaviPaywallView: View {
                 .multilineTextAlignment(.center)
                 .foregroundStyle(KoreaNaviTheme.labelPrimary)
             // "Korea Navi Pro" 같은 상품 이름이 두 줄로 갈라지지 않게 (띄어쓰기 없는 일본어·중국어에서 특히).
-            Text(NavLoc.proSubtitle.resolved(lang).replacingOccurrences(of: " Pro", with: "\u{00A0}Pro").replacingOccurrences(of: "Korea Navi", with: "Korea\u{00A0}Navi"))
+            Text(entrySubtitle.resolved(lang).replacingOccurrences(of: " Pro", with: "\u{00A0}Pro").replacingOccurrences(of: "Korea Navi", with: "Korea\u{00A0}Navi"))
                 .font(.callout)
                 .multilineTextAlignment(.center)
                 .foregroundStyle(KoreaNaviTheme.labelSecondary)
@@ -78,7 +97,8 @@ struct KoreaNaviPaywallView: View {
 
     private var benefits: some View {
         VStack(alignment: .leading, spacing: 16) {
-            ForEach(NavLoc.proBenefits, id: \.icon) { benefitRow($0.icon, $0.text) }
+            // 머리말이 이미 말한 혜택(들어온 문턱)은 목록에서 한 번 더 말하지 않는다.
+            ForEach(NavLoc.proBenefits.filter { $0.icon != entryIcon }, id: \.icon) { benefitRow($0.icon, $0.text) }
             benefitRow("infinity", NavLoc.proBenefitOneTime)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
