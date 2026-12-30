@@ -215,6 +215,9 @@ struct SubwayNavigatorView: View {
         // 접혀 있거나 보통 아이폰이면 지금 화면 그대로다 (LeeoKit Fold).
         FoldSplitView {
             navigatorBody
+                // 피사계 심도: 역 고르기 · 설정 시트가 뜬 동안 출발 · 도착 화면이 뒤로 물러난다.
+                // 길 안내 중이거나 펼친 화면(옆에 지도가 선다)에서는 걸지 않는다.
+                .leeoDepth(!journeyConfirmed && !fold.isUnfolded && (showFromPicker || showToPicker || showLanguagePicker))
         } result: {
             foldResultPane
                 .environment(\.foldLayout, .single)
