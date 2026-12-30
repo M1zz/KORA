@@ -4526,6 +4526,13 @@ struct LanguagePickerSheet: View {
                         Label(NavLoc.onboardingReplay.resolved(sheetLang), systemImage: "questionmark.circle")
                     }
                     .foregroundStyle(KoreaNaviTheme.labelPrimary)
+                    NavigationLink {
+                        FirstRideGuideView(lang: sheetLang)
+                    } label: {
+                        Label(NavLoc.firstRideTitle.resolved(sheetLang), systemImage: "tram.fill")
+                    }
+                    .foregroundStyle(KoreaNaviTheme.labelPrimary)
+                    .accessibilityIdentifier("settings.firstRide")
                     if !KoreaNaviWhatsNew.currentItems.isEmpty {
                         Button {
                             showWhatsNew = true

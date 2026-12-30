@@ -26,6 +26,21 @@ final class KoreaNaviSpecTests: XCTestCase {
     }
 }
 
+final class FirstRideGuideTests: XCTestCase {
+    /// 안내는 여섯 단계이고, 제목과 단계 문구가 모든 언어에 채워져 있다.
+    func testSixStepsFilledInEveryLanguage() {
+        XCTAssertEqual(FirstRideGuide.steps.count, 6)
+        XCTAssertEqual(Set(FirstRideGuide.steps.map(\.id)).count, 6)
+        let texts = [NavLoc.firstRideTitle] + FirstRideGuide.steps.flatMap { [$0.title, $0.detail] }
+        for lang in StationLanguage.allCases {
+            for text in texts {
+                let value = text.resolved(lang).trimmingCharacters(in: .whitespacesAndNewlines)
+                XCTAssertFalse(value.isEmpty, "\(lang) \(text.ko)")
+            }
+        }
+    }
+}
+
 final class RouteFindingTests: XCTestCase {
     func testDirectRouteOnOneLine() throws {
         // 2호선 한 줄: 홍대입구 → 강남

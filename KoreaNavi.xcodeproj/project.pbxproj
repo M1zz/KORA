@@ -67,6 +67,7 @@
 		AAAT3 /* attractions.json in Resources */ = {isa = PBXBuildFile; fileRef = AAAT4 /* attractions.json */; };
 		AAMP1 /* KoreaNaviStationMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAMP2 /* KoreaNaviStationMapView.swift */; };
 		B28BC43FCA7E3ADCCCD4EB7A /* WhatsNewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8B0BC9C834088B328FF6507 /* WhatsNewView.swift */; };
+		F1257A1DE0000000000000A2 /* FirstRideGuideView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1257A1DE0000000000000A1 /* FirstRideGuideView.swift */; };
 		C62E585A5BD40DD03A69611E /* KoreaNaviSpec.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53D94BF998F4FA289367D996 /* KoreaNaviSpec.swift */; };
 		D1286038A08AD446436B2949 /* LeeoKit in Frameworks */ = {isa = PBXBuildFile; productRef = B166D3AACB5B9C90AC428313 /* LeeoKit */; };
 		D999DB981385F94B4D7355AB /* KoreaNaviUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E04A2D1E8A09BD26E4BFA2F /* KoreaNaviUITests.swift */; };
@@ -213,6 +214,7 @@
 		CBC1DA18C0A341E50817C804 /* KoreaNaviTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = KoreaNaviTests.swift; sourceTree = "<group>"; };
 		D017B436A4BFC9338A4A8F52 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
 		E8B0BC9C834088B328FF6507 /* WhatsNewView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WhatsNewView.swift; sourceTree = "<group>"; };
+		F1257A1DE0000000000000A1 /* FirstRideGuideView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FirstRideGuideView.swift; sourceTree = "<group>"; };
 		F30AA3727A6C748762BDB882 /* KoreaNaviRoadmap.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = KoreaNaviRoadmap.swift; sourceTree = "<group>"; };
 		F3C1F37D764C0981336FB8ED /* SubwayStationChineseTraditionalNames.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SubwayStationChineseTraditionalNames.swift; sourceTree = "<group>"; };
 		F9DAF9F41F3F11EB6784EA2F /* Version.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = Version.xcconfig; sourceTree = "<group>"; };
@@ -544,6 +546,7 @@
 			children = (
 				4F01AD801998564ABFD99FEA /* KoreaNaviOnboardingView.swift */,
 				E8B0BC9C834088B328FF6507 /* WhatsNewView.swift */,
+				F1257A1DE0000000000000A1 /* FirstRideGuideView.swift */,
 			);
 			name = Onboarding;
 			path = Onboarding;
@@ -874,6 +877,7 @@
 				52C1E797CE3FF9EB6B79569B /* KoreaNaviOps.swift in Sources */,
 				F9C1A5B07B654E85BB6129D6 /* KoreaNaviOnboardingView.swift in Sources */,
 				B28BC43FCA7E3ADCCCD4EB7A /* WhatsNewView.swift in Sources */,
+				F1257A1DE0000000000000A2 /* FirstRideGuideView.swift in Sources */,
 				290461C75D6D853C173B9666 /* KoreaNaviIntents.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
