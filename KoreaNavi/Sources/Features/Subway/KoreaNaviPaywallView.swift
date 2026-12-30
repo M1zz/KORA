@@ -133,6 +133,8 @@ struct KoreaNaviPaywallView: View {
                     buyLabel(price: product.displayPrice)
                 }
                 .disabled(store.purchasingProductID != nil)
+                // 결제가 실패하면 단추가 살짝 흔들린다.
+                .leeoShake(trigger: store.lastError, when: store.lastError != nil)
 
                 Text(NavLoc.proBilling.resolved(lang))
                     .font(.caption)
@@ -154,9 +156,15 @@ struct KoreaNaviPaywallView: View {
                     .foregroundStyle(KoreaNaviTheme.labelSecondary)
             }
         } else if store.isLoadingProducts {
-            ProgressView()
-                .tint(KoreaNaviTheme.accent)
-                .padding(.vertical, 24)
+            // 가격을 불러오는 동안은 곧 나올 단추의 뼈대를 보여 준다.
+            VStack(spacing: 10) {
+                buyLabel(price: "₩0,000")
+                Text(NavLoc.proBilling.resolved(lang))
+                    .font(.caption)
+                    .foregroundStyle(KoreaNaviTheme.labelSecondary)
+            }
+            .leeoSkeleton(true)
+            .accessibilityHidden(true)
         } else {
             VStack(spacing: 12) {
                 Text(NavLoc.proLoadFailed.resolved(lang))
