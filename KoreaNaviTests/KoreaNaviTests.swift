@@ -213,6 +213,28 @@ final class TrainBoardJudgeTests: XCTestCase {
         XCTAssertEqual(j.judge(rows: Array(rows.dropFirst())), .board(matched: "김포공항"))
     }
 
+    /// 수인분당선 미금 → 도곡(대치동 가는 길). 방면 표지판에는 "왕십리 · 수내 · 서현" 이 함께 적혀 있다:
+    /// 종점만이 아니라 가는 길의 역 이름도 맞는 방향이다. (사용자 제보, 2026-12)
+    func testStationsOnTheWayAreTheRightDirection() throws {
+        let journeys = MetroLineData.findAnyJourneys(from: "미금", to: "도곡")
+        let seg = try XCTUnwrap(journeys.first { $0.segments.count == 1 }?.segments[0])
+        let m = seg.directionMarkers
+        let judge = TrainBoardJudge(forward: m.forward, backward: m.backward, nextStop: m.nextStop,
+                                    boarding: "미금", destination: "도곡")
+        XCTAssertEqual(judge.judge(row: "왕십리 수내 서현"), .board(matched: "왕십리"))
+        XCTAssertEqual(judge.judge(row: "왕십리"), .board(matched: "왕십리"))
+        XCTAssertEqual(judge.judge(row: "수내"), .board(matched: "수내"))
+        XCTAssertEqual(judge.judge(row: "서현 방면"), .board(matched: "서현"))
+        XCTAssertEqual(judge.judge(row: "정자"), .board(matched: "정자"))
+        // 반대쪽
+        if case .wrongDirection? = judge.judge(row: "오리 죽전 수원") {} else { XCTFail("반대쪽 역을 알아채지 못했다") }
+        XCTAssertEqual(judge.judge(row: "인천"), .wrongDirection(matched: "인천"))
+        // 사이 역에서 끝나는 열차는 내릴 역까지 안 간다
+        XCTAssertEqual(judge.judge(row: "수내행"), .wrongDirection(matched: "수내행"))
+        // 역 이름 표지판: 양쪽 이웃이 다 적혀 있으면 가릴 수 없다
+        XCTAssertEqual(judge.judge(row: "오리 미금 정자"), .ambiguous)
+    }
+
     func testStationSignNamingBothNeighboursIsAmbiguous() {
         let j = TrainBoardJudge(forward: ["개화"], backward: ["언주", "중앙보훈병원"], nextStop: ["사평"])
         XCTAssertEqual(j.judge(row: "← 사평 | 신논현 | 언주 →"), .ambiguous)

@@ -2275,33 +2275,7 @@ struct SubwayNavigatorView: View {
     }
 
     private func directionMarkers(for seg: JourneySegment) -> (forward: Set<String>, backward: Set<String>, nextStop: Set<String>) {
-        let boarding = seg.stations.first ?? ""
-        let dest = seg.stations.last ?? ""
-        guard let route = seg.line.routes.first(where: { $0.stations.contains(boarding) && $0.stations.contains(dest) }),
-              let bi = route.stations.firstIndex(of: boarding),
-              let di = route.stations.firstIndex(of: dest), bi != di,
-              !route.isCircular else {
-            // Circular / unknown route: green = the actual path this train takes.
-            // 순환선은 배열 순서가 방향이 아니다(이음매를 넘는 길은 배열에서 거꾸로 보인다).
-            return (Set(seg.stations.dropFirst()), [], [])
-        }
-        let stations = route.stations
-        let step = di > bi ? 1 : -1
-        let next = stations[bi + step]
-        var green = Set<String>()
-        var red = Set<String>()
-        if di > bi {
-            green.formUnion(stations[di...])     // destination and beyond
-            red.formUnion(stations[..<di])       // before destination (incl. opposite dir)
-        } else {
-            green.formUnion(stations[...di])
-            red.formUnion(stations[(di + 1)...])
-        }
-        red.subtract(green)
-        red.remove(boarding)
-        let nextStop: Set<String> = green.contains(next) ? [] : [next]
-        red.subtract(nextStop)
-        return (forward: green, backward: red, nextStop: nextStop)
+        seg.directionMarkers
     }
 
     private func resetJourney() {
