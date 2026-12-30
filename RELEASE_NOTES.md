@@ -5,6 +5,108 @@ DeployBar 가 배포할 때 이 파일의 `## <버전>` 절을 읽어 간다.
 언어마다 `### ...` 제목에 언어 이름이 들어 있고, 코드 블록 안의 글만 올라간다.
 코드 블록 안은 한 줄에 한 문장, 이모지나 마크다운 기호 없이 평문으로 쓴다.
 
+## 2026.53.2
+
+### App Store (en-US)
+
+Direction signs that list stops along your way now read correctly
+
+### App Store (en-GB)
+
+Direction signs that list stops along your way now read correctly
+
+### 앱스토어 (한국어)
+
+가는 길의 역이 적힌 방면 표지판을 맞는 방향으로 알려줍니다
+
+### App Store (ja)
+
+途中の駅名が書かれた方面案内を正しく判定します
+
+### App Store (zh-Hans)
+
+方向牌上写着途中站名时，现在能正确判断方向
+
+### App Store (zh-Hant)
+
+方向牌上寫著途中站名時，現在能正確判斷方向
+
+### App Store (German)
+
+Richtungsschilder mit Zwischenhalten werden jetzt richtig erkannt
+
+### App Store (Spanish)
+
+Los carteles que indican paradas intermedias ahora se leen bien
+
+### App Store (French)
+
+Les panneaux qui citent des arrêts sur votre trajet sont bien reconnus
+
+### App Store (Italian)
+
+I cartelli con le fermate lungo il percorso ora vengono letti bene
+
+### App Store (pt-BR)
+
+Placas que mostram paradas do seu trajeto agora são lidas corretamente
+
+### App Store (Russian)
+
+Указатели с промежуточными станциями теперь распознаются верно
+
+### App Store (Czech)
+
+Směrové cedule se stanicemi po cestě se teď čtou správně
+
+### App Store (Danish)
+
+Retningsskilte med stationer undervejs læses nu rigtigt
+
+### App Store (Greek)
+
+Οι πινακίδες με ενδιάμεσους σταθμούς διαβάζονται πλέον σωστά
+
+### App Store (Finnish)
+
+Suuntakyltit, joissa on matkan varren asemia, luetaan nyt oikein
+
+### App Store (Indonesian)
+
+Papan arah yang memuat stasiun di sepanjang rute kini terbaca benar
+
+### App Store (Norwegian Bokmål)
+
+Retningsskilt med stasjoner underveis leses nå riktig
+
+### App Store (Dutch)
+
+Richtingborden met tussenstations worden nu goed gelezen
+
+### App Store (Polish)
+
+Tablice kierunkowe ze stacjami po drodze są teraz dobrze odczytywane
+
+### App Store (Swedish)
+
+Riktningsskyltar med stationer längs vägen läses nu rätt
+
+### App Store (Thai)
+
+ป้ายบอกทิศที่มีชื่อสถานีระหว่างทางอ่านได้ถูกต้องแล้ว
+
+### App Store (Turkish)
+
+Yol üstündeki durakları gösteren yön tabelaları artık doğru okunuyor
+
+### App Store (Vietnamese)
+
+Biển chỉ hướng ghi các ga dọc đường nay được đọc đúng
+
+### App Store (Arabic)
+
+لافتات الاتجاه التي تذكر محطات على طريقك تُقرأ الآن بشكل صحيح
+
 ## 2026.53.1
 
 ### App Store (en-US)

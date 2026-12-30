@@ -1071,6 +1071,31 @@ struct JourneySegment: Identifiable {
     }
 }
 
+extension JourneySegment {
+    /// 행선지 표지판 · 전광판을 가릴 역 이름.
+    /// - forward(초록): 내릴 역과 그 뒤의 역. 이 이름이 적힌 열차는 내릴 역까지 간다.
+    /// - nextStop(초록, 반대쪽 이름이 같이 있으면 모름): 탄 역과 내릴 역 사이의 역. 방면 표지판은
+    ///   "왕십리 · 수내 · 서현" 처럼 종점과 함께 가까운 역을 적는다.
+    /// - backward(빨강): 반대쪽 역, 그리고 사이 역에서 끝나는 열차("수내행": 내릴 역까지 안 간다).
+    var directionMarkers: (forward: Set<String>, backward: Set<String>, nextStop: Set<String>) {
+        let boarding = stations.first ?? ""
+        let dest = stations.last ?? ""
+        guard let route = line.routes.first(where: { $0.stations.contains(boarding) && $0.stations.contains(dest) }),
+              let bi = route.stations.firstIndex(of: boarding),
+              let di = route.stations.firstIndex(of: dest), bi != di,
+              !route.isCircular else {
+            // 순환선 · 모르는 갈래: 실제로 지나가는 역만 초록.
+            // 순환선은 배열 순서가 방향이 아니다(이음매를 넘는 길은 배열에서 거꾸로 보인다).
+            return (Set(stations.dropFirst()), [], [])
+        }
+        let all = route.stations
+        let forward = Set(di > bi ? all[di...] : all[...di])
+        let between = Set(di > bi ? all[(bi + 1)..<di] : all[(di + 1)..<bi]).subtracting(forward)
+        let behind = Set(di > bi ? all[..<bi] : all[(bi + 1)...]).subtracting(forward).subtracting(between)
+        return (forward: forward, backward: behind.union(between.map { $0 + "행" }), nextStop: between)
+    }
+}
+
 /// A complete journey, possibly with transfers. `segments.count == 1` is a direct route.
 struct TransferJourney: Identifiable {
     /// Stable id derived from segment contents — identical routes share the same id
