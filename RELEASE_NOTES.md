@@ -10,102 +10,127 @@ DeployBar 가 배포할 때 이 파일의 `## <버전>` 절을 읽어 간다.
 ### App Store (en-US)
 
 Direction signs that list stops along your way now read correctly
+New guide for your first subway ride
 
 ### App Store (en-GB)
 
 Direction signs that list stops along your way now read correctly
+New guide for your first subway ride
 
 ### 앱스토어 (한국어)
 
 가는 길의 역이 적힌 방면 표지판을 맞는 방향으로 알려줍니다
+처음 타는 분을 위한 안내가 생겼어요
 
 ### App Store (ja)
 
 途中の駅名が書かれた方面案内を正しく判定します
+はじめて乗る方向けのガイドができました
 
 ### App Store (zh-Hans)
 
 方向牌上写着途中站名时，现在能正确判断方向
+新增首次乘车指南
 
 ### App Store (zh-Hant)
 
 方向牌上寫著途中站名時，現在能正確判斷方向
+新增首次搭車指南
 
 ### App Store (German)
 
 Richtungsschilder mit Zwischenhalten werden jetzt richtig erkannt
+Neue Tipps für deine erste Fahrt
 
 ### App Store (Spanish)
 
 Los carteles que indican paradas intermedias ahora se leen bien
+Nueva guía para tu primer viaje
 
 ### App Store (French)
 
 Les panneaux qui citent des arrêts sur votre trajet sont bien reconnus
+Nouveau guide pour votre premier trajet
 
 ### App Store (Italian)
 
 I cartelli con le fermate lungo il percorso ora vengono letti bene
+Nuova guida per il tuo primo viaggio
 
 ### App Store (pt-BR)
 
 Placas que mostram paradas do seu trajeto agora são lidas corretamente
+Novo guia para a sua primeira viagem
 
 ### App Store (Russian)
 
 Указатели с промежуточными станциями теперь распознаются верно
+Появилась памятка для первой поездки
 
 ### App Store (Czech)
 
 Směrové cedule se stanicemi po cestě se teď čtou správně
+Nový průvodce pro vaši první jízdu
 
 ### App Store (Danish)
 
 Retningsskilte med stationer undervejs læses nu rigtigt
+Ny guide til din første tur
 
 ### App Store (Greek)
 
 Οι πινακίδες με ενδιάμεσους σταθμούς διαβάζονται πλέον σωστά
+Νέος οδηγός για την πρώτη σας διαδρομή
 
 ### App Store (Finnish)
 
 Suuntakyltit, joissa on matkan varren asemia, luetaan nyt oikein
+Uusi opas ensimmäiselle matkallesi
 
 ### App Store (Indonesian)
 
 Papan arah yang memuat stasiun di sepanjang rute kini terbaca benar
+Panduan baru untuk perjalanan pertamamu
 
 ### App Store (Norwegian Bokmål)
 
 Retningsskilt med stasjoner underveis leses nå riktig
+Ny guide til din første tur
 
 ### App Store (Dutch)
 
 Richtingborden met tussenstations worden nu goed gelezen
+Nieuwe gids voor je eerste rit
 
 ### App Store (Polish)
 
 Tablice kierunkowe ze stacjami po drodze są teraz dobrze odczytywane
+Nowy poradnik na pierwszy przejazd
 
 ### App Store (Swedish)
 
 Riktningsskyltar med stationer längs vägen läses nu rätt
+Ny guide inför din första resa
 
 ### App Store (Thai)
 
 ป้ายบอกทิศที่มีชื่อสถานีระหว่างทางอ่านได้ถูกต้องแล้ว
+มีคู่มือสำหรับผู้โดยสารครั้งแรกแล้ว
 
 ### App Store (Turkish)
 
 Yol üstündeki durakları gösteren yön tabelaları artık doğru okunuyor
+İlk yolculuğun için yeni bir rehber
 
 ### App Store (Vietnamese)
 
 Biển chỉ hướng ghi các ga dọc đường nay được đọc đúng
+Có thêm hướng dẫn cho người đi lần đầu
 
 ### App Store (Arabic)
 
 لافتات الاتجاه التي تذكر محطات على طريقك تُقرأ الآن بشكل صحيح
+دليل جديد لمن يركب المترو لأول مرة
 
 ## 2026.53.1
 
