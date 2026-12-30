@@ -3078,6 +3078,7 @@ struct SubwayNavigatorView: View {
                       systemImage: "wonsign.circle.fill")
                     .font(.body).fontWeight(.semibold)
                     .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                    .leeoRolling(won)
                     .accessibilityIdentifier("journey.fare")
             } else {
                 Button {

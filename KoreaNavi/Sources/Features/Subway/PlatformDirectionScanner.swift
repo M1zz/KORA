@@ -1,4 +1,5 @@
 import SwiftUI
+import LeeoKit
 import TrainBoardKit
 import AVFoundation
 import Vision
@@ -129,6 +130,8 @@ struct DirectionCameraScreen: View {
                         .padding(.bottom, 14)
                 }
                 verdictCard
+                    // 반대 방향 · 서지 않는 열차로 바뀌면 카드가 살짝 흔들린다.
+                    .leeoShake(trigger: cam.verdict, when: cam.verdict == .wrong || cam.verdict == .skips)
                     .padding(.horizontal, 20)
                     .padding(.bottom, 40)
             }
