@@ -1,39 +1,397 @@
 {
-  "date": "2026-12-15",
-  "commit": "b7015d3",
-  "verdict": "fail",
-  "passed": 11,
-  "failed": 3,
-  "device": "iPhone 16 Plus (실기기, POS-KJ29XWKT6H)",
-  "locales": ["ko", "en-US"],
+  "date": "2027-01-01",
+  "commit": "3aa1e85",
+  "verdict": "needs-human",
+  "passed": 29,
+  "failed": 1,
   "bugs": [
-    {"id": "journey-no-way-out", "title": "여정 화면에서 끝내기 · 뒤로 갈 길이 없어 앱을 강제로 꺼야 한다", "severity": "high", "locale": "all", "test": "KoreaNaviUITests/QAButtonTests/testJourneyScreenHasWayOut"},
-    {"id": "departure-forgotten", "title": "직접 고른 출발역을 앱을 다시 켜면 잊는다", "severity": "medium", "locale": "all", "test": "KoreaNaviUITests/QAPersistenceTests/testDepartureStationRememberedAfterRelaunch"},
-    {"id": "en-journey-text-layout", "title": "영어 여정 화면에서 'Next station' 이 세로로 찌그러지고 현재 역 이름이 잘린다", "severity": "low", "locale": "en-US", "test": "KoreaNaviUITests/QALocaleTests/testEnglishUS"}
-  ],
-  "suspects": [
-    {"id": "en-hangul-line-chips", "title": "영어 화면 노선 칩 일부가 한글 약칭(수인 · 경춘 · 서해 등)", "severity": "low", "locale": "en-US", "test": "KoreaNaviUITests/QALocaleTests/testEnglishUS"},
-    {"id": "en-toward-ambiguous", "title": "영어 탑승 전 화면의 'Toward Oido' 와 'Toward Sadang' 이 헷갈림(한국어는 행 · 방면으로 갈림)", "severity": "low", "locale": "en-US", "test": "KoreaNaviUITests/QALocaleTests/testEnglishUS"},
-    {"id": "language-count-mismatch", "title": "처음 안내는 24개 언어, 영어 스토어 설명은 23 languages", "severity": "low", "locale": "all", "test": "KoreaNaviUITests/QALocaleTests/testKorean"},
-    {"id": "ko-spacing-tap", "title": "한국어 첫 화면 '탭 해서' 띄어쓰기", "severity": "low", "locale": "ko", "test": "KoreaNaviUITests/QALocaleTests/testKorean"},
-    {"id": "region-chip-carries-over", "title": "목적지 검색 · 지도의 지역이 출발역 지역이 아니라 이전에 고른 지역(부산)으로 열린다", "severity": "low", "locale": "all", "test": "KoreaNaviUITests/QACoreTests/testPickDestinationOnMap"}
+    {
+      "id": "settings-mixed-language",
+      "title": "앱 안에서 언어를 바꿔도 설정의 열세 줄은 휴대폰 언어로 남는다",
+      "severity": "low",
+      "locale": "en-US",
+      "test": "KoreaNaviUITests/QAMoreTests/testChosenLanguageAppliesToWholeSettingsSheet"
+    }
   ],
   "notChecked": [
-    "카메라 방향 확인 · 급행 판단 · 전광판 확대(실제 표지판 필요)",
-    "실제 탑승 추적: GPS · 가속도계 · 안내방송 인식 · 문 열리는 쪽 · 내릴 역 진동",
-    "잠금 화면 · Dynamic Island 라이브 액티비티",
-    "Apple Watch",
-    "인터넷 없이 경로 찾기(네트워크를 끌 수 없음)",
+    "카메라 방향 확인과 이번 버전의 방면 표지판 판정",
+    "실제 탑승 추적(GPS · 가속도계 · 안내방송 · 문 방향 · 진동)",
+    "GPS 로 가까운 역 찾기(위치 허용 상태)",
     "실시간 도착 정보",
-    "Pro 구매 · 복원 · 선물 코드(실제 결제), 한국 계정 원화 가격",
-    "무료 안내 탑승 3회 경계",
-    "Pro 사용자의 출구 안내 · 막차 알림 · 짐 모드",
-    "ko · en-US 외 23개 언어와 아랍어 오른쪽→왼쪽 배치",
-    "대구 · 광주 · 대전 · 인천 경로, 환승 단계 이후 흐름"
+    "잠금 화면 · Dynamic Island",
+    "Apple Watch",
+    "인터넷 없이 경로 찾기",
+    "막차 알림",
+    "iCloud 백업 · 파일 내보내기와 가져오기",
+    "Pro 구매 · 복원 · 선물 코드",
+    "Siri 로 실제 말하기",
+    "ko · en-US 외 23개 언어(아랍어 좌우 배치 포함)",
+    "지난번 의심 둘: 한국어 탭 해서 띄어쓰기, 이전에 고른 지역이 이어지는 것"
+  ],
+  "suspects": [
+    {
+      "id": "search-ignores-region",
+      "title": "대전 칩을 고르고 시청을 찾아도 서울 시청이 맨 위, 대전 시청은 세 번째다. 맨 위를 누르면 No route found 가 나온다",
+      "severity": "low",
+      "locale": "all",
+      "test": "KoreaNaviUITests/QAMoreTests/testSameStationNameInChosenCity"
+    },
+    {
+      "id": "no-route-message",
+      "title": "다른 도시의 역을 고르면 환승 두 번 이하 경로가 없다고만 하고, 두 도시가 이어지지 않는다는 말이 없다",
+      "severity": "low",
+      "locale": "all",
+      "test": "KoreaNaviUITests/QAMoreTests/testDaejeonRoute"
+    },
+    {
+      "id": "place-card-photo-dead",
+      "title": "명소 카드의 사진을 누르면 아무 반응이 없고 아래 역 줄만 눌린다",
+      "severity": "low",
+      "locale": "all",
+      "test": "KoreaNaviUITests/QACoreTests/testBusanRouteViaRegionChip"
+    },
+    {
+      "id": "en-toward-ambiguous",
+      "title": "영어 탑승 전 화면에 Toward Oido 와 Toward Sadang 이 함께 나와 헷갈린다(지난번과 같음)",
+      "severity": "low",
+      "locale": "en-US",
+      "test": "KoreaNaviUITests/QALocaleTests/testEnglishUS"
+    },
+    {
+      "id": "en-hangul-line-chips",
+      "title": "영어 화면의 노선 칩 일부가 한글 약칭(수인 · 신림 · 대전1 등)이다(지난번과 같음)",
+      "severity": "low",
+      "locale": "en-US",
+      "test": "KoreaNaviUITests/QALocaleTests/testEnglishUS"
+    },
+    {
+      "id": "language-count-mismatch",
+      "title": "앱의 처음 안내는 24개 언어, 스토어 설명은 23개 언어라고 한다(지난번과 같음)",
+      "severity": "low",
+      "locale": "all",
+      "test": "KoreaNaviUITests/QALocaleTests/testEnglishUS"
+    },
+    {
+      "id": "feedback-two-exits",
+      "title": "피드백 화면 왼쪽 위에 뒤로와 Close 가 나란히 있다",
+      "severity": "low",
+      "locale": "all",
+      "test": "KoreaNaviUITests/QAMoreTests/testSettingsRowsOpenAndReturn"
+    }
+  ],
+  "device": "iPhone 16 Plus 시뮬레이터 (iOS 27.0)",
+  "locales": [
+    "ko",
+    "en-US"
   ],
   "failures": [
-    {"feature": "여정 그만두기", "what": "여정을 시작한 뒤 끝내기 · 뒤로 · 닫기가 없고 아래로 밀거나 왼쪽 끝에서 밀어도 첫 화면 · 경로 화면으로 돌아가지 않는다", "test": "KoreaNaviUITests/QAButtonTests/testJourneyScreenHasWayOut", "locale": "en-US"},
-    {"feature": "출발역 기억", "what": "출발역으로 홍대입구를 고르고 앱을 다시 켰더니 출발 카드가 비어 있다", "test": "KoreaNaviUITests/QAPersistenceTests/testDepartureStationRememberedAfterRelaunch", "locale": "en-US"},
-    {"feature": "출발역 기억", "what": "시험 표시 없이 다시 켜도 고른 출발역(홍대입구)이 사라진다", "test": "KoreaNaviUITests/QAPersistenceTests/testDepartureStationRememberedAfterPlainRelaunch", "locale": "en-US"}
+    {
+      "feature": "앱 안에서 바꾼 언어",
+      "what": "한국어 휴대폰에서 영어를 골랐는데 설정 시트의 열세 줄이 한국어로 남아 있다",
+      "test": "KoreaNaviUITests/QAMoreTests/testChosenLanguageAppliesToWholeSettingsSheet",
+      "locale": "en-US"
+    }
+  ],
+  "checks": [
+    {
+      "area": "핵심 기능",
+      "feature": "경로 찾기",
+      "what": "서울역 → 강남을 고르니 환승 1회 · 정거장 수 · 약 36분이 나오고, 다른 길을 누르니 선택과 경로 그림이 바뀌었다",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "KoreaNaviUITests/QACoreTests/testRouteShowsTransfersTimeAndAlternative"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "타는 방향 안내와 정거장 세기",
+      "what": "출발하기 뒤 4호선 오이도 방면 · 다음 역 숙대입구가 보이고, 밀어서 타니 사당까지 7정거장을 셌다",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "KoreaNaviUITests/QACoreTests/testJourneyShowsBoardingDirectionThenCountsStops"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "지금 역 고치기",
+      "what": "탄 뒤 지금 역을 삼각지로 고치니 남은 정거장이 7에서 5로 줄었다",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "KoreaNaviUITests/QAMoreTests/testCorrectingPositionChangesStopsLeft"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "환승과 안내 끝내기",
+      "what": "밀어서 환승하니 2호선 방배 방향으로 바뀌고 강남까지 4정거장을 셌다. 안내를 끝내니 돌아왔다",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "KoreaNaviUITests/QAMoreTests/testTransferThenSecondLegThenEnd"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "도착",
+      "what": "마지막 구간에서 끝까지 미니 도착 화면에 홍대입구가 나오고, 다른 곳 찾기로 첫 화면에 돌아왔다",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "KoreaNaviUITests/QAMoreTests/testSlidingEndGuidanceFinishesRide"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "처음 타는 사람 안내",
+      "what": "설정에서 열어 여섯 가지 안내를 다 읽고 뒤로 · 닫기로 첫 화면까지 돌아왔다",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "KoreaNaviUITests/QAMoreTests/testFirstRideGuideShowsSixTopicsAndReturns"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "명소 이름으로 찾기",
+      "what": "Gyeongbokgung 을 치고 명소 카드의 가까운 역을 누르니 그 역까지 경로가 나왔다",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "KoreaNaviUITests/QAMoreTests/testSearchByPlacePicksNearestStation"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "지도에서 역 고르기",
+      "what": "지도에서 서울역을 눌러 목적지로 고르니 경로가 나왔다",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "KoreaNaviUITests/QACoreTests/testPickDestinationOnMap"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "부산 경로(영어 이름)",
+      "what": "부산 칩을 고르고 Seomyeon → Haeundae 경로를 봤다",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "KoreaNaviUITests/QACoreTests/testBusanRouteViaRegionChip"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "부산 경로(한글 이름)",
+      "what": "서면 → 해운대를 한글로 찾아 경로와 정거장 수를 봤다",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "KoreaNaviUITests/QAMoreTests/testBusanRoute"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "인천 경로",
+      "what": "인천시청 → 부평구청 경로와 정거장 수를 봤다",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "KoreaNaviUITests/QAMoreTests/testIncheonRoute"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "대구 경로",
+      "what": "반월당 → 동대구 경로와 정거장 수를 봤다",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "KoreaNaviUITests/QAMoreTests/testDaeguRoute"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "광주 경로",
+      "what": "상무 → 문화전당 경로와 정거장 수를 봤다",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "KoreaNaviUITests/QAMoreTests/testGwangjuRoute"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "대전 경로",
+      "what": "대전역 → 유성온천 경로와 정거장 수를 봤다",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "KoreaNaviUITests/QAMoreTests/testDaejeonRoute"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "이름이 같은 역 고르기",
+      "what": "시청을 찾으니 도시 이름이 함께 나왔고, 대전 시청을 고르니 대전 안의 경로가 나왔다",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "KoreaNaviUITests/QAMoreTests/testSameStationNameInChosenCity"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "출구 안내",
+      "what": "무료 안내가 남은 동안 경로 화면의 출구 안내를 누르니 강남역 출구별 장소가 나왔다",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "KoreaNaviUITests/QACoreTests/testExitGuideOffersProForFreeUser"
+    },
+    {
+      "area": "저장",
+      "feature": "첫 실행과 무료 안내 3회",
+      "what": "새로 깔고 처음 안내를 마친 뒤 다시 켜니 안내가 또 나오지 않았다. 무료 안내는 세 번째 여정까지 되고, 네 번째에는 Pro 안내가 뜨면서도 정거장은 계속 셌다",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "KoreaNaviUITests/QAFreshInstallTests/testFirstRunThenThreeFreeRides"
+    },
+    {
+      "area": "저장",
+      "feature": "출발역 기억",
+      "what": "홍대입구를 고르고 강제로 껐다 켜니 출발 카드에 그대로 있었다(지난번 실패)",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "KoreaNaviUITests/QAPersistenceTests/testDepartureStationRememberedAfterRelaunch"
+    },
+    {
+      "area": "저장",
+      "feature": "출발역 기억",
+      "what": "시험 표시 없이 다시 켜도 홍대입구가 그대로 있었다(지난번 실패)",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "KoreaNaviUITests/QAPersistenceTests/testDepartureStationRememberedAfterPlainRelaunch"
+    },
+    {
+      "area": "저장",
+      "feature": "최근 목적지",
+      "what": "다시 켠 뒤 최근 칩에 이태원이 남아 있고, 누르니 경로가 나왔다",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "KoreaNaviUITests/QAPersistenceTests/testRecentDestinationSurvivesRelaunch"
+    },
+    {
+      "area": "저장",
+      "feature": "표시 언어 선택",
+      "what": "한국어를 고르고 껐다 켜도 카드가 한국어였다",
+      "result": "pass",
+      "locale": "ko",
+      "test": "KoreaNaviUITests/QAPersistenceTests/testDisplayLanguageChoiceSurvivesRelaunch"
+    },
+    {
+      "area": "저장",
+      "feature": "새 디자인 미리 써 보기",
+      "what": "켜고 다시 켜도 켜져 있었고, 그 화면으로 경로에서 탑승까지 되며, 다시 끌 수 있었다",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "KoreaNaviUITests/QAMoreTests/testNewDesignPreviewSurvivesRelaunchAndWorks"
+    },
+    {
+      "area": "다국어",
+      "feature": "한국어 화면 한 바퀴",
+      "what": "처음 안내부터 탑승 뒤까지 돌며 번역 키 · 잘린 글자가 없는 것을 봤다",
+      "result": "pass",
+      "locale": "ko",
+      "test": "KoreaNaviUITests/QALocaleTests/testKorean"
+    },
+    {
+      "area": "다국어",
+      "feature": "영어 화면 한 바퀴",
+      "what": "같은 길을 영어로 돌았고, 지난번에 잘리던 Next station · 역 이름이 다 보였다",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "KoreaNaviUITests/QALocaleTests/testEnglishUS"
+    },
+    {
+      "area": "다국어",
+      "feature": "처음 타는 사람 안내(한국어)",
+      "what": "안내 글이 모두 한국어로 나왔다",
+      "result": "pass",
+      "locale": "ko",
+      "test": "KoreaNaviUITests/QAMoreTests/testFirstRideGuideInKorean"
+    },
+    {
+      "area": "버튼",
+      "feature": "여정 그만두기",
+      "what": "탑승 전 화면의 X 를 누르니 경로 화면으로 돌아왔다(지난번 실패). 카메라 화면도 열고 닫혔다",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "KoreaNaviUITests/QAButtonTests/testJourneyScreenHasWayOut"
+    },
+    {
+      "area": "버튼",
+      "feature": "경로 화면 단추",
+      "what": "캐리어 모드가 켜지고, 목적지 다시 선택이 반응했다",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "KoreaNaviUITests/QAButtonTests/testRouteScreenControls"
+    },
+    {
+      "area": "버튼",
+      "feature": "역 고르기 화면 단추",
+      "what": "지역 · 노선 칩이 목록을 바꾸고, 지도에서 뒤로, 완료로 닫혔다",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "KoreaNaviUITests/QAButtonTests/testSearchSheetControls"
+    },
+    {
+      "area": "버튼",
+      "feature": "설정 줄",
+      "what": "선물 코드 · 사용법 · 앞으로 만들 기능 · 피드백 · Siri · 내 데이터 · 백업 일곱 줄이 모두 제 화면을 열었다",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "KoreaNaviUITests/QAMoreTests/testSettingsRowsOpenAndReturn"
+    },
+    {
+      "area": "다국어",
+      "feature": "앱 안에서 바꾼 언어",
+      "what": "한국어 휴대폰에서 영어를 골랐는데 설정 시트의 열세 줄이 한국어로 남아 있다",
+      "result": "fail",
+      "locale": "en-US",
+      "test": "KoreaNaviUITests/QAMoreTests/testChosenLanguageAppliesToWholeSettingsSheet"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "카메라로 방향 확인 · 방면 표지판 판정",
+      "what": "시뮬레이터에 카메라가 없어 권한을 거부한 안내 화면과 닫기만 봤다. 이번 버전의 표지판 판정 고침도 못 봤다",
+      "result": "skip"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "실제 탑승 추적",
+      "what": "GPS · 가속도계 · 안내방송 인식 · 문 방향 · 내릴 역 진동은 열차를 타야 한다",
+      "result": "skip"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "GPS 로 가까운 역 찾기",
+      "what": "위치 권한을 거부한 상태로만 시험했다",
+      "result": "skip"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "실시간 도착 정보",
+      "what": "시험 화면에 나오지 않아 확인하지 못했다",
+      "result": "skip"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "잠금 화면 · Dynamic Island",
+      "what": "이번 시험에서 보지 않았다",
+      "result": "skip"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "Apple Watch",
+      "what": "워치 시뮬레이터를 함께 켜지 않았다",
+      "result": "skip"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "인터넷 없이 경로 찾기",
+      "what": "시뮬레이터만 따로 네트워크를 끌 수 없었다",
+      "result": "skip"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "막차 알림",
+      "what": "Pro 기능이고 밤 시각이 필요하다",
+      "result": "skip"
+    },
+    {
+      "area": "저장",
+      "feature": "iCloud 백업과 복원",
+      "what": "iCloud 에 로그인하지 않은 시뮬레이터라 화면만 봤다. 파일로 내보내기 · 가져오기도 해 보지 않았다",
+      "result": "skip"
+    },
+    {
+      "area": "버튼",
+      "feature": "Pro 구매 · 복원 · 선물 코드",
+      "what": "실제 결제라 누르기 전까지만 봤다",
+      "result": "skip"
+    }
   ]
 }

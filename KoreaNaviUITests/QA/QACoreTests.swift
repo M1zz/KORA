@@ -41,7 +41,7 @@ final class QACoreTests: XCTestCase {
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label MATCHES %@", "[0-9]+ transfers?")).count >= 1, "환승 수")
 
         // 여러 경로 중 다른 길을 고르면 선택이 옮겨 가고 경로 그림도 바뀐다.
-        let choices = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Another way' OR label BEGINSWITH 'Fewest transfers'"))
+        let choices = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Another way' OR label BEGINSWITH 'Another route' OR label BEGINSWITH 'Fewest transfers'"))
         XCTAssertTrue(choices.firstMatch.waitForExistence(timeout: 5), "두 번째 경로 선택지")
         let before = routeStations(app)
         let other = choices.firstMatch
@@ -92,9 +92,8 @@ final class QACoreTests: XCTestCase {
         let search = app.searchFields.firstMatch
         search.tap()
         search.typeText("Seomyeon")
-        let cell = app.cells.containing(.staticText, identifier: "Seomyeon").firstMatch
-        XCTAssertTrue(cell.waitForExistence(timeout: 5), "부산 서면이 검색돼야 한다")
-        cell.tap()
+        guard let row = QAFlow.row(app, name: "Seomyeon") else { return XCTFail("부산 서면이 검색돼야 한다") }
+        row.tap()
         XCTAssertTrue(QAFlow.pick(app, card: "card.destination", query: "Haeundae", name: "Haeundae"))
         XCTAssertTrue(app.buttons["journey.start"].waitForExistence(timeout: 10), "부산 경로")
         let stations = routeStations(app)

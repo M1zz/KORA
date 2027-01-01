@@ -125,12 +125,11 @@ final class QAButtonTests: XCTestCase {
 
         // 여정 끝내기 — 첫 화면(출발 카드)으로 돌아갈 길
         QA.dump(app, "journey-way-out")
-        let endCandidates = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'End' OR label CONTAINS[c] 'Stop' OR label CONTAINS[c] 'Cancel' OR label CONTAINS[c] 'Back' OR label == 'Close'"))
-        if endCandidates.firstMatch.exists {
-            print("QA-END:", endCandidates.firstMatch.label)
-            endCandidates.firstMatch.tap()
+        let end = app.buttons["journey.end"]
+        if end.waitForExistence(timeout: 5) {
+            end.tap()
             sleep(1)
-            for n in ["End", "End Journey", "Stop"] where app.buttons[n].exists { app.buttons[n].firstMatch.tap(); break }
+            QAFlow.confirmEnd(app)
         } else {
             app.swipeDown()
             sleep(1)

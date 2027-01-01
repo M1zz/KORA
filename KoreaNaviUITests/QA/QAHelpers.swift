@@ -86,13 +86,35 @@ enum QAFlow {
         guard search.waitForExistence(timeout: 5) else { return false }
         search.tap()
         search.typeText(query)
-        let cell = app.cells.containing(.staticText, identifier: name).firstMatch
-        guard cell.waitForExistence(timeout: 5) else { return false }
-        cell.tap()
+        guard let row = row(app, name: name) else { return false }
+        row.tap()
         // 시트가 닫힐 때까지
         let gone = NSPredicate(format: "exists == false")
         let exp = XCTNSPredicateExpectation(predicate: gone, object: search)
         _ = XCTWaiter.wait(for: [exp], timeout: 5)
         return true
+    }
+
+    /// 검색 결과에서 그 역의 줄('Haeundae, 해운대, Busan Line 2' 꼴 단추). 명소 카드('… Exit 5 · …')와 최근 칩은 뺀다.
+    static func row(_ app: XCUIApplication, name: String) -> XCUIElement? {
+        let list = app.cells.buttons
+        let notPlace = "NOT label CONTAINS ' · ' AND identifier != 'chip.recent'"
+        let byName = list.matching(NSPredicate(format: "(label BEGINSWITH %@ OR label CONTAINS %@) AND \(notPlace)", name + ", ", ", " + name + ", ")).firstMatch
+        return byName.waitForExistence(timeout: 5) ? byName : nil
+    }
+
+    /// 여정을 끝낼지 되묻는 창이 뜨면 끝내기를 누른다.
+    static func confirmEnd(_ app: XCUIApplication) {
+        let confirm = app.buttons.matching(NSPredicate(format: "label == 'End guidance' AND identifier != 'journey.end' AND NOT identifier BEGINSWITH 'slider.'")).firstMatch
+        if confirm.waitForExistence(timeout: 2) { confirm.tap() }
+    }
+
+    /// 탑승 전 화면의 말풍선을 닫고 탑승 단추를 끝까지 민다.
+    static func slide(_ app: XCUIApplication, _ id: String = "slider.board") {
+        let tip = app.buttons["xmark.circle.fill"].firstMatch
+        if tip.waitForExistence(timeout: 2) { tip.tap(); sleep(1) }
+        let slider = app.buttons[id]
+        slider.coordinate(withNormalizedOffset: CGVector(dx: 0.08, dy: 0.5))
+            .press(forDuration: 0.3, thenDragTo: slider.coordinate(withNormalizedOffset: CGVector(dx: 0.99, dy: 0.5)))
     }
 }
