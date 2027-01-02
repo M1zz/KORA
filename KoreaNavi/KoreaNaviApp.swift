@@ -18,6 +18,11 @@ func debugLog(_ message: @autoclosure () -> String) {
 @main
 struct KoreaNaviApp: App {
     init() {
+        // 언어 시트에서 고른 언어를 LeeoKit 줄(의견 · 리뷰 · 앱 추천 …)도 따른다. 비어 있으면 기기 언어.
+        LeeoAppLanguage.displayLocale = {
+            UserDefaults.standard.string(forKey: "kora.display_language").flatMap(StationLanguage.init(rawValue:))?.locale
+        }
+
         // LeeoKit 앱 계약. 크래시 진단과 사용 통계(설치·실행·하루 한 번 app_open)는
         // 피드백 허브(iCloud.com.Ysoup.FeedbackHub)로 간다. 그 컨테이너가 KoreaNavi.entitlements 와
         // App ID(com.kora.leeo) 양쪽에 있어야 한다. 빠지면 컨테이너를 여는 순간 실행 즉시 죽는다.
